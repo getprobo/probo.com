@@ -780,6 +780,14 @@ const faqSchema = {
         Questions, answered
       </h2>
       <Faq faqs={faqs} id="pricing" />
+      <p class="pricing-faq-note text-muted-foreground">
+        Budgeting the whole project, audit included? Here is
+        <a
+          href="/blog/2025-03-04-what-is-soc2-cost"
+          class="text-[#5d770d] hover:underline"
+          >what SOC 2 costs a startup in 2026</a
+        >.
+      </p>
     </section>
 
     <slot name="exploration-guide">
@@ -1382,6 +1390,9 @@ const faqSchema = {
     font-weight: 600;
     letter-spacing: -1px;
     text-wrap: balance;
+  }
+  .pricing-faq-note {
+    margin-top: 32px;
   }
   .pricing-faq h2 {
     margin-bottom: 32px;
