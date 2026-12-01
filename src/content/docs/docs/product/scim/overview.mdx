@@ -49,6 +49,15 @@ SCIM requests use the `/api/connect/v1/scim/2.0` endpoint and a bearer token cre
 
 SCIM create and update operations maintain the member's profile, including the full name. When the linked identity has exactly one membership profile, a SCIM name change also renames the identity.
 
+### Profile photos
+
+When SCIM avatar sync is enabled for an organization, Probo reads the standard User `photos` attribute and stores the picture as the person's avatar. A SCIM client can send a photo URL or a data URI, and Probo uses the photo marked `primary` when there are several. The [Google Workspace Bridge](/docs/product/scim/google-workspace) sends the directory picture; the [Microsoft 365 Bridge](/docs/product/scim/microsoft-365) does not.
+
+- **Off by default.** Avatar sync is disabled for every organization and cannot yet be turned on from the console or the API. Contact Probo support to enable it.
+- **Unreadable photos are skipped.** A picture that cannot be fetched or read is ignored, and the rest of the user is still provisioned.
+- **Directory changes follow through.** An avatar that SCIM set is replaced when the directory picture changes.
+- **Uploaded avatars are kept.** An avatar the person uploaded in Probo is not overwritten. If they delete it, the next sync sends the directory picture again.
+
 The token is a provisioning credential, not a personal API key. Store it in the identity provider’s secret storage, do not log it, and regenerate it when access changes or disclosure is suspected.
 
 ## Events and failure handling
