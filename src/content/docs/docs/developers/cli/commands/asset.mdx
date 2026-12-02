@@ -51,10 +51,10 @@ prb asset create
 | --------------------- | ----------- | ------- | -------- | ---------------------------------------- |
 | `--amount`            | integer     | `0`     | —        | Asset amount (required, at least 1)      |
 | `--asset-type`        | string      | `""`    | —        | Asset type: PHYSICAL, VIRTUAL (required) |
-| `--data-types-stored` | string      | `""`    | —        | Data types stored (required)             |
+| `--data-types-stored` | string      | `""`    | —        | Data types stored                        |
 | `--name`              | string      | `""`    | —        | Asset name (required)                    |
 | `--org`               | string      | `""`    | —        | Organization ID                          |
-| `--owner`             | string      | `""`    | —        | Owner profile ID (required)              |
+| `--owner`             | string      | `""`    | —        | Owner profile ID                         |
 | `--third-party-ids`   | string list | `[]`    | —        | Third party IDs (comma-separated)        |
 
 ### Examples
@@ -169,14 +169,14 @@ Requires 1 positional argument.
 
 ### Flags
 
-| Flag                  | Type        | Default | Required | Description                       |
-| --------------------- | ----------- | ------- | -------- | --------------------------------- |
-| `--amount`            | integer     | `0`     | —        | Asset amount                      |
-| `--asset-type`        | string      | `""`    | —        | Asset type: PHYSICAL, VIRTUAL     |
-| `--data-types-stored` | string      | `""`    | —        | Data types stored                 |
-| `--name`              | string      | `""`    | —        | Asset name                        |
-| `--owner`             | string      | `""`    | —        | Owner profile ID                  |
-| `--third-party-ids`   | string list | `[]`    | —        | Third party IDs (comma-separated) |
+| Flag                  | Type        | Default | Required | Description                                        |
+| --------------------- | ----------- | ------- | -------- | -------------------------------------------------- |
+| `--amount`            | integer     | `0`     | —        | Asset amount                                       |
+| `--asset-type`        | string      | `""`    | —        | Asset type: PHYSICAL, VIRTUAL                      |
+| `--data-types-stored` | string      | `""`    | —        | Data types stored                                  |
+| `--name`              | string      | `""`    | —        | Asset name                                         |
+| `--owner`             | string      | `""`    | —        | Owner profile ID. An empty value clears the owner. |
+| `--third-party-ids`   | string list | `[]`    | —        | Third party IDs (comma-separated)                  |
 
 [View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/update/update.go#L66).
 

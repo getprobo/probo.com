@@ -21,10 +21,10 @@ Every command also inherits the [global flags](/docs/developers/cli/commands#glo
 | [`prb task activity view`](#prb-task-activity-view)                               | View a task activity.                                            | `prb task activity view <id>`                             | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/activity/view/view.go#L72)               |
 | [`prb task asana-project-setup`](#prb-task-asana-project-setup)                   | Show an Asana project's sections, priority fields, and mapping.  | `prb task asana-project-setup <organization-id>`          | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/asana-project-setup/setup.go#L99)        |
 | [`prb task comment`](#prb-task-comment)                                           | Manage task comments.                                            | `prb task comment <command>`                              | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/comment/comment.go#L34)                  |
-| [`prb task comment create`](#prb-task-comment-create)                             | Add a comment to a task.                                         | `prb task comment create`                                 | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/comment/create/create.go#L64)            |
+| [`prb task comment create`](#prb-task-comment-create)                             | Add a comment to a task.                                         | `prb task comment create`                                 | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/comment/create/create.go#L63)            |
 | [`prb task comment delete`](#prb-task-comment-delete)                             | Delete a task comment.                                           | `prb task comment delete <id>`                            | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/comment/delete/delete.go#L43)            |
 | [`prb task comment list`](#prb-task-comment-list)                                 | List comments on a task.                                         | `prb task comment list`                                   | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/comment/list/list.go#L76)                |
-| [`prb task comment update`](#prb-task-comment-update)                             | Update a task comment.                                           | `prb task comment update <id>`                            | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/comment/update/update.go#L58)            |
+| [`prb task comment update`](#prb-task-comment-update)                             | Update a task comment.                                           | `prb task comment update <id>`                            | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/comment/update/update.go#L57)            |
 | [`prb task comment view`](#prb-task-comment-view)                                 | View a task comment.                                             | `prb task comment view <id>`                              | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/comment/view/view.go#L66)                |
 | [`prb task create`](#prb-task-create)                                             | Create a new task.                                               | `prb task create`                                         | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/create/create.go#L159)                   |
 | [`prb task delete`](#prb-task-delete)                                             | Delete a task.                                                   | `prb task delete <id>`                                    | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/delete/delete.go#L43)                    |
@@ -171,7 +171,6 @@ Accepts no positional arguments.
 | Flag        | Type   | Default | Required | Description                                                                                                   |
 | ----------- | ------ | ------- | -------- | ------------------------------------------------------------------------------------------------------------- |
 | `--content` | string | `""`    | —        | Comment content as markdown or ProseMirror JSON. Images and links to /api/files/v1/\{id\} are kept (required) |
-| `--owner`   | string | `""`    | —        | Owner profile ID (defaults to the authenticated user)                                                         |
 | `--task`    | string | `""`    | —        | Task ID (required)                                                                                            |
 
 ### Examples
@@ -184,7 +183,7 @@ prb task comment create
 prb task comment create --task <task-id> --content "Looks good"
 ```
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/comment/create/create.go#L64).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/comment/create/create.go#L63).
 
 ## prb task comment delete
 
@@ -255,9 +254,8 @@ Requires 1 positional argument.
 | Flag        | Type   | Default | Required | Description                                                                                        |
 | ----------- | ------ | ------- | -------- | -------------------------------------------------------------------------------------------------- |
 | `--content` | string | `""`    | —        | Comment content as markdown or ProseMirror JSON. Images and links to /api/files/v1/\{id\} are kept |
-| `--owner`   | string | `""`    | —        | Owner profile ID                                                                                   |
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/comment/update/update.go#L58).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/task/comment/update/update.go#L57).
 
 ## prb task comment view
 

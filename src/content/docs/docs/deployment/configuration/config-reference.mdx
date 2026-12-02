@@ -50,18 +50,18 @@ The serialization column describes whether an empty value can be omitted from ge
 
 ## API
 
-| Field                                         | Type     | Serialization      | Description | Source                                                                                        |
-| --------------------------------------------- | -------- | ------------------ | ----------- | --------------------------------------------------------------------------------------------- |
-| `probod.api.addr`                             | string   | Omitted when empty | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L139) |
-| `probod.api.proxy-protocol.trusted-proxies`   | string[] | Omitted when empty | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L37)  |
-| `probod.api.cors.allowed-origins`             | string[] | Omitted when empty | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L29)  |
-| `probod.api.extra-header-fields`              | object   | Omitted when empty | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L142) |
-| `probod.api.graphql.parser-token-limit`       | integer  | Always emitted     | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L131) |
-| `probod.api.graphql.complexity-limit`         | integer  | Always emitted     | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L132) |
-| `probod.api.graphql.query-cache-size`         | integer  | Always emitted     | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L133) |
-| `probod.api.graphql.disable-suggestion`       | boolean  | Always emitted     | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L134) |
-| `probod.api.graphql.rate-limit.{name}.limit`  | integer  | Omitted when empty | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L45)  |
-| `probod.api.graphql.rate-limit.{name}.window` | integer  | Omitted when empty | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L46)  |
+| Field                                         | Type     | Serialization      | Description                                             | Source                                                                                        |
+| --------------------------------------------- | -------- | ------------------ | ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `probod.api.addr`                             | string   | Omitted when empty | —                                                       | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L144) |
+| `probod.api.proxy-protocol.trusted-proxies`   | string[] | Omitted when empty | TrustedProxies entries are IP addresses or CIDR ranges. | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L42)  |
+| `probod.api.cors.allowed-origins`             | string[] | Omitted when empty | —                                                       | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L29)  |
+| `probod.api.extra-header-fields`              | object   | Omitted when empty | —                                                       | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L147) |
+| `probod.api.graphql.parser-token-limit`       | integer  | Always emitted     | —                                                       | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L136) |
+| `probod.api.graphql.complexity-limit`         | integer  | Always emitted     | —                                                       | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L137) |
+| `probod.api.graphql.query-cache-size`         | integer  | Always emitted     | —                                                       | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L138) |
+| `probod.api.graphql.disable-suggestion`       | boolean  | Always emitted     | —                                                       | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L139) |
+| `probod.api.graphql.rate-limit.{name}.limit`  | integer  | Omitted when empty | —                                                       | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L50)  |
+| `probod.api.graphql.rate-limit.{name}.window` | integer  | Omitted when empty | —                                                       | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L51)  |
 
 ## Auth
 
@@ -121,13 +121,13 @@ The serialization column describes whether an empty value can be omitted from ge
 
 ## Compliance portal
 
-| Field                                                | Type                    | Serialization      | Description | Source                                                                                       |
-| ---------------------------------------------------- | ----------------------- | ------------------ | ----------- | -------------------------------------------------------------------------------------------- |
-| `probod.trust-center.http-addr`                      | string                  | Omitted when empty | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/config.go#L95)     |
-| `probod.trust-center.https-addr`                     | string                  | Omitted when empty | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/config.go#L96)     |
-| `probod.trust-center.base-domain`                    | string                  | Omitted when empty | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/config.go#L97)     |
-| `probod.trust-center.tls-mode`                       | CompliancePortalTLSMode | Omitted when empty | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/config.go#L98)     |
-| `probod.trust-center.proxy-protocol.trusted-proxies` | string[]                | Omitted when empty | —           | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L37) |
+| Field                                                | Type                    | Serialization      | Description                                             | Source                                                                                       |
+| ---------------------------------------------------- | ----------------------- | ------------------ | ------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `probod.trust-center.http-addr`                      | string                  | Omitted when empty | —                                                       | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/config.go#L95)     |
+| `probod.trust-center.https-addr`                     | string                  | Omitted when empty | —                                                       | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/config.go#L96)     |
+| `probod.trust-center.base-domain`                    | string                  | Omitted when empty | —                                                       | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/config.go#L97)     |
+| `probod.trust-center.tls-mode`                       | CompliancePortalTLSMode | Omitted when empty | —                                                       | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/config.go#L98)     |
+| `probod.trust-center.proxy-protocol.trusted-proxies` | string[]                | Omitted when empty | TrustedProxies entries are IP addresses or CIDR ranges. | [View field](https://github.com/getprobo/probo/blob/main/pkg/probodconfig/api_config.go#L42) |
 
 ## Object storage
 
