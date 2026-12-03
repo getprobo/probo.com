@@ -20,6 +20,11 @@ export type OrderFormPayload = {
   billingEmail: string;
   billingCc: string;
   poNumber: string;
+  // Compliance lead, only when it is not the signer.
+  leadFirstName: string;
+  leadLastName: string;
+  leadTitle: string;
+  leadEmail: string;
   fax?: string;
 };
 

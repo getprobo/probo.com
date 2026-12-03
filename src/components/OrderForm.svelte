@@ -22,6 +22,11 @@
   let title = $state("");
   let email = $state("");
   let timezone = $state("");
+  let leadSame = $state(true);
+  let leadFirstName = $state("");
+  let leadLastName = $state("");
+  let leadTitle = $state("");
+  let leadEmail = $state("");
   let billingSame = $state(true);
   let billingEmail = $state("");
   let billingCc = $state("");
@@ -50,6 +55,10 @@
     "order-title": !title.trim(),
     "order-email": !isEmail(email),
     "order-timezone": !timezone,
+    "order-lead-first-name": !leadSame && !leadFirstName.trim(),
+    "order-lead-last-name": !leadSame && !leadLastName.trim(),
+    "order-lead-title": !leadSame && !leadTitle.trim(),
+    "order-lead-email": !leadSame && !isEmail(leadEmail),
     "order-billing-email": !billingSame && !isEmail(billingEmail),
     "order-billing-cc": billingCc.trim() !== "" && !isEmail(billingCc),
   } as Record<string, boolean>);
@@ -121,6 +130,10 @@
       billingEmail: effectiveBillingEmail,
       billingCc,
       poNumber: "",
+      leadFirstName: leadSame ? "" : leadFirstName,
+      leadLastName: leadSame ? "" : leadLastName,
+      leadTitle: leadSame ? "" : leadTitle,
+      leadEmail: leadSame ? "" : leadEmail,
       fax,
     };
 
@@ -290,6 +303,66 @@
         We use it to schedule calls with your team.
       </p>
     </div>
+  </fieldset>
+
+  <fieldset class="flex flex-col gap-4">
+    <legend class="text-h5 mb-4 font-medium">Compliance lead</legend>
+    <label
+      class="border-border-mid has-checked:border-primary has-checked:bg-subtle flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors"
+    >
+      <input
+        type="checkbox"
+        class="accent-primary mt-0.5 size-4 flex-none"
+        bind:checked={leadSame}
+      />
+      <span class="flex flex-col gap-1">
+        <span class="text-sm font-medium">
+          The signer also leads the compliance project
+        </span>
+        <span class="text-muted-foreground text-sm">
+          Untick it if someone else will run the project day to day. We will
+          invite them to your Slack channel and your Probo account.
+        </span>
+      </span>
+    </label>
+    {#if !leadSame}
+      <div class="grid gap-4 sm:grid-cols-2">
+        {@render field(
+          "order-lead-first-name",
+          "First name",
+          leadFirstName,
+          (v) => (leadFirstName = v),
+          { error: "Enter the first name." },
+        )}
+        {@render field(
+          "order-lead-last-name",
+          "Last name",
+          leadLastName,
+          (v) => (leadLastName = v),
+          { error: "Enter the last name." },
+        )}
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {@render field(
+          "order-lead-title",
+          "Job title",
+          leadTitle,
+          (v) => (leadTitle = v),
+          { placeholder: "Head of Security", error: "Enter the job title." },
+        )}
+        {@render field(
+          "order-lead-email",
+          "Email",
+          leadEmail,
+          (v) => (leadEmail = v),
+          {
+            type: "email",
+            placeholder: "alex@company.com",
+            error: "Enter a valid email address.",
+          },
+        )}
+      </div>
+    {/if}
   </fieldset>
 
   <fieldset class="flex flex-col gap-4">

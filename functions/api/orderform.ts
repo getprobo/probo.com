@@ -52,6 +52,13 @@ export async function onRequestPost(context: {
     const billingCc = text(input.billingCc, 254).toLowerCase();
     const countryCode = text(input.countryCode, 2).toUpperCase();
     const timezone = text(input.timezone, 64);
+    const lead = {
+      leadFirstName: text(input.leadFirstName, 100),
+      leadLastName: text(input.leadLastName, 100),
+      leadTitle: text(input.leadTitle, 100),
+      leadEmail: text(input.leadEmail, 254).toLowerCase(),
+    };
+    const hasLead = Object.values(lead).some(Boolean);
 
     const data = {
       hubspotDealId: text(input.hubspotDealId, 30).replace(/\D/g, ""),
@@ -72,6 +79,7 @@ export async function onRequestPost(context: {
       billingEmail,
       billingCc,
       poNumber: text(input.poNumber, 100),
+      ...lead,
     };
 
     const required = [
@@ -89,7 +97,12 @@ export async function onRequestPost(context: {
       !isTimeZone(timezone) ||
       !isEmail(email) ||
       !isEmail(billingEmail) ||
-      (billingCc && !isEmail(billingCc))
+      (billingCc && !isEmail(billingCc)) ||
+      (hasLead &&
+        (!lead.leadFirstName ||
+          !lead.leadLastName ||
+          !lead.leadTitle ||
+          !isEmail(lead.leadEmail)))
     ) {
       return json({ error: "missing or invalid fields" }, 400);
     }
