@@ -17,17 +17,14 @@
   let zip = $state("");
   let city = $state("");
   let countryCode = $state("");
-  let vatNumber = $state("");
   let firstName = $state("");
   let lastName = $state("");
   let title = $state("");
   let email = $state("");
-  let phone = $state("");
   let timezone = $state("");
   let billingSame = $state(true);
   let billingEmail = $state("");
   let billingCc = $state("");
-  let poNumber = $state("");
   let fax = $state("");
 
   let submitted = $state(false);
@@ -114,16 +111,16 @@
       zip,
       city,
       countryCode,
-      vatNumber,
+      vatNumber: "",
       firstName,
       lastName,
       title,
       email,
-      phone,
+      phone: "",
       timezone,
       billingEmail: effectiveBillingEmail,
       billingCc,
-      poNumber,
+      poNumber: "",
       fax,
     };
 
@@ -220,7 +217,7 @@
         error: "Enter the city.",
       })}
     </div>
-    <div class="grid gap-4 sm:grid-cols-2">
+    <div class="flex flex-col gap-4">
       <div class="flex flex-col gap-2">
         <label class="text-sm font-medium" for="order-country">Country</label>
         <select
@@ -239,13 +236,6 @@
           <p class="text-error text-sm">Pick a country.</p>
         {/if}
       </div>
-      {@render field(
-        "order-vat",
-        "VAT or tax ID",
-        vatNumber,
-        (v) => (vatNumber = v),
-        { optional: true, placeholder: "FR12345678901" },
-      )}
     </div>
   </fieldset>
 
@@ -276,19 +266,13 @@
         placeholder: "CTO",
         error: "Enter the job title.",
       })}
-      {@render field("order-phone", "Phone", phone, (v) => (phone = v), {
-        type: "tel",
-        autocomplete: "tel",
-        optional: true,
-        placeholder: "+1 212 555 0100",
+      {@render field("order-email", "Email", email, (v) => (email = v), {
+        type: "email",
+        autocomplete: "email",
+        placeholder: "jane@company.com",
+        error: "Enter a valid email address.",
       })}
     </div>
-    {@render field("order-email", "Email", email, (v) => (email = v), {
-      type: "email",
-      autocomplete: "email",
-      placeholder: "jane@company.com",
-      error: "Enter a valid email address.",
-    })}
     <div class="flex flex-col gap-2">
       <label class="text-sm font-medium" for="order-timezone">Time zone</label>
       <select
@@ -338,7 +322,7 @@
         },
       )}
     {/if}
-    <div class="grid gap-4 sm:grid-cols-2">
+    <div class="flex flex-col gap-4">
       {@render field(
         "order-billing-cc",
         "Copy invoices to",
@@ -351,10 +335,6 @@
           error: "Enter a valid email address.",
         },
       )}
-      {@render field("order-po", "PO number", poNumber, (v) => (poNumber = v), {
-        optional: true,
-        hint: "If your company needs one on invoices.",
-      })}
     </div>
   </fieldset>
 
