@@ -1720,6 +1720,11 @@ function escapeTable(value) {
 // Curly braces are only safe to leave unescaped inside a backtick code span
 // (e.g. a `{name}` path placeholder); MDX parses them as JS expressions
 // anywhere else, so prose pulled from Go doc comments must escape them.
+// Angle brackets would likewise open a JSX tag (e.g. `<major>.<minor>`).
 function escapeProse(value) {
-  return escapeTable(value).replaceAll("{", "\\{").replaceAll("}", "\\}");
+  return escapeTable(value)
+    .replaceAll("{", "\\{")
+    .replaceAll("}", "\\}")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
 }
