@@ -1,62 +1,32 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import OrderForm from "../components/OrderForm.svelte";
 ---
 
-<Layout title="Order Details" description="Complete your order details">
-  <main>
-    <animated-hero class="relative block overflow-hidden py-10 sm:py-20">
-      <section class="container">
-        <h1 class="text-h2 animate-slide-in mb-10 text-center font-medium">
-          Order Details
+<Layout
+  title="Order details"
+  description="Complete your order details"
+  noIndex={true}
+  noFrameworks={true}
+>
+  <main class="overflow-x-clip">
+    <section class="container py-10 sm:py-20">
+      <div class="mx-auto max-w-160">
+        <h1 class="text-h3 sm:text-h2 animate-slide-in font-medium">
+          Order details
         </h1>
-        <iframe
-          id="tally-form"
-          data-tally-src="https://tally.so/embed/QKVaXk?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-          loading="lazy"
-          width="100%"
-          height="729"
-          frameborder="0"
-          marginheight="0"
-          marginwidth="0"
-          title="Probo - Order Form"></iframe>
-      </section>
-    </animated-hero>
+        <p
+          class="text-muted-foreground animate-slide-in animation-delay-100 mt-4 text-lg"
+        >
+          A few details to prepare your contract. Most of it is already filled
+          in: check it and complete what is missing.
+        </p>
+        <div
+          class="bg-level-1 border-border-low shadow-mid animate-slide-in animation-delay-150 mt-10 rounded-3xl border p-5 sm:p-8"
+        >
+          <OrderForm client:load />
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>
-
-<script>
-  import { AnimatedHero } from "../lib/elements/hero";
-  import { customElementDefine } from "../lib/dom";
-
-  customElementDefine("animated-hero", () => AnimatedHero);
-
-  // Load Tally form on page load (including client-side navigation)
-  function loadTallyForm() {
-    const iframe = document.getElementById("tally-form") as HTMLIFrameElement;
-    if (!iframe || iframe.src) return;
-
-    const tallySrc = iframe.dataset.tallySrc;
-    if (!tallySrc) return;
-
-    const w = "https://tally.so/widgets/embed.js";
-
-    if (typeof (window as any).Tally !== "undefined") {
-      iframe.src = tallySrc;
-      (window as any).Tally.loadEmbeds();
-    } else if (!document.querySelector(`script[src="${w}"]`)) {
-      const s = document.createElement("script");
-      s.src = w;
-      s.onload = () => {
-        iframe.src = tallySrc;
-        if (typeof (window as any).Tally !== "undefined") {
-          (window as any).Tally.loadEmbeds();
-        }
-      };
-      document.body.appendChild(s);
-    } else {
-      iframe.src = tallySrc;
-    }
-  }
-
-  document.addEventListener("astro:page-load", loadTallyForm);
-</script>
