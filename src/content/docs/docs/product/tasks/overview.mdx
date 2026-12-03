@@ -99,15 +99,23 @@ The connection needs permission to read and write issues, including creating the
 
 After Linear is connected, each task shows a Linear field. The create-task dialog can also publish or link as part of creating the task.
 
+The same settings screen has three optional settings:
+
+| Setting           | Effect                                                                                                                                                                                  |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default team      | New tasks are published to this Linear team unless you pick another.                                                                                                                    |
+| Default project   | A project of the default team. Tasks published to the default team are created in it, and issue import is limited to it. Leave it empty to use the whole team. Requires a default team. |
+| Import new issues | When active, each new issue on the default team, or only on its default project when one is set, becomes a Probo task and stays in sync. Requires a default team.                       |
+
 ### Publish or link
 
-**Publish** creates a new Linear issue in the team you pick. Probo leaves the task as it is, adds a **Probo task** link on the Linear issue, and starts syncing.
+**Publish** creates a new Linear issue in the team you pick. You can also pick a project of that team, or **No project**. When you publish to the default team without picking a project, the issue goes to the default project. Probo leaves the task as it is, adds a **Probo task** link on the Linear issue, and starts syncing.
 
-**Link** attaches the task to an issue that already exists in that team. Linking copies the issue onto the task: name, description, state, priority, and deadline. Existing comments are copied in both directions. The console asks you to confirm, because those task fields are replaced by the issue.
+**Link** attaches the task to an issue that already exists in that team. The issue picker can be filtered by project. Linking copies the issue onto the task: name, description, state, priority, and deadline. Existing comments are copied in both directions. The console asks you to confirm, because those task fields are replaced by the issue.
 
 Publishing or linking a task that already points at a different Linear issue archives the previous issue.
 
-Creating an issue in Linear on its own leaves Probo unchanged. Sync applies to issues that are already linked to a task.
+Unless **Import new issues** is active, creating an issue in Linear on its own leaves Probo unchanged. Sync applies to issues that are already linked to a task.
 
 ### What stays in sync
 

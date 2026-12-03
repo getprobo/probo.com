@@ -13,6 +13,8 @@ An asset represents something the organization needs to understand and protect, 
 
 Link assets to the controls, internal controls, risks, and other records that explain how they are protected. An asset inventory is useful only while it reflects the systems the organization actually operates, so assign ownership and review it when architecture changes.
 
+Each asset keeps a change history, shown under **Change history** on the asset page. Every entry records when the asset was created, updated, or deactivated, who made the change (or **Sync** when an asset sync made it), and the values before and after. The history is append-only. It can also be read through GraphQL, [MCP](/docs/developers/api/mcp/tools/catalog/assets-and-data), the [CLI](/docs/developers/cli/commands/asset#prb-asset-change) (`prb asset change`), and the [n8n Asset Change Event](/docs/developers/api/n8n/resources/asset-change-event) resource, with the `core:asset:get` permission.
+
 ## Obligations
 
 An obligation records a legal, regulatory, contractual, or customer requirement. It is separate from a framework control because the source and wording may be specific to the organization.
