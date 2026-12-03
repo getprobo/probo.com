@@ -20,7 +20,7 @@ Every command also inherits the [global flags](/docs/developers/cli/commands#glo
 | [`prb evidence link`](#prb-evidence-link)     | Upload a .uri file as evidence for an internal control. | `prb evidence link`          | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/evidence/link/link.go#L64)     |
 | [`prb evidence list`](#prb-evidence-list)     | List evidences for an internal control.                 | `prb evidence list`          | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/evidence/list/list.go#L77)     |
 | [`prb evidence upload`](#prb-evidence-upload) | Upload evidence for an internal control.                | `prb evidence upload <file>` | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/evidence/upload/upload.go#L63) |
-| [`prb evidence view`](#prb-evidence-view)     | View an evidence.                                       | `prb evidence view <id>`     | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/evidence/view/view.go#L90)     |
+| [`prb evidence view`](#prb-evidence-view)     | View an evidence.                                       | `prb evidence view <id>`     | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/evidence/view/view.go#L88)     |
 
 ## prb evidence
 
@@ -165,4 +165,4 @@ Requires 1 positional argument.
 | `--json`         | boolean | `false` | —        | Output JSON (same as --output json)  |
 | `--output`, `-o` | string  | `""`    | —        | Output format: json, table (default) |
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/evidence/view/view.go#L90).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/evidence/view/view.go#L88).

@@ -312,6 +312,10 @@ export const n8nResourceItems = [
     slug: "docs/developers/api/n8n/resources/asset",
   },
   {
+    label: "Asset Change Event",
+    slug: "docs/developers/api/n8n/resources/asset-change-event",
+  },
+  {
     label: "Attachment",
     slug: "docs/developers/api/n8n/resources/attachment",
   },
