@@ -1,12 +1,14 @@
 ---
 title: ElevenLabs
-description: Connect ElevenLabs as an access source using an API key granted the Workspace Members Read permission, so Probo can list your workspace members and review who holds an admin seat in the workspace.
+description: Connect ElevenLabs as an access source using an API key granted the Workspace Members Read permission, plus the region of a data residency workspace, so Probo can list your workspace members and review who holds an admin seat in the workspace.
 ---
 
 Probo reads your ElevenLabs workspace members through the ElevenLabs API so you can review who has access.
 
 :::caution
 Use an API key that carries the **Workspace Members: Read** access (`workspace_members_read`), created under **Developers** > **API Keys**. A key whose scope restriction leaves that permission out is refused when Probo asks for the member list, so the source cannot sync.
+
+If your workspace is on an ElevenLabs data residency environment, such as `eu.residency.elevenlabs.io`, create the key in that environment. Each residency environment has its own accounts and its own keys, separate from `elevenlabs.io`, and Probo sends the key to the API address of the region you enter.
 :::
 
 ## Prerequisites
@@ -15,6 +17,7 @@ Use an API key that carries the **Workspace Members: Read** access (`workspace_m
 - An ElevenLabs account that can create API keys for the workspace you want to review
 - An API key granted the **Workspace Members: Read** permission. ElevenLabs lets you restrict a key to selected endpoints, so select that permission explicitly
 - A key that does not expire. ElevenLabs lets a user API key carry an expiry as short as 15 minutes, and a connector whose key expires stops syncing without any change on the Probo side. A service account key, available to multi-seat workspaces, does not expire
+- For a workspace on a data residency environment, its region: `eu` for `eu.residency.elevenlabs.io`, `in` for `in.residency.elevenlabs.io`, or `sg` for `sg.residency.elevenlabs.io`. These environments are available on the ElevenLabs Enterprise plan, and each one is separate from `elevenlabs.io`, with its own API address and its own keys. Leave the region out for a workspace on `elevenlabs.io`
 
 ## Collected Fields
 
@@ -24,13 +27,13 @@ Use an API key that carries the **Workspace Members: Read** access (`workspace_m
 | Email       | `email`                                                  |                                                                                                                             |
 | Role        | `seat_type`, `is_owner`                                  | `workspace_admin`, `workspace_member` and `workspace_lite_member` map to Workspace Admin, Workspace Member and Workspace Lite Member. An owner also carries Owner, since ownership sits on top of a seat |
 | Admin       | `is_owner`, `seat_type`                                  | Flagged for the workspace owner and for anyone holding the `workspace_admin` seat                                            |
-| Status      | `is_locked`                                              | A locked member is listed as inactive. They keep their seat and their history, so they stay in the campaign rather than disappearing from it |
+| Status      | `is_locked`                                              | A locked member is listed as inactive. They keep their seat and their history, so they stay in the campaign |
 | MFA         | <Badge text="Not supported" class="badge-unsupported" /> |                                                                                                                             |
 | Last login  | <Badge text="Not supported" class="badge-unsupported" /> |                                                                                                                             |
 | External ID | `user_id`                                                | Stable identifier used to track the account across reviews                                                                  |
 | Created at  | <Badge text="Not supported" class="badge-unsupported" /> |                                                                                                                             |
 
-The members endpoint returns the whole workspace in one response, and that response includes locked members. A campaign therefore covers everyone in the workspace, with no paging to follow.
+The members endpoint returns the whole workspace in one response, and that response includes locked members. A campaign therefore covers every member of the workspace, with no paging to follow. ElevenLabs leaves service accounts out of that response, so they do not appear in the campaign.
 
 ## Step 1: Create an API Key
 
@@ -38,7 +41,7 @@ import { Steps, Badge } from "@astrojs/starlight/components";
 
 <Steps>
 
-1. In the ElevenLabs dashboard, open **Developers** and go to **API Keys**.
+1. In the ElevenLabs dashboard, open **Developers** and go to **API Keys**. For a data residency workspace, sign in at that environment's address, such as `eu.residency.elevenlabs.io`, and create the key there.
 2. Click **Create Key** and name it, for example `Probo Access Review`.
 3. Under the key's access restrictions, grant **Workspace Members: Read**. Leave the credit quota and IP allowlist as they are unless your policy requires them, and do not set an expiry, or the connector stops syncing when the key expires.
 4. Copy the key and store it securely. ElevenLabs shows it only once.
@@ -51,7 +54,7 @@ import { Steps, Badge } from "@astrojs/starlight/components";
 
 1. In Probo, go to **Settings** > **Connectors** and click **Add more** to open the **Marketplace**.
 2. Find **ElevenLabs** and open it.
-3. Enter a **Name** for the connection (e.g. `main`), paste the key into **API key**, and click **Connect**.
+3. Enter a **Name** for the connection (e.g. `main`) and paste the key into **API key**. For a data residency workspace, enter its region in **Data residency (eu, in or sg)**. Leave that field empty for `elevenlabs.io`. Click **Connect**.
 4. Go to **Access Review** > **Sources**, click **Add sources**, tick **ElevenLabs**, and click **Add**.
 
 </Steps>
@@ -60,5 +63,5 @@ Probo pulls the workspace members into your campaigns.
 
 ## Troubleshooting
 
-- **Key rejected.** ElevenLabs refuses a key it will not accept with a `400` and an authentication error, where most APIs answer `401`. Probo treats both as a rejected credential. Check that the key was copied whole and has not been revoked.
-- **No members appear.** The key needs the **Workspace Members: Read** permission. A key without it authenticates but cannot read the roster. Edit the key under **Developers** > **API Keys**, or create a new key with the permission selected.
+- **The connector shows Disconnected.** ElevenLabs refused the key. The key does not have **Workspace Members: Read**, was not copied whole, or was revoked or has expired. ElevenLabs answers an unknown key with a `400` and an authentication error, where most APIs answer `401`, and Probo treats both as a rejected credential. Add the permission to the key under **Developers** > **API Keys**, or create a new key. For a new key, click **Update API key** (the key icon) on the ElevenLabs connector in **Settings** > **Connectors**, paste the key, and click **Save API key**. The connector keeps its name and its source.
+- **The connector shows Disconnected and the key is valid.** Check the region. Probo sends the key to the API address of the region you entered, and ElevenLabs expects the key and the address to come from the same environment. A workspace on a data residency environment needs its region in **Data residency (eu, in or sg)**, and a workspace on `elevenlabs.io` needs that field empty. You cannot change the region on an existing connector. Delete its source in **Access Review** > **Sources** if you added one, disconnect the connector in **Settings** > **Connectors**, and connect again with the right region.
