@@ -111,6 +111,14 @@ and Asana sync (publish, link, and project mapping), assets, audits, findings,
 privacy, third parties, access reviews, the compliance portal, webhooks, cookie
 consent, and other compliance workflows.
 
+Since probod v0.363.0, a document has a single history and a published
+version is a tag on a revision. `listDocumentVersions` is removed: call
+`listDocumentRevisions` with `filter.versioned` set to `true` to list
+versions, then `getDocumentVersion`. `approver_ids` in `publishDocument`
+requests approval for a minor version as well as a major one, and
+`addDocument` takes `starting_major` and `starting_minor`. Update agents and
+prompts that still call the removed tool.
+
 To attach a link as evidence, `addInternalControlLinkEvidence` takes an HTTP or
 HTTPS URL and uploads it to an internal control as a `.uri` file, the same
 evidence the console link form creates.

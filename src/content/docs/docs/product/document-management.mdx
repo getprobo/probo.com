@@ -7,7 +7,7 @@ import { LinkCard, CardGrid } from "@astrojs/starlight/components";
 import MermaidDiagram from "../../../../components/docs/MermaidDiagram.astro";
 import documentLifecycle from "./document-lifecycle.mermaid?raw";
 
-Probo documents are controlled records for policies, procedures, reports, and other compliance material. A document has a lifecycle; its versions preserve the content and decisions that were current at a point in time.
+Probo documents are controlled records for policies, procedures, reports, and other compliance material. A document has a single history of revisions; a published version is a tag on one of those revisions and preserves the content and decisions that were current at that point in time.
 
 <MermaidDiagram
   chart={documentLifecycle}
@@ -20,20 +20,27 @@ Each document opens on a single page. Properties, linked controls, approvers, an
 
 The toolbar shows who else has the document open, and each collaborator's caret has its own color. Archive, unarchive, delete, and **Download PDF** are in the page menu. Generated documents open in view mode only, and the page says why.
 
-The page keeps its mode and side column (open comments, comment history, or versions) in the URL, so a reload or a shared link opens the same view. Once the approvers, signatories, or linked controls card holds more than one page of entries, it shows a search field.
+The page keeps its mode and side column (open comments, comment history, or document history) in the URL, so a reload or a shared link opens the same view. Once the approvers, signatories, or linked controls card holds more than one page of entries, it shows a search field.
 
 ## Versions and publication
 
-Edit work in a draft version. Click **Publish** to create the version intended for use or review:
+Edit the document in place. Each change is saved to the document's history as a revision. Click **Publish** to create a version, a tag on the revision current at that moment:
 
 - **Changelog:** describe what changed in this version. It is required.
-- **Approvers:** a major version waits for these people to approve it before it is published. A minor version publishes right away.
+- **Version number:** **Major** starts the next version number and cancels the signature requests of earlier major versions. **Minor** keeps the current major version and the signature requests open on it.
+- **Request approval:** add the approvers who must sign off before the version is published, for a minor or a major version. Without approval the version is published right away. Publishing a major version without approval clears the document's default approvers.
 
-Open suggestions do not block publishing. The publish dialog warns about open comments and suggestions, and open suggestions are left out of the published version. They stay open in the draft, so you can still accept or reject them later.
+When a minor version is approved, the signature requests open on the previous version carry over to it. A version ends its revision, so edits made after publishing go into a new revision and never move the version's tag.
 
-In **Viewing** mode, open **Versions** to list every published version beside the document. Opening one shows it read only and adds a `version` parameter to the URL, so you can share a link to that exact version. Click **Show latest** to go back to the current version.
+When you create a document, the optional **Starting version** field (`major.minor`, for example `3.2`) sets the number of its first published version, which helps when the document already has a version history outside Probo. Later versions count up from it. Without it, the first version is 1.0 for a major publish or 0.1 for a minor one.
+
+Open suggestions do not block publishing. The publish dialog warns about open comments and suggestions, and open suggestions are left out of the published version. They stay open on the document, so you can still accept or reject them later.
+
+In **Viewing** mode, open **History** to list the document's revisions, with each published version shown as a tag on its revision. Turn on **Versions only** to list the tagged revisions alone. Opening a revision shows it read only and adds a `revision` parameter to the URL, so you can share a link to that exact state. Older links with a `version` parameter still work and open the revision that version tags. Click **Show latest** to go back to the current version.
 
 The side column follows the version on screen. A previous version shows its own approval decisions, read only, and its own signatures, so you can see who approved and signed that exact version.
+
+Versions published before probod v0.363.0 appear in the history once the `link-document-versions` command has linked each one to the revision it was taken at. A version whose content matches no revision stays out of the history.
 
 Archived documents remain part of the record but are removed from active use. Avoid editing a document merely to change its approval history; create a new version when the controlled content changes.
 
@@ -86,6 +93,8 @@ Documents can be exported as PDF, one at a time from **Download PDF** or in bulk
 Access to drafts, approvals, and signatures follows organization authorization. Portal visitors use a separate access workflow for restricted published documents; see [Visitor access and NDA](/docs/product/compliance-portal/visitor-access-and-nda). Use the audit log when investigating changes to controlled records. See [Roles and permissions](/docs/product/roles-and-permissions).
 
 ## Automation
+
+The history is one list in every interface: GraphQL `Document.history` and the MCP `listDocumentRevisions` tool take a `versioned` filter to return tagged revisions only, and the n8n **Get History** operation has an **Only Versioned** option. `publishDocument` requests approval for a minor or a major version when you pass approvers, and `bulkPublishDocuments` takes an optional `requestApproval`: each document with default approvers asks them first, which is the default for a major version, and the others publish directly. Bulk publishing never changes the default approvers; in the console, the **Publish documents** dialog shows this as **Request approval from the default approvers**. `createDocument` (MCP `addDocument`, n8n **Starting Version**) sets the starting version number.
 
 Approval decision and signature lists take a name search (`query`) on the approver or signatory, in GraphQL, MCP, and the n8n **Get Many Approval Decisions** and **Get Many Signatures** operations.
 
