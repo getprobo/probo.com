@@ -35,6 +35,17 @@ On every container start:
 This makes `PROBOD_ENCRYPTION_KEY` the switch between environment-generated and
 directly managed configuration.
 
+<Aside
+  type="caution"
+  title="Remove ElevenLabs endpoint variables before upgrading"
+>
+  Since probod v0.364.0, the `PROBOD_CONNECTOR_ELEVENLABS_ENDPOINT_*` variables
+  are no longer read, and probod refuses to start while any of them is set.
+  Unset them before upgrading. ElevenLabs data residency is now set on each
+  [ElevenLabs connector](/docs/product/access-review/elevenlabs) instead of
+  through deployment-wide endpoint variables.
+</Aside>
+
 ## Required inputs
 
 `probod-bootstrap` requires four persistent secrets:
