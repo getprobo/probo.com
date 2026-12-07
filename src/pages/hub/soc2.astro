@@ -20,12 +20,12 @@ const tableOfContents = [
 
 <Layout
   title="What is SOC 2? The Complete SOC 2 Guide for 2026"
-  description="Learn everything about SOC 2 compliance: requirements, costs, timeline, and Type 1 vs Type 2 differences. Your complete guide to achieving SOC 2 certification."
+  description="Learn everything about SOC 2 compliance: requirements, costs, timeline and checklist. Your complete guide to achieving SOC 2 certification."
   ogImage="/hub/soc2-og.png"
 >
   <ArticleSchema
     title="What is SOC 2? The Complete SOC 2 Guide for 2026"
-    description="Learn everything about SOC 2 compliance: requirements, costs, timeline, and Type 1 vs Type 2 differences. Your complete guide to achieving SOC 2 certification."
+    description="Learn everything about SOC 2 compliance: requirements, costs, timeline and checklist. Your complete guide to achieving SOC 2 certification."
     url="https://www.probo.com/hub/soc2"
     image="https://www.probo.com/hub/soc2-og.png"
     datePublished="2024-01-15"
@@ -388,123 +388,24 @@ const tableOfContents = [
           <h2
             class="text-foreground mb-6 text-2xl font-semibold tracking-[-0.01em] sm:text-[1.75rem]"
           >
-            SOC 2 Type 1 vs Type 2: Which Do You Need?
+            Which report: Type 1 or Type 2
           </h2>
           <div class="text-muted-foreground space-y-6 leading-relaxed">
             <p>
-              One of the most common questions from organizations beginning
-              their SOC 2 journey centers on the difference between Type 1 and
-              Type 2 reports. The distinction is straightforward but has
-              significant implications for cost, timeline, and customer
-              acceptance.
+              Both reports cover the same controls. A Type 1 checks that they
+              are designed correctly on one date. A Type 2 checks that they also
+              worked over a period, at least three months for a first report.
+              Your customers' security teams expect the Type 2, so for most
+              startups that is the one to start.
             </p>
-
-            <!-- Type 1 -->
-            <div>
-              <h3 class="text-foreground mb-2 text-lg font-semibold">
-                Type 1: Point-in-Time Assessment
-              </h3>
-              <p>
-                A SOC 2 Type 1 report evaluates whether your controls are
-                suitably designed and implemented as of a specific date. Think
-                of it as a snapshot: the auditor examines your policies,
-                procedures, and systems at a single point in time to determine
-                whether they could effectively meet the Trust Services Criteria.
-              </p>
-              <p class="mt-2">
-                Type 1 reports are valuable for organizations that need to
-                demonstrate compliance quickly, perhaps to close an urgent
-                enterprise deal or satisfy an investor requirement. However,
-                they have limitations: a Type 1 report doesn't provide evidence
-                that controls actually operated effectively over time.
-              </p>
-            </div>
-
-            <!-- Type 2 -->
-            <div>
-              <h3 class="text-foreground mb-2 text-lg font-semibold">
-                Type 2: Period of Time Assessment
-              </h3>
-              <p>
-                A SOC 2 Type 2 report goes further, evaluating both the design
-                and operating effectiveness of controls over a defined period,
-                typically 6 to 12 months. Auditors test whether controls not
-                only exist but actually functioned as intended throughout the
-                observation window.
-              </p>
-              <p class="mt-2">
-                Type 2 reports carry significantly more weight with enterprise
-                customers and procurement teams. They demonstrate sustained
-                commitment to security rather than point-in-time compliance
-                theater. Most mature organizations require Type 2 reports from
-                their vendors.
-              </p>
-            </div>
-
-            <!-- Cost Comparison Table -->
-            <div>
-              <h3 class="text-foreground mb-4 text-lg font-semibold">
-                Cost Comparison: Type 1 vs Type 2
-              </h3>
-              <p class="mb-4">
-                The additional rigor of Type 2 audits translates to higher costs
-                and longer timelines:
-              </p>
-              <div class="overflow-x-auto">
-                <table class="w-full border-collapse text-sm">
-                  <thead>
-                    <tr class="border-border-low border-b">
-                      <th
-                        class="text-foreground py-3 pr-4 text-left font-semibold"
-                        >Factor</th
-                      >
-                      <th
-                        class="text-foreground py-3 pr-4 text-left font-semibold"
-                        >Type 1</th
-                      >
-                      <th class="text-foreground py-3 text-left font-semibold"
-                        >Type 2</th
-                      >
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr class="border-border-low border-b">
-                      <td class="py-3 pr-4">Audit Duration</td>
-                      <td class="py-3 pr-4">2-4 weeks</td>
-                      <td class="py-3">2-4 weeks ( after observation period)</td
-                      >
-                    </tr>
-                    <tr class="border-border-low border-b">
-                      <td class="py-3 pr-4">Observation Period</td>
-                      <td class="py-3 pr-4">None</td>
-                      <td class="py-3">6-12 months</td>
-                    </tr>
-                    <tr class="border-border-low border-b">
-                      <td class="py-3 pr-4">Typical Audit Cost</td>
-                      <td class="py-3 pr-4">$15,000-$40,000</td>
-                      <td class="py-3">$30,000-$100,000+</td>
-                    </tr>
-                    <tr class="border-border-low border-b">
-                      <td class="py-3 pr-4">Time to Report</td>
-                      <td class="py-3 pr-4">2-3 months</td>
-                      <td class="py-3">9-15 months</td>
-                    </tr>
-                    <tr>
-                      <td class="py-3 pr-4">Customer Acceptance</td>
-                      <td class="py-3 pr-4">Limited</td>
-                      <td class="py-3">High</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="mt-4">
-                Many organizations adopt a phased approach: achieving Type 1
-                first to demonstrate commitment and unlock near-term
-                opportunities, then transitioning to Type 2 for long-term
-                credibility. This strategy balances immediate business needs
-                with sustainable compliance maturity.
-              </p>
-            </div>
+            <p>
+              We compare the two in detail, with costs, timelines and the rare
+              cases where a Type 1 is worth it, in
+              <a
+                href="/hub/soc2-type1-vs-type2"
+                class="text-[#5d770d] hover:underline">SOC 2 Type 1 vs Type 2</a
+              >.
+            </p>
           </div>
         </section>
 
@@ -1030,8 +931,11 @@ const tableOfContents = [
                   <span class="text-muted-foreground">•</span>
                   <span
                     ><strong class="text-foreground">Report type:</strong>
-                    Type 1 can be achieved in 2-4 months with adequate preparation.
-                    Type 2 requires an additional 6-12 month observation period.</span
+                    A Type 2 adds an observation period, usually three months for
+                    a first report (<a
+                      href="/hub/soc2-type1-vs-type2"
+                      class="text-[#5d770d] hover:underline">Type 1 vs Type 2</a
+                    >).</span
                   >
                 </li>
                 <li class="flex items-start gap-2">

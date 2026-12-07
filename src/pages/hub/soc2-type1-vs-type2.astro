@@ -12,14 +12,15 @@ import { blogDate } from "../../lib/blog";
 import { getCanonicalUrl } from "../../lib/i18n.ts";
 import "../../styles/journal.css";
 
-const pageTitle = "SOC 2 Type 1 vs Type 2: which one you need";
+const pageTitle =
+  "SOC 2 Type 1 vs Type 2: Differences, Cost and Which You Need";
 const pageDescription =
-  "SOC 2 Type 1 checks your controls on one day. Type 2 checks them over 3+ months. What each costs, how long it takes, and when Type 1 is worth it.";
+  "SOC 2 Type 1 vs Type 2: Type 1 checks your controls on one day, Type 2 over 3+ months. The differences, what each costs, and which one to get first.";
 const deck =
   "Same checklist. Type 1 checks it on one day, Type 2 over at least three months. How to pick, what each costs, and what to show your customer while the audit runs.";
 const author = "Arthur Mayoux";
 const datePublished = "2026-04-07";
-const dateModified = "2026-11-06";
+const dateModified = "2026-12-07";
 const canonical = getCanonicalUrl(Astro.url);
 
 const toc = [
@@ -104,6 +105,26 @@ const faqs = [
     question: "Do enterprise customers accept a SOC 2 Type 1?",
     answer:
       "Some accept it as a temporary answer, almost always with a follow-up question: when is the Type 2? Large enterprises and regulated buyers generally want the Type 2. If a buyer needs something today, an auditor's engagement letter with the audit dates, plus a completed security questionnaire, often does the same job as a Type 1.",
+  },
+  {
+    question: "Which should a startup get first, SOC 2 Type 1 or Type 2?",
+    answer:
+      "Type 2, in almost every case. The preparation is the same, the audit fee is in the same range, and the Type 2 is the report your customers' security teams will ask for anyway. Start the observation period as soon as your controls are in place, and show the auditor's engagement letter while it runs.",
+  },
+  {
+    question: "Is there a separate checklist for SOC 2 Type 1?",
+    answer:
+      "No. Type 1 and Type 2 use the same Trust Services Criteria and the same controls. The difference is the evidence: a Type 1 auditor looks at how your controls are set up on one date, a Type 2 auditor samples how they ran across the whole period, such as every access review and every offboarding.",
+  },
+  {
+    question: "When is a SOC 2 Type 1 the right choice?",
+    answer:
+      "When a specific deal needs a report within about six weeks and the buyer will not accept an engagement letter. Then a Type 1 gets you a report fast, and you run the Type 2 observation period right after. Without that deadline, a Type 1 is a second report to pay for and manage.",
+  },
+  {
+    question: "What is the difference between SOC 1 and SOC 2?",
+    answer:
+      "A SOC 1 report covers controls that affect your customers' financial reporting, for example if you run payroll or billing for them. A SOC 2 covers security and the other Trust Services Criteria, and it is the one software buyers ask for. Both come as Type 1 or Type 2.",
   },
 ];
 
