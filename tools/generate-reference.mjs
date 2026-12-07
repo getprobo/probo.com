@@ -1187,6 +1187,11 @@ async function generateEnvironmentReference() {
     join(providerRoot, "builtin.go"),
     "utf8",
   );
+  const providerSources = await Promise.all(
+    (await readdir(providerRoot))
+      .filter((name) => name.endsWith(".go") && !name.endsWith("_test.go"))
+      .map((name) => readFile(join(providerRoot, name), "utf8")),
+  );
   const connectorProviderSource = await readFile(
     join(sourceRoot, "pkg/coredata/connector_provider.go"),
     "utf8",
@@ -1197,6 +1202,7 @@ async function generateEnvironmentReference() {
     builderPath,
     builtinProviderSource,
     connectorProviderSource,
+    providerSources.join("\n"),
   );
 
   const required = new Set([
@@ -1259,6 +1265,7 @@ function addDynamicConnectorVariables(
   file,
   builtinProviderSource,
   connectorProviderSource,
+  providerSource,
 ) {
   const lines = source.split("\n");
   const providerPattern =
@@ -1320,7 +1327,12 @@ function addDynamicConnectorVariables(
     if (!provider) {
       throw new Error(`Cannot resolve connector provider ${providerName}`);
     }
-    for (const field of fields) {
+    const overridable = overridableEndpointFields(
+      providerSource,
+      `${registration[1]}Registration`,
+      fields,
+    );
+    for (const field of overridable) {
       const name = `PROBOD_CONNECTOR_${provider}_ENDPOINT_${field}`;
       if (!occurrences.has(name)) {
         occurrences.set(name, { file, line: endpointLine });
@@ -1336,6 +1348,56 @@ function addDynamicConnectorVariables(
       `Expected five dynamic PROBOD variable expressions in ${file}, found ${unresolved.length}`,
     );
   }
+}
+
+// probod refuses an endpoint override for a field the provider has no static
+// value for, and any override when the registration sets
+// EndpointOverrideUnsupported, so only the fields it accepts are listed.
+function overridableEndpointFields(providerSource, functionName, fields) {
+  const body = goFunctionBody(providerSource, functionName);
+
+  if (/\bEndpointOverrideUnsupported:/.test(body)) return [];
+  if (!/\bEndpoints:/.test(body)) {
+    const delegate = body.match(
+      /return\s+([a-z][A-Za-z0-9]*Registration[A-Za-z0-9]*)\(/,
+    );
+    return delegate
+      ? overridableEndpointFields(providerSource, delegate[1], fields)
+      : [];
+  }
+
+  let literal = body.match(/\bEndpoints:\s*Endpoints\{([^}]*)\}/)?.[1];
+  if (literal === undefined) {
+    const helper = body.match(/\bEndpoints:\s*([a-z][A-Za-z0-9]*)\(/);
+    if (!helper) return fields;
+    literal = goFunctionBody(providerSource, helper[1]).match(
+      /return\s+Endpoints\{([^}]*)\}/,
+    )?.[1];
+    if (literal === undefined) return fields;
+  }
+
+  const fieldNames = {
+    Auth: "AUTH",
+    Token: "TOKEN",
+    Probe: "PROBE",
+    Identity: "IDENTITY",
+    APIBase: "API_BASE",
+  };
+  const present = new Set(
+    [...literal.matchAll(/(?:^|[\s,{])([A-Z][A-Za-z]*):\s*(?!"")\S/g)].map(
+      (match) => fieldNames[match[1]],
+    ),
+  );
+  return fields.filter((field) => present.has(field));
+}
+
+function goFunctionBody(source, functionName) {
+  const start = source.search(new RegExp(`^func ${functionName}\\(`, "m"));
+  if (start === -1) throw new Error(`Cannot find ${functionName}`);
+  const end = source.indexOf("\n}\n", start);
+  return source
+    .slice(start, end === -1 ? undefined : end)
+    .replace(/(^|\s)\/\/.*$/gm, "$1");
 }
 
 function environmentUsage(name, sources) {
