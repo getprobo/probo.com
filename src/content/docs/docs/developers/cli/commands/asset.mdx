@@ -22,7 +22,7 @@ Every command also inherits the [global flags](/docs/developers/cli/commands#glo
 | [`prb asset create`](#prb-asset-create)           | Create a new asset.                           | `prb asset create`           | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/create/create.go#L73)    |
 | [`prb asset delete`](#prb-asset-delete)           | Delete an asset.                              | `prb asset delete <id>`      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/delete/delete.go#L43)    |
 | [`prb asset list`](#prb-asset-list)               | List assets in an organization.               | `prb asset list`             | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/list/list.go#L73)        |
-| [`prb asset publish`](#prb-asset-publish)         | Publish the asset list as a document version. | `prb asset publish`          | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/publish/publish.go#L83)  |
+| [`prb asset publish`](#prb-asset-publish)         | Publish the asset list as a document version. | `prb asset publish`          | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/publish/publish.go#L84)  |
 | [`prb asset update`](#prb-asset-update)           | Update an asset.                              | `prb asset update <id>`      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/update/update.go#L67)    |
 | [`prb asset view`](#prb-asset-view)               | View an asset.                                | `prb asset view <id>`        | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/view/view.go#L66)        |
 
@@ -205,11 +205,12 @@ prb asset publish
 
 ### Flags
 
-| Flag         | Type         | Default | Required | Description                                                 |
-| ------------ | ------------ | ------- | -------- | ----------------------------------------------------------- |
-| `--approver` | string array | `[]`    | —        | Approver profile ID (can be repeated; ignored with --minor) |
-| `--minor`    | boolean      | `false` | —        | Publish as a minor version (no approval flow)               |
-| `--org`      | string       | `""`    | —        | Organization ID                                             |
+| Flag         | Type         | Default | Required | Description                                                               |
+| ------------ | ------------ | ------- | -------- | ------------------------------------------------------------------------- |
+| `--approver` | string array | `[]`    | —        | Approver profile ID (can be repeated; ignored with --minor)               |
+| `--asset`    | string array | `[]`    | —        | Asset ID to include (can be repeated; omit to publish every active asset) |
+| `--minor`    | boolean      | `false` | —        | Publish as a minor version (no approval flow)                             |
+| `--org`      | string       | `""`    | —        | Organization ID                                                           |
 
 ### Examples
 
@@ -221,7 +222,7 @@ prb asset publish --org ORG_ID
 prb asset publish --org ORG_ID --approver PROFILE_ID1 --approver PROFILE_ID2
 ```
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/publish/publish.go#L83).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/publish/publish.go#L84).
 
 ## prb asset update
 

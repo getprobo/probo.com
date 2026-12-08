@@ -16,7 +16,7 @@ Every command also inherits the [global flags](/docs/developers/cli/commands#glo
 | Command                                   | Description                                              | Usage                           | Source                                                                                                         |
 | ----------------------------------------- | -------------------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | [`prb file`](#prb-file)                   | Upload and download private files embedded in rich text. | `prb file <command>`            | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/attachment/attachment.go#L31)        |
-| [`prb file download`](#prb-file-download) | Download a private file.                                 | `prb file download <id> [path]` | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/attachment/download/download.go#L46) |
+| [`prb file download`](#prb-file-download) | Download a private file.                                 | `prb file download <id> [path]` | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/attachment/download/download.go#L42) |
 | [`prb file upload`](#prb-file-upload)     | Upload a private file for rich text.                     | `prb file upload <file>`        | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/attachment/upload/upload.go#L65)     |
 
 ## prb file
@@ -63,7 +63,7 @@ prb file download <id> ./evidence.pdf
 prb file download <id> -
 ```
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/attachment/download/download.go#L46).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/attachment/download/download.go#L42).
 
 ## prb file upload
 
