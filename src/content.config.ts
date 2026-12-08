@@ -82,6 +82,8 @@ const stories = defineCollection({
     /** Logo asset for light UI (e.g. story cards); falls back to `logo` */
     logoLightBg: z.string().optional(),
     invertLogo: z.boolean().optional().default(true),
+    /** Logo for story cards, shown in its own colours (no white filter) */
+    cardLogo: z.string().optional(),
     /** Floating logo placement on story cards; default bottom-left */
     company: z.object({
       name: z.string(),

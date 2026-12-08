@@ -93,9 +93,10 @@ const url =
     ? story.id.replace("/", "/stories/")
     : `stories/${story.id}`);
 
-const heroLogo = images(story.data.logo);
-const logoFilter =
-  "[filter:brightness(0)_invert(1)_drop-shadow(0_2px_10px_rgba(0,0,0,0.28))_drop-shadow(0_16px_36px_rgba(0,0,0,0.2))]";
+const heroLogo = images(story.data.cardLogo ?? story.data.logo);
+const logoFilter = story.data.cardLogo
+  ? ""
+  : "[filter:brightness(0)_invert(1)_drop-shadow(0_2px_10px_rgba(0,0,0,0.28))_drop-shadow(0_16px_36px_rgba(0,0,0,0.2))]";
 const lh = story.data.logoHeight ?? 23;
 const logoSizeClass =
   lh <= 23

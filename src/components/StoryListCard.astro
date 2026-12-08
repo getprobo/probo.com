@@ -25,7 +25,7 @@ const url =
 
 const title = data.title.replace(/\s*\n\s*/g, " ");
 const cover = images(data.previewImage ?? data.image);
-const logo = images(data.logo);
+const logo = images(data.cardLogo ?? data.logo);
 const lh = data.logoHeight ?? 23;
 const logoSize =
   lh <= 23 ? "h-6 sm:h-7" : lh <= 38 ? "h-7 sm:h-8" : "h-8 sm:h-9";
@@ -86,7 +86,7 @@ const interviewSrc =
     <Image
       src={logo}
       alt={`${data.company.name} logo`}
-      class={`absolute bottom-4 left-4 block w-auto max-w-[60%] ${logoSize} [filter:brightness(0)_invert(1)] transition-opacity duration-500 group-data-[previewing]/media:opacity-0 sm:bottom-5 sm:left-5`}
+      class={`absolute bottom-4 left-4 block w-auto max-w-[60%] ${logoSize} ${data.cardLogo ? "" : "[filter:brightness(0)_invert(1)]"} transition-opacity duration-500 group-data-[previewing]/media:opacity-0 sm:bottom-5 sm:left-5`}
     />
     {
       interviewSrc && (
