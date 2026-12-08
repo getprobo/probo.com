@@ -90,11 +90,15 @@ Signature requests also belong to a document version. A request can be completed
 
 Documents can be exported as PDF, one at a time from **Download PDF** or in bulk from the document list, and linked to controls and internal controls. A controlled document explains what the organization intends to do; evidence demonstrates that an internal control operated. Keeping those roles distinct makes audit review clearer.
 
+**Download PDF** works in every status. It exports the version pending approval, else the latest published version, else the draft, and the dialog says which one it exports. A draft has no signatures, so the signatures option is hidden and the file downloads as `<title>-draft.pdf`. Bulk exports from the document list can include drafts and documents pending approval.
+
 Access to drafts, approvals, and signatures follows organization authorization. Portal visitors use a separate access workflow for restricted published documents; see [Visitor access and NDA](/docs/product/compliance-portal/visitor-access-and-nda). Use the audit log when investigating changes to controlled records. See [Roles and permissions](/docs/product/roles-and-permissions).
 
 ## Automation
 
 The history is one list in every interface: GraphQL `Document.history` and the MCP `listDocumentRevisions` tool take a `versioned` filter to return tagged revisions only, and the n8n **Get History** operation has an **Only Versioned** option. `publishDocument` requests approval for a minor or a major version when you pass approvers, and `bulkPublishDocuments` takes an optional `requestApproval`: each document with default approvers asks them first, which is the default for a major version, and the others publish directly. Bulk publishing never changes the default approvers; in the console, the **Publish documents** dialog shows this as **Request approval from the default approvers**. `createDocument` (MCP `addDocument`, n8n **Starting Version**) sets the starting version number.
+
+To export the live document as it stands, use GraphQL `exportDocumentPDF`, the MCP `exportDocumentPDF` tool, the n8n **Export PDF** operation, or `prb document export`. A draft that was never published or sent for approval can be exported, and a published document exports its unpublished edits too. The PDF is numbered as the next major version, has no signatures, and can carry a watermark.
 
 Approval decision and signature lists take a name search (`query`) on the approver or signatory, in GraphQL, MCP, and the n8n **Get Many Approval Decisions** and **Get Many Signatures** operations.
 
