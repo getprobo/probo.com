@@ -24,6 +24,8 @@ Workload identity is the pattern AWS recommends for third-party access. There is
 
 CloudTrail names every session `probo-<organizationId>`, so you can attribute each API call to your Probo organization.
 
+The same connected account also feeds [asset inventory sync](/docs/product/assets-and-obligations#asset-inventory) when asset inventory is enabled for your organization. The audit role's read-only policies already cover the services Probo lists, so there is nothing else to deploy. If the role cannot list one kind of asset, only that kind is skipped.
+
 ## Prerequisites
 
 - Probo organization administrator access

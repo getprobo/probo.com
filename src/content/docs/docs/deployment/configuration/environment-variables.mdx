@@ -106,6 +106,23 @@ for CIMD are configured separately. See the [OAuth 2.0 server variable
 reference](/docs/deployment/configuration/environment-reference#oauth-20-server)
 for the supported settings and defaults.
 
+### Tracing
+
+`probod` exports OpenTelemetry traces over OTLP to `PROBOD_TRACING_ADDR`
+(default `localhost:4318`). When you do not run a collector, set
+`PROBOD_TRACING_ENABLED=false` so the exporter does not start. Unset, it stays
+on. An empty `PROBOD_TRACING_ADDR` does not turn tracing off. Incoming W3C
+trace IDs still appear in the logs with tracing off. In a hand-written config
+file, the same switch is `unit.tracing.enabled: false`.
+
+```bash
+PROBOD_TRACING_ENABLED=false
+```
+
+See the [tracing variable
+reference](/docs/deployment/configuration/environment-reference) for batch and
+timeout settings.
+
 ## Compliance Portal TLS
 
 Compliance Portals listen separately from the console and API because they

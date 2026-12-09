@@ -45,6 +45,7 @@ unit:
   metrics:
     addr: "0.0.0.0:8081"
   tracing:
+    enabled: true
     addr: "otel-collector:4318"
     max-batch-size: 512
     batch-timeout: 5
@@ -108,7 +109,7 @@ probod:
         tls-required: true
 ```
 
-Omit tracing when you do not run an OpenTelemetry collector. For S3 on AWS,
+Set `tracing.enabled: false` when you do not run an OpenTelemetry collector. A config without that key keeps the exporter on, so omitting the `tracing` block is not enough. For S3 on AWS,
 omit static access keys when the workload has an IAM role. For another
 S3-compatible service, set `endpoint` and, when required,
 `use-path-style: true`.

@@ -119,6 +119,10 @@ requests approval for a minor version as well as a major one, and
 `addDocument` takes `starting_major` and `starting_minor`. Update agents and
 prompts that still call the removed tool.
 
+`publishAssetList` takes an optional `asset_ids` list to publish only the
+selected active assets. Omit it, or send an empty list, to publish every active
+asset as before.
+
 To attach a link as evidence, `addInternalControlLinkEvidence` takes an HTTP or
 HTTPS URL and uploads it to an internal control as a `.uri` file, the same
 evidence the console link form creates.

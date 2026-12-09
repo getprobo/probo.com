@@ -13,6 +13,21 @@ An asset represents something the organization needs to understand and protect, 
 
 Link assets to the controls, internal controls, risks, and other records that explain how they are protected. An asset inventory is useful only while it reflects the systems the organization actually operates, so assign ownership and review it when architecture changes.
 
+### Asset inventory
+
+The **Assets** page lists manual assets and the assets discovered by inventory sync in one register. Filter it by provider, kind, and owner, or search by name. Open a discovered asset to see its details, such as its kind, region, external ID, and the connector it came from. Deactivated assets stay under their own tab and can be restored.
+
+Inventory sync discovers assets from a connected [AWS account](/docs/product/access-review/aws), with the same read-only audit role used for access reviews. It lists:
+
+- compute and data: EC2 instances, S3 buckets, Lambda functions, load balancers, DynamoDB tables, EKS clusters, ECS services, API Gateway REST APIs, CloudFront distributions, and RDS databases with their snapshots, subnet groups, parameter groups, and automated backups;
+- the network they sit on: VPCs, subnets, NAT and internet gateways, addresses, transit gateways, peering connections, VPNs, VPC endpoints, security groups, and Route 53 hosted zones.
+
+If the audit role cannot list one kind of asset, only that kind fails; the rest of the sync continues.
+
+When asset inventory is enabled for the organization, owners and admins can select **Refresh** on the **Assets** page to sync again. Probo queues a sync for every connected account whose provider supports asset sync (today, AWS), and skips accounts that already have a sync queued or running.
+
+### Change history
+
 Each asset keeps a change history, shown under **Change history** on the asset page. Every entry records when the asset was created, updated, or deactivated, who made the change (or **Sync** when an asset sync made it), and the values before and after. The history is append-only. It can also be read through GraphQL, [MCP](/docs/developers/api/mcp/tools/catalog/assets-and-data), the [CLI](/docs/developers/cli/commands/asset#prb-asset-change) (`prb asset change`), and the [n8n Asset Change Event](/docs/developers/api/n8n/resources/asset-change-event) resource, with the `core:asset:get` permission.
 
 ## Obligations
@@ -27,6 +42,8 @@ Link obligations to:
 - documents that formalize the organization’s response.
 
 Publishing asset and obligation lists creates reviewed snapshots for reporting. Continue to maintain the underlying records as systems and requirements change.
+
+To publish only part of the asset register, select the active assets on the **Assets** page, then select **Publish**. The same selection is available as `asset_ids` in the MCP `publishAssetList` tool, `--asset` in `prb asset publish`, and **Asset IDs** in the n8n Asset **Publish** operation. Without a selection, every active asset is published.
 
 ## Automation
 
