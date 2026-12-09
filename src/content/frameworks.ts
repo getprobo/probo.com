@@ -6,6 +6,8 @@ type Framework = {
   href?: string;
   /** Kept as a label for stories, but not shown in the badge grid. */
   hideFromGrid?: boolean;
+  /** No Lottie animation (.json) exists for this badge: show the SVG only. */
+  staticOnly?: boolean;
 };
 
 export const frameworks: Framework[] = [
@@ -32,6 +34,8 @@ export const frameworks: Framework[] = [
   { label: "HIPAA", badge: "HIPAA" },
   { label: "FERPA", badge: "FERPA" },
   { label: "CASA", badge: "CASA" },
+  { label: "DORA", badge: "DORA", hideFromGrid: true, staticOnly: true },
+  { label: "NIS 2", badge: "NIS2", hideFromGrid: true, staticOnly: true },
 ];
 
 export function frameworkBadgeAlt(name: string): string {

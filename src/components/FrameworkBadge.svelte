@@ -4,7 +4,11 @@
   import { useIntersectionObserver } from "../lib/runes/useIntersectionObserver.svelte.ts";
   import { frameworkBadgeAlt } from "../content/frameworks.ts";
 
-  const { name, class: className }: { name: string; class?: string } = $props();
+  const {
+    name,
+    class: className,
+    animated = true,
+  }: { name: string; class?: string; animated?: boolean } = $props();
   const badgeAlt = frameworkBadgeAlt(name);
   const staticName = name.replace(/_dark$/, "");
   const isDark = name.endsWith("_dark");
@@ -68,6 +72,10 @@
   });
 
   $effect(() => {
+    if (!animated) {
+      return;
+    }
+
     if (reducedMotion || !intersection.observed) {
       animation?.pause();
       return;

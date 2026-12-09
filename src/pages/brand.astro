@@ -104,8 +104,8 @@ import FrameworkBadge from "../components/FrameworkBadge.svelte";
       <section class="animate-slide-in animation-delay-300">
         <h2 class="mb-6 text-xl font-medium">Compliance Badges</h2>
         <p class="text-muted-foreground mb-6 text-sm">
-          Official compliance badges for ISO 27001, SOC 2, GDPR, HIPAA, and
-          more.
+          Official compliance badges for ISO 27001, SOC 2, GDPR, HIPAA, DORA,
+          NIS 2, and more.
         </p>
         <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4">
           {
@@ -114,6 +114,7 @@ import FrameworkBadge from "../components/FrameworkBadge.svelte";
                 <div class="bg-level-1 mb-4 flex h-40 flex-col items-center justify-center rounded-lg p-6">
                   <FrameworkBadge
                     name={framework.badge}
+                    animated={!framework.staticOnly}
                     class="mb-3 block size-16 mix-blend-multiply"
                     client:visible
                   />
@@ -127,13 +128,15 @@ import FrameworkBadge from "../components/FrameworkBadge.svelte";
                   >
                     SVG
                   </a>
-                  <a
-                    href={`/frameworks/${framework.badge}.json`}
-                    download
-                    class="bg-level-1 text-foreground border-border hover:bg-level-2 inline-block rounded-md border px-3 py-1.5 text-xs transition-colors"
-                  >
-                    JSON
-                  </a>
+                  {!framework.staticOnly && (
+                    <a
+                      href={`/frameworks/${framework.badge}.json`}
+                      download
+                      class="bg-level-1 text-foreground border-border hover:bg-level-2 inline-block rounded-md border px-3 py-1.5 text-xs transition-colors"
+                    >
+                      JSON
+                    </a>
+                  )}
                 </div>
               </div>
             ))
