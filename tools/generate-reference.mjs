@@ -896,7 +896,7 @@ function categoryForTool(name) {
     ["Identity and provisioning", /SCIM|User|Membership/],
     ["Devices", /Device/],
     ["Frameworks and controls", /Framework|Control/],
-    ["Risks", /Risk|TreatmentPlan/],
+    ["Risks", /Risk|TreatmentPlan|Mitigation/],
     ["Audits and findings", /Audit|Finding/],
     ["Assets and data", /Asset|Datum|Data(?:List)?$/],
     ["Business functions", /BusinessFunction/],
@@ -1086,9 +1086,11 @@ function nestedConfigType(type, structs) {
   const value = type.replace(/^\*/, "");
   // Structs whose custom JSON (un)marshalling exposes them as a map of another
   // struct. GraphQLRateLimitConfig reads `rate-limit.{name}` budgets, where
-  // `default` is one of the names.
+  // `default` is one of the names. RateLimitConfig is a Go alias of it, used
+  // by both `api.rate-limit` and `api.graphql.rate-limit`.
   const customMap = {
     GraphQLRateLimitConfig: "GraphQLRateLimitBudget",
+    RateLimitConfig: "GraphQLRateLimitBudget",
   }[value];
   if (customMap && structs.has(customMap)) {
     return { typeName: customMap, pathSuffix: ".{name}" };

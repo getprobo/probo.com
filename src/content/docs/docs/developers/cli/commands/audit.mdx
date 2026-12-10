@@ -16,13 +16,13 @@ Every command also inherits the [global flags](/docs/developers/cli/commands#glo
 | Command                                                     | Description                       | Usage                                   | Source                                                                                                                  |
 | ----------------------------------------------------------- | --------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | [`prb audit`](#prb-audit)                                   | Manage audits.                    | `prb audit <command>`                   | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/audit.go#L36)                           |
-| [`prb audit create`](#prb-audit-create)                     | Create a new audit.               | `prb audit create`                      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/create/create.go#L91)                   |
+| [`prb audit create`](#prb-audit-create)                     | Create a new audit.               | `prb audit create`                      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/create/create.go#L93)                   |
 | [`prb audit delete`](#prb-audit-delete)                     | Delete an audit.                  | `prb audit delete <id>`                 | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/delete/delete.go#L43)                   |
 | [`prb audit link-framework`](#prb-audit-link-framework)     | Link a framework to an audit.     | `prb audit link-framework <audit-id>`   | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/linkframework/linkframework.go#L43)     |
 | [`prb audit list`](#prb-audit-list)                         | List audits in an organization.   | `prb audit list`                        | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/list/list.go#L89)                       |
 | [`prb audit unlink-framework`](#prb-audit-unlink-framework) | Unlink a framework from an audit. | `prb audit unlink-framework <audit-id>` | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/unlinkframework/unlinkframework.go#L43) |
-| [`prb audit update`](#prb-audit-update)                     | Update an audit.                  | `prb audit update <id>`                 | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/update/update.go#L83)                   |
-| [`prb audit view`](#prb-audit-view)                         | View an audit.                    | `prb audit view <id>`                   | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/view/view.go#L106)                      |
+| [`prb audit update`](#prb-audit-update)                     | Update an audit.                  | `prb audit update <id>`                 | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/update/update.go#L86)                   |
+| [`prb audit view`](#prb-audit-view)                         | View an audit.                    | `prb audit view <id>`                   | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/view/view.go#L116)                      |
 
 ## prb audit
 
@@ -56,6 +56,8 @@ prb audit create
 | `--framework`        | string array | `[]`    | —        | Framework ID (repeat for each framework)                                                    |
 | `--name`             | string       | `""`    | —        | Audit name (required)                                                                       |
 | `--org`              | string       | `""`    | —        | Organization ID                                                                             |
+| `--program`          | string       | `""`    | —        | Audit program ID; --framework must include its framework                                    |
+| `--program-role`     | string       | `""`    | —        | Role of the audit in its program cycle (e.g. "Surveillance 1"); requires --program          |
 | `--state`            | string       | `""`    | —        | Audit state: TO_BOOK, AUDIT_BOOKED, NOT_STARTED, IN_PROGRESS, COMPLETED, REJECTED, OUTDATED |
 | `--valid-from`       | string       | `""`    | —        | Valid from date (e.g. 2026-01-01)                                                           |
 | `--valid-until`      | string       | `""`    | —        | Valid until date (e.g. 2026-12-31)                                                          |
@@ -70,7 +72,7 @@ prb audit create
 prb audit create --name "SOC 2 Type II 2026" --state IN_PROGRESS --valid-from 2026-01-01 --valid-until 2026-12-31
 ```
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/create/create.go#L91).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/create/create.go#L93).
 
 ## prb audit delete
 
@@ -182,17 +184,20 @@ Requires 1 positional argument.
 
 ### Flags
 
-| Flag                 | Type   | Default | Required | Description                                                                                 |
-| -------------------- | ------ | ------- | -------- | ------------------------------------------------------------------------------------------- |
-| `--audit-end-date`   | string | `""`    | —        | Audit end date (e.g. 2026-03-15)                                                            |
-| `--audit-start-date` | string | `""`    | —        | Audit start date (e.g. 2026-03-01)                                                          |
-| `--firm`             | string | `""`    | —        | Audit firm                                                                                  |
-| `--name`             | string | `""`    | —        | Audit name                                                                                  |
-| `--state`            | string | `""`    | —        | Audit state: TO_BOOK, AUDIT_BOOKED, NOT_STARTED, IN_PROGRESS, COMPLETED, REJECTED, OUTDATED |
-| `--valid-from`       | string | `""`    | —        | Valid from date (e.g. 2026-01-01)                                                           |
-| `--valid-until`      | string | `""`    | —        | Valid until date (e.g. 2026-12-31)                                                          |
+| Flag                 | Type    | Default | Required | Description                                                                                 |
+| -------------------- | ------- | ------- | -------- | ------------------------------------------------------------------------------------------- |
+| `--audit-end-date`   | string  | `""`    | —        | Audit end date (e.g. 2026-03-15)                                                            |
+| `--audit-start-date` | string  | `""`    | —        | Audit start date (e.g. 2026-03-01)                                                          |
+| `--clear-program`    | boolean | `false` | —        | Unlink the audit from its audit program                                                     |
+| `--firm`             | string  | `""`    | —        | Audit firm                                                                                  |
+| `--name`             | string  | `""`    | —        | Audit name                                                                                  |
+| `--program`          | string  | `""`    | —        | Link the audit to this audit program                                                        |
+| `--program-role`     | string  | `""`    | —        | Role of the audit in its program cycle; an empty value clears it                            |
+| `--state`            | string  | `""`    | —        | Audit state: TO_BOOK, AUDIT_BOOKED, NOT_STARTED, IN_PROGRESS, COMPLETED, REJECTED, OUTDATED |
+| `--valid-from`       | string  | `""`    | —        | Valid from date (e.g. 2026-01-01)                                                           |
+| `--valid-until`      | string  | `""`    | —        | Valid until date (e.g. 2026-12-31)                                                          |
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/update/update.go#L83).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/update/update.go#L86).
 
 ## prb audit view
 
@@ -213,4 +218,4 @@ Requires 1 positional argument.
 | `--json`         | boolean | `false` | —        | Output JSON (same as --output json)  |
 | `--output`, `-o` | string  | `""`    | —        | Output format: json, table (default) |
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/view/view.go#L106).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/view/view.go#L116).

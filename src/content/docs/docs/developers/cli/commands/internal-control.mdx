@@ -13,18 +13,18 @@ Every command also inherits the [global flags](/docs/developers/cli/commands#glo
 
 ## Commands
 
-| Command                                                                                     | Description                                       | Usage                                        | Source                                                                                                                                         |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`prb internal-control`](#prb-internal-control)                                             | Manage internal controls.                         | `prb internal-control <command>`             | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/internal_control.go#L38)                            |
-| [`prb internal-control create`](#prb-internal-control-create)                               | Create an internal control.                       | `prb internal-control create`                | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/create/create.go#L85)                               |
-| [`prb internal-control delete`](#prb-internal-control-delete)                               | Delete an internal control.                       | `prb internal-control delete <id>`           | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/delete/delete.go#L43)                               |
-| [`prb internal-control link-third-party`](#prb-internal-control-link-third-party)           | Link a third party to an internal control.        | `prb internal-control link-third-party`      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/link-third-party/link_third_party.go#L50)           |
-| [`prb internal-control link-treatment-plan`](#prb-internal-control-link-treatment-plan)     | Link a treatment plan to an internal control.     | `prb internal-control link-treatment-plan`   | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/link-treatment-plan/link_treatment_plan.go#L50)     |
-| [`prb internal-control list`](#prb-internal-control-list)                                   | List internal controls in an organization.        | `prb internal-control list`                  | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/list/list.go#L81)                                   |
-| [`prb internal-control unlink-third-party`](#prb-internal-control-unlink-third-party)       | Unlink a third party from an internal control.    | `prb internal-control unlink-third-party`    | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/unlink-third-party/unlink_third_party.go#L46)       |
-| [`prb internal-control unlink-treatment-plan`](#prb-internal-control-unlink-treatment-plan) | Unlink a treatment plan from an internal control. | `prb internal-control unlink-treatment-plan` | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/unlink-treatment-plan/unlink_treatment_plan.go#L46) |
-| [`prb internal-control update`](#prb-internal-control-update)                               | Update an internal control.                       | `prb internal-control update <id>`           | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/update/update.go#L78)                               |
-| [`prb internal-control view`](#prb-internal-control-view)                                   | View an internal control.                         | `prb internal-control view <id>`             | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/view/view.go#L98)                                   |
+| Command                                                                               | Description                                    | Usage                                     | Source                                                                                                                                   |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [`prb internal-control`](#prb-internal-control)                                       | Manage internal controls.                      | `prb internal-control <command>`          | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/internal_control.go#L38)                      |
+| [`prb internal-control create`](#prb-internal-control-create)                         | Create an internal control.                    | `prb internal-control create`             | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/create/create.go#L85)                         |
+| [`prb internal-control delete`](#prb-internal-control-delete)                         | Delete an internal control.                    | `prb internal-control delete <id>`        | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/delete/delete.go#L43)                         |
+| [`prb internal-control link-mitigation`](#prb-internal-control-link-mitigation)       | Link a mitigation to an internal control.      | `prb internal-control link-mitigation`    | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/link-mitigation/link_mitigation.go#L50)       |
+| [`prb internal-control link-third-party`](#prb-internal-control-link-third-party)     | Link a third party to an internal control.     | `prb internal-control link-third-party`   | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/link-third-party/link_third_party.go#L50)     |
+| [`prb internal-control list`](#prb-internal-control-list)                             | List internal controls in an organization.     | `prb internal-control list`               | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/list/list.go#L81)                             |
+| [`prb internal-control unlink-mitigation`](#prb-internal-control-unlink-mitigation)   | Unlink a mitigation from an internal control.  | `prb internal-control unlink-mitigation`  | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/unlink-mitigation/unlink_mitigation.go#L46)   |
+| [`prb internal-control unlink-third-party`](#prb-internal-control-unlink-third-party) | Unlink a third party from an internal control. | `prb internal-control unlink-third-party` | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/unlink-third-party/unlink_third_party.go#L46) |
+| [`prb internal-control update`](#prb-internal-control-update)                         | Update an internal control.                    | `prb internal-control update <id>`        | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/update/update.go#L78)                         |
+| [`prb internal-control view`](#prb-internal-control-view)                             | View an internal control.                      | `prb internal-control view <id>`          | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/view/view.go#L98)                             |
 
 ## prb internal-control
 
@@ -100,6 +100,25 @@ Requires 1 positional argument.
 
 [View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/delete/delete.go#L43).
 
+## prb internal-control link-mitigation
+
+Link a mitigation to an internal control.
+
+### Usage
+
+```text
+prb internal-control link-mitigation
+```
+
+### Flags
+
+| Flag                    | Type   | Default | Required | Description                    |
+| ----------------------- | ------ | ------- | -------- | ------------------------------ |
+| `--internal-control-id` | string | `""`    | Required | Internal control ID (required) |
+| `--mitigation-id`       | string | `""`    | Required | Mitigation ID (required)       |
+
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/link-mitigation/link_mitigation.go#L50).
+
 ## prb internal-control link-third-party
 
 Link a third party to an internal control.
@@ -118,25 +137,6 @@ prb internal-control link-third-party
 | `--third-party-id`      | string | `""`    | Required | Third party ID (required)      |
 
 [View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/link-third-party/link_third_party.go#L50).
-
-## prb internal-control link-treatment-plan
-
-Link a treatment plan to an internal control.
-
-### Usage
-
-```text
-prb internal-control link-treatment-plan
-```
-
-### Flags
-
-| Flag                    | Type   | Default | Required | Description                    |
-| ----------------------- | ------ | ------- | -------- | ------------------------------ |
-| `--internal-control-id` | string | `""`    | Required | Internal control ID (required) |
-| `--treatment-plan-id`   | string | `""`    | Required | Treatment plan ID (required)   |
-
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/link-treatment-plan/link_treatment_plan.go#L50).
 
 ## prb internal-control list
 
@@ -184,6 +184,25 @@ prb internal-control list --needs-attention --owner <profile-id>
 
 [View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/list/list.go#L81).
 
+## prb internal-control unlink-mitigation
+
+Unlink a mitigation from an internal control.
+
+### Usage
+
+```text
+prb internal-control unlink-mitigation
+```
+
+### Flags
+
+| Flag                    | Type   | Default | Required | Description                    |
+| ----------------------- | ------ | ------- | -------- | ------------------------------ |
+| `--internal-control-id` | string | `""`    | Required | Internal control ID (required) |
+| `--mitigation-id`       | string | `""`    | Required | Mitigation ID (required)       |
+
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/unlink-mitigation/unlink_mitigation.go#L46).
+
 ## prb internal-control unlink-third-party
 
 Unlink a third party from an internal control.
@@ -202,25 +221,6 @@ prb internal-control unlink-third-party
 | `--third-party-id`      | string | `""`    | Required | Third party ID (required)      |
 
 [View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/unlink-third-party/unlink_third_party.go#L46).
-
-## prb internal-control unlink-treatment-plan
-
-Unlink a treatment plan from an internal control.
-
-### Usage
-
-```text
-prb internal-control unlink-treatment-plan
-```
-
-### Flags
-
-| Flag                    | Type   | Default | Required | Description                    |
-| ----------------------- | ------ | ------- | -------- | ------------------------------ |
-| `--internal-control-id` | string | `""`    | Required | Internal control ID (required) |
-| `--treatment-plan-id`   | string | `""`    | Required | Treatment plan ID (required)   |
-
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/internal-control/unlink-treatment-plan/unlink_treatment_plan.go#L46).
 
 ## prb internal-control update
 

@@ -26,6 +26,10 @@ export const cliCommandItems = [
     slug: "docs/developers/cli/commands/audit-log",
   },
   {
+    label: "Audit Program",
+    slug: "docs/developers/cli/commands/audit-program",
+  },
+  {
     label: "Auth",
     slug: "docs/developers/cli/commands/auth",
   },
@@ -114,6 +118,10 @@ export const cliCommandItems = [
     slug: "docs/developers/cli/commands/internal-control",
   },
   {
+    label: "Mitigation",
+    slug: "docs/developers/cli/commands/mitigation",
+  },
+  {
     label: "Obligation",
     slug: "docs/developers/cli/commands/obligation",
   },
@@ -176,10 +184,6 @@ export const cliCommandItems = [
   {
     label: "Tracker Resource",
     slug: "docs/developers/cli/commands/tracker-resource",
-  },
-  {
-    label: "Treatment Plan",
-    slug: "docs/developers/cli/commands/treatment-plan",
   },
   {
     label: "User",
@@ -328,6 +332,10 @@ export const n8nResourceItems = [
     slug: "docs/developers/api/n8n/resources/audit-log",
   },
   {
+    label: "Audit Program",
+    slug: "docs/developers/api/n8n/resources/audit-program",
+  },
+  {
     label: "Business Function",
     slug: "docs/developers/api/n8n/resources/business-function",
   },
@@ -338,6 +346,10 @@ export const n8nResourceItems = [
   {
     label: "Connector",
     slug: "docs/developers/api/n8n/resources/connector",
+  },
+  {
+    label: "Connector Health Event",
+    slug: "docs/developers/api/n8n/resources/connector-health-event",
   },
   {
     label: "Control",
@@ -404,6 +416,10 @@ export const n8nResourceItems = [
     slug: "docs/developers/api/n8n/resources/internal-control",
   },
   {
+    label: "Mitigation",
+    slug: "docs/developers/api/n8n/resources/mitigation",
+  },
+  {
     label: "Obligation",
     slug: "docs/developers/api/n8n/resources/obligation",
   },
@@ -466,10 +482,6 @@ export const n8nResourceItems = [
   {
     label: "Tracker Pattern",
     slug: "docs/developers/api/n8n/resources/tracker-pattern",
-  },
-  {
-    label: "Treatment Plan",
-    slug: "docs/developers/api/n8n/resources/treatment-plan",
   },
   {
     label: "User",
