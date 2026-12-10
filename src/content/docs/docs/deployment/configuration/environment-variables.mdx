@@ -96,6 +96,22 @@ The bootstrap process applies documented defaults, converts strings to the
 required types, and fails before writing the file when a required value is
 missing or a value cannot be parsed.
 
+### HTTP rate limits
+
+`PROBOD_API_RATE_LIMIT` is the environment equivalent of `api.rate-limit` in
+the config file. It takes a JSON map with the same shape as
+`PROBOD_API_GRAPHQL_RATE_LIMIT`: each key names an HTTP route group, and each
+budget sets `limit` (requests) and `window` (seconds) per client IP.
+
+```bash
+PROBOD_API_RATE_LIMIT='{"default":{"limit":10,"window":60},"magic-link":{"limit":5,"window":60}}'
+```
+
+The `magic-link` key covers sending, opening, and verifying magic links with
+one shared budget. Without it, those routes use `default`. When neither is
+set, they allow 10 requests per 60 seconds per client IP. Invalid JSON stops
+the bootstrap before the config file is written.
+
 <span id="oauth2-server" />
 
 ### OAuth 2.0 server

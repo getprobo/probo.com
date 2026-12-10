@@ -41,15 +41,17 @@ Restricted resources remain discoverable so customers can request exactly what t
 
    The visitor can request one resource or select multiple restricted documents, audit reports, and files and request them together.
 
+   If the portal has an NDA the visitor has not signed yet, Probo sends them to the NDA page right after they submit the request. This also applies when the request resumes after sign-in.
+
    {/* Screenshot placeholder: Bulk access request — /docs/compliance-portal/bulk-access-request.webp */}
 
-4. **Wait for a decision**
+4. **Sign the NDA**
 
-   The resource shows **Access requested** while the request is pending. A pending request does not grant access.
+   The visitor signs the NDA on that page. A visitor who leaves without signing must sign before they can open or download any approved resource. Public content remains available without an NDA.
 
-5. **Sign the NDA**
+5. **Wait for a decision**
 
-   If the portal has an NDA, the visitor must sign it once their request is accepted, before they can open or download the approved resources. Public content remains available without an NDA.
+   The resource shows **Access requested** while the request is pending. A pending request does not grant access, and a signed NDA does not grant access on its own.
 
 6. **Open approved resources**
 
@@ -87,7 +89,7 @@ The visitor shows **Not visited** until they first open the portal. Grant only w
 
 ## Configure an NDA
 
-Use an NDA when visitors must accept confidentiality terms before downloading restricted resources. Visitors can request access before signing, but they must sign once their access is accepted, before they can download.
+Use an NDA when visitors must accept confidentiality terms before downloading restricted resources. Visitors are asked to sign the NDA as soon as they request access. You can grant access before a visitor signs, but they cannot view or download restricted resources until the NDA is signed. Until then, the console shows that the visitor has not signed yet.
 
 Before uploading an agreement:
 
@@ -104,7 +106,7 @@ To configure it:
 2. Find **Non-disclosure agreement** and select **Upload NDA**.
 3. Choose the reviewed PDF and upload it.
 4. Open the public portal with a test visitor account.
-5. Request a restricted resource, approve it, and complete the signing flow.
+5. Request a restricted resource, check that the NDA page opens right after the request, sign, then approve the request.
 
 </Steps>
 

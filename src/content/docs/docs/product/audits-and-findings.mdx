@@ -13,6 +13,18 @@ Prepare the [compliance program](/docs/product/compliance-program) and supportin
 
 Define the audit independently from a framework. An audit may review all or part of a framework and can connect to controls and supporting program records. This keeps the review boundary explicit even when the organization operates several frameworks.
 
+## Audit programs
+
+An audit program follows one certificate cycle for a framework: initial certification, surveillance audits, then recertification. Open **Audits** and select the **Programs** tab to see them.
+
+A program holds the certificate window and groups the audits that belong to the cycle. Each audit in a program has a free-text role, such as "Surveillance 1". Probo computes the cycle from those audits every time you open the program:
+
+- **Yearly slots** are fulfilled by completed audits.
+- **Next audit due date** shows when the next audit of the cycle is expected.
+- **Status** is one of not certified, certified, due soon, overdue, expiring, or expired.
+
+Plan the next audit from the program to create it already linked to the program. Audit programs are also available on GraphQL and MCP.
+
 ## Findings
 
 Findings describe issues or observations identified during an audit or another review. Supported kinds include major nonconformity, minor nonconformity, observation, and exception.
