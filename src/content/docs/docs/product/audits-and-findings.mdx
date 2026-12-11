@@ -15,15 +15,11 @@ Define the audit independently from a framework. An audit may review all or part
 
 ## Audit programs
 
-An audit program follows one certificate cycle for a framework: initial certification, surveillance audits, then recertification. Open **Audits** and select the **Programs** tab to see them.
+An audit program groups the related audits for one framework, such as an initial certification, its surveillance audits, and the recertification. Open **Audits** and select the **Programs** tab to see them. Creating an audit or an audit program opens its own page.
 
-A program holds the certificate window and groups the audits that belong to the cycle. Each audit in a program has a free-text role, such as "Surveillance 1". Probo computes the cycle from those audits every time you open the program:
+A program holds the certificate window and its audits. Each audit in a program has a free-text role, such as "Surveillance 1". The program's next audit due date is the earliest start date among its open audits whose audit period has not ended.
 
-- **Yearly slots** are fulfilled by completed audits.
-- **Next audit due date** shows when the next audit of the cycle is expected.
-- **Status** is one of not certified, certified, due soon, overdue, expiring, or expired.
-
-Plan the next audit from the program to create it already linked to the program. Audit programs are also available on GraphQL and MCP.
+To add an audit to a program, open the program and select **Add audit** in its audits section. The new audit page opens with the program and its framework already selected. You can also drop a PDF report on the **Audits** page to open the new audit page with that file selected. Audit programs are also available on GraphQL and MCP.
 
 ## Findings
 
@@ -31,11 +27,17 @@ Findings describe issues or observations identified during an audit or another r
 
 Every finding has a required title, shown in the findings list, on the finding page, and in the published findings document. Findings created before titles existed were given one from the first 200 characters of their description, or from their reference ID when the description was empty.
 
-Open **Findings** to see the list. Filter it by kind, status, priority, owner, or audit. Create a finding from the **New finding** page. The finding page shows the title inline, its properties, and its linked tasks and audits. Linked tasks are shown only to people whose role can list tasks; others, such as an auditor who can read findings but not tasks, still see and work with the finding itself.
+Open **Findings** to see the list. Filter it by kind, status, priority, owner, or audit. Create a finding from the **New finding** page. The finding page shows the title inline, its properties, its treatment plans, and its linked audits. Tasks in a plan are shown only to people whose role can list tasks; others, such as an auditor who can read findings but not tasks, still see and work with the finding itself.
 
 A finding can be linked to more than one audit when the same underlying issue affects multiple reviews.
 
-Use a finding for the reviewed issue and [tasks](/docs/product/tasks/overview) for remediation work. Link each remediation task to the finding, from the finding page or from the task's **Findings** card. This preserves the original conclusion while allowing owners, due dates, and implementation evidence to change as work progresses. Links between findings and tasks are also available on GraphQL, MCP, and n8n.
+## Treatment plans
+
+Use a finding for the reviewed issue, a treatment plan for how it will be addressed, and [tasks](/docs/product/tasks/overview) for the remediation work. A treatment plan is a standalone record of the organization with a title, description, owner, and due date. One plan can address several findings and group several tasks, and a finding can have several plans.
+
+Findings and tasks are not linked directly. A finding reaches its tasks, and a task its findings, through the plans they share. On the finding page, the **Treatment plans** section lets you add a plan by title, link or unlink tasks in each plan, and follow its progress as tasks are done. This preserves the original conclusion while allowing owners, due dates, and implementation evidence to change as work progresses.
+
+Treatment plans are not linked to internal controls, and they are different from the [mitigations](/docs/product/risk-management) that score and treat a risk in a risk analysis. Since probod v0.370.0, the direct finding-to-task links were replaced by treatment plans: each finding that had linked tasks received one plan holding those tasks. Treatment plans are also available on GraphQL, MCP, the [`prb treatment-plan`](/docs/developers/cli/commands/treatment-plan) command, and the [n8n Treatment Plan resource](/docs/developers/api/n8n/resources/treatment-plan).
 
 ## Reports and evidence
 

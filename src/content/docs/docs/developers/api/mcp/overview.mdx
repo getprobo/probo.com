@@ -123,6 +123,22 @@ prompts that still call the removed tool.
 selected active assets. Omit it, or send an empty list, to publish every active
 asset as before.
 
+Since probod v0.369.0, the tools that score and treat a risk in a risk
+analysis use the `Mitigation` name, such as `addMitigation`,
+`updateMitigation`, `listMitigations`, and `getMitigation`. Since probod
+v0.370.0, the `TreatmentPlan` tools manage a different record: a plan that
+links findings to tasks (`addTreatmentPlan`, `linkTreatmentPlanFinding`,
+`linkTreatmentPlanTask`, `listFindingTreatmentPlans`,
+`listTaskTreatmentPlans`, and related tools). `linkFindingTask` and
+`unlinkFindingTask` are removed: link a task to a finding through a treatment
+plan instead. `listFindingTasks` still lists the tasks reached through a
+finding's plans. Update agents and prompts that call the old risk treatment
+plan tools, because the same tool names now create a different record.
+
+Since probod v0.372.0, audit program schemas no longer include a status.
+An audit program's next audit due date is the earliest start date among its
+open audits whose audit period has not ended.
+
 To attach a link as evidence, `addInternalControlLinkEvidence` takes an HTTP or
 HTTPS URL and uploads it to an internal control as a `.uri` file, the same
 evidence the console link form creates.

@@ -89,9 +89,22 @@ The top-level `search(organizationId:, query:)` query returns a paginated connec
 
 ```graphql
 query {
-  search(organizationId: "ORGANIZATION_ID", query: "access tag:Production type:document", first: 20) {
-    edges { title node { __typename id } }
-    pageInfo { hasNextPage endCursor }
+  search(
+    organizationId: "ORGANIZATION_ID"
+    query: "access tag:Production type:document"
+    first: 20
+  ) {
+    edges {
+      title
+      node {
+        __typename
+        id
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
   }
 }
 ```
@@ -131,5 +144,13 @@ probod v0.359.0 removed the third-party business associate and data privacy agre
 probod v0.362.0 removed the `Evidence.size` field, which always returned 0. Query `Evidence.file.size` for the evidence file size instead. Clients that still select `Evidence.size` fail schema validation after the upgrade.
 
 probod v0.363.0 gave each document a single history, where a published version is a tag on a revision. It removed `Document.versions`: query `latestPublishedVersion`, `pendingApprovalVersion`, or `DocumentRevision.versions` instead, and pass `filter: { versioned: true }` to `Document.history` to list tagged revisions only. `publishDocument` now takes the version number (`minor`) and the approval request (`approverIds`) separately, so `approverIds` requests approval for a minor version too. Clients that still select `Document.versions` fail schema validation after the upgrade. `createDocument` also accepts `startingMajor` and `startingMinor`.
+
+probod v0.369.0 renamed the risk analysis treatment plan to `Mitigation`. The type, its connections (`Risk.mitigations`, `RiskAnalysis.mitigations`, `InternalControl.mitigations`, `Organization.mitigations`) and its mutations (`createMitigation`, `updateMitigation`, `deleteMitigation`, `createMitigationInternalControlMapping`, `deleteMitigationInternalControlMapping`) use the new name, and the console moved from `/treatment-plans` to `/mitigations`. Node IDs are unchanged. Clients that still call the old risk treatment plan names fail schema validation after the upgrade.
+
+probod v0.370.0 reused the name for a new `TreatmentPlan` type: a standalone record with a title, description, owner, and due date that links many-to-many to findings and tasks. Manage it with `createTreatmentPlan`, `updateTreatmentPlan`, `deleteTreatmentPlan`, `createTreatmentPlanFindingMapping`, `deleteTreatmentPlanFindingMapping`, `createTreatmentPlanTaskMapping`, and `deleteTreatmentPlanTaskMapping`, and list plans with `Organization.treatmentPlans`, `Finding.treatmentPlans`, or `Task.treatmentPlans`. The direct finding-to-task mutations are removed; `Finding.tasks` and `Task.findings` remain as read-only fields derived from the plans. A client built against v0.369.0 or earlier that sends a risk treatment plan mutation now reaches a different type, so regenerate client types before upgrading.
+
+probod v0.370.0 also added a `status` field to `ComplianceFramework`, either `COMPLIANT` or `IN_PROGRESS`. Set it on the compliance portal framework mutations to show an "In progress" badge on the portal.
+
+probod v0.372.0 removed audit program status from the schema. Stop selecting the audit program `status` field. `AuditProgram.cycle.nextAuditDueAt` is now the earliest start date among the program's open audits whose audit period has not ended.
 
 When a higher-level interface already covers the workflow, prefer the [CLI](/docs/developers/cli/overview), [MCP](/docs/developers/api/mcp/overview), or [n8n](/docs/developers/api/n8n/overview) references for day-to-day automation, and use GraphQL when you need a custom client or query shape.

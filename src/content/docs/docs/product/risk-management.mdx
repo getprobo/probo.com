@@ -1,11 +1,11 @@
 ---
 title: Risk management in Probo
-description: Create a risk in Probo, score it in a treatment plan, assign an owner, link internal controls, and review the results of your risk analysis.
+description: Create a risk in Probo, score it in a mitigation, assign an owner, link internal controls, and review the results of your risk analysis.
 ---
 
 import { LinkCard, CardGrid } from "@astrojs/starlight/components";
 
-Use Probo's risk register to describe what could go wrong, then use a risk analysis to evaluate and treat it. This walkthrough follows one risk from its first description to a scored treatment plan and a reviewable record.
+Use Probo's risk register to describe what could go wrong, then use a risk analysis to evaluate and treat it. This walkthrough follows one risk from its first description to a scored mitigation and a reviewable record.
 
 <div className="docs-journey">
   <LinkCard
@@ -19,19 +19,19 @@ Use Probo's risk register to describe what could go wrong, then use a risk analy
 
 ## How the records fit together
 
-| Record         | Purpose                                                                                                                                          |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Risk           | The named business or security risk, with its category, description, and notes. Reuse it across analyses.                                        |
-| Scenario       | An explanation of how a risk could occur, recorded in a diagram within a risk analysis. It links the analysis to risks and, optionally, threats. |
-| Treatment plan | The risk's owner, treatment decision, likelihood and impact scores, and linked internal controls for that analysis.                              |
+| Record     | Purpose                                                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Risk       | The named business or security risk, with its category, description, and notes. Reuse it across analyses.                                        |
+| Scenario   | An explanation of how a risk could occur, recorded in a diagram within a risk analysis. It links the analysis to risks and, optionally, threats. |
+| Mitigation | The risk's owner, treatment decision, likelihood and impact scores, and linked internal controls for that analysis.                              |
 
-Scores and ownership are set on treatment plans. Creating a risk alone does not assess it.
+Scores and ownership are set on mitigations. Creating a risk alone does not assess it. Mitigations were called treatment plans before probod v0.369.0; a [treatment plan](/docs/product/audits-and-findings#treatment-plans) is now a separate record that links findings to tasks.
 
 <span id="threat-based-assessments" />
 
 ## Walkthrough: assess unauthorized access to customer data
 
-You'll need permission to create risks, risk analyses, and treatment plans. To carry out the mitigation work, you'll also need access to internal controls and tasks. The names and scores below are illustrative; use your organization's scope and scoring method when assessing a real risk.
+You'll need permission to create risks, risk analyses, and mitigations. To carry out the mitigation work, you'll also need access to internal controls and tasks. The names and scores below are illustrative; use your organization's scope and scoring method when assessing a real risk.
 
 ### 1. Create the risk
 
@@ -63,13 +63,13 @@ Open the analysis, select **Diagrams**, and choose **Add Diagram**. Name the dia
 
 In **Scenarios**, select **Add**. Name the scenario `Stolen administrator credentials allow a customer data export`. Describe the entry point and consequences, select the risk you created under **Risks**, and select **Add**.
 
-A risk must be linked to a scenario in the analysis before you can create its treatment plan. If the risk is missing from the treatment-plan selector, check this link first.
+A risk must be linked to a scenario in the analysis before you can create its mitigation. If the risk is missing from the **Risk** selector, check this link first.
 
 For a fuller threat model, add nodes, processes, boundaries, and threats to the diagram, then link relevant threats to scenarios. The scenario-to-risk link is still what makes the risk available for treatment.
 
 ### 4. Score the risk and assign its treatment
 
-Open **Risks and Treatment Plans**, select **Add treatment plan**, and choose the linked risk. Set an **Owner** who will follow the treatment through, then choose **Mitigate** under **Treatment**.
+Open **Risks and Mitigations**, select **Add mitigation**, and choose the linked risk. Set an **Owner** who will follow the treatment through, then choose **Mitigate** under **Treatment**.
 
 The other treatment choices are **Accept**, **Avoid**, and **Transfer**. Choose the decision that matches what your organization will actually do.
 
@@ -95,30 +95,30 @@ If you don't set levels, Probo uses default bands based on each score's share of
 
 With these defaults, the inherent score of 16 is **Critical** and the residual score of 8 is **Medium**.
 
-The matrix legend, the score colors, the treatment-plan score tags, and the published risk analysis document all follow the analysis's levels. The legend shows each level's range, such as Low (1-12). In the published document, each score is labeled with its severity, such as `1 — Low`, instead of only a number.
+The matrix legend, the score colors, the mitigation score tags, and the published risk analysis document all follow the analysis's levels. The legend shows each level's range, such as Low (1-12). In the published document, each score is labeled with its severity, such as `1 — Low`, instead of only a number.
 
 In this example, stronger authentication reduces the chance of compromise, while a successful breach could still have a significant impact. Explain that reasoning in the analysis description or the risk's note.
 
-Select **Create treatment plan**. Residual scores are a treatment target; entering a lower number does not establish that the controls work. If you choose **Accept**, residual likelihood and impact must equal the inherent values, and the plan cannot have linked internal controls.
+Select **Create mitigation**. Residual scores are a treatment target; entering a lower number does not establish that the controls work. If you choose **Accept**, residual likelihood and impact must equal the inherent values, and the mitigation cannot have linked internal controls.
 
 ### 5. Connect the treatment to work and evidence
 
-Expand the treatment-plan row. Use **New internal control** or **Link internal control** to attach the controls supporting the treatment, for example:
+Expand the mitigation row. Use **New internal control** or **Link internal control** to attach the controls supporting the treatment, for example:
 
 - Require MFA for all production administrator accounts.
 - Review privileged access every quarter.
 
 Open each internal control to track its implementation. Use its **Tasks** tab to assign work with a deadline, such as enforcing MFA or checking the administrator list. Attach evidence supporting the control's operation. See [Compliance program](/docs/product/compliance-program) for the relationship between controls, tasks, and evidence, and [Tasks](/docs/product/tasks/overview) for recurring work.
 
-The analysis shows inherent, net, and residual risk. **Net** uses the residual values only when at least one internal control is linked to the plan and every linked control is **Implemented**. Otherwise it uses the inherent values. Check the evidence as well as the implementation states before relying on the result.
+The analysis shows inherent, net, and residual risk. **Net** uses the residual values only when at least one internal control is linked to the mitigation and every linked control is **Implemented**. Otherwise it uses the inherent values. Check the evidence as well as the implementation states before relying on the result.
 
-You can also open the risk's **Treatment Plans** tab to see the analyses in which it is treated.
+You can also open the risk's **Mitigations** tab to see the analyses in which it is treated.
 
 <span id="publication-and-review" />
 
 ### 6. Review and publish the result
 
-Review the scenario, scoring rationale, owner, treatment, linked controls, and supporting evidence with the responsible team. Update the treatment plan from its **Edit** action when the decision or scores change.
+Review the scenario, scoring rationale, owner, treatment, linked controls, and supporting evidence with the responsible team. Update the mitigation from its **Edit** action when the decision or scores change.
 
 Use **Publish** on the analysis to create a document version. Select approvers if your review process requires approval, or publish directly when appropriate. The risk list also has its own **Publish** action. These documents capture a version for review; publishing does not close the risks or prevent continued updates.
 
