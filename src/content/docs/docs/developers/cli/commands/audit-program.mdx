@@ -18,10 +18,10 @@ Every command also inherits the [global flags](/docs/developers/cli/commands#glo
 | [`prb audit-program`](#prb-audit-program)                     | Manage audit programs.                           | `prb audit-program <command>`      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit-program/auditprogram.go#L35)      |
 | [`prb audit-program create`](#prb-audit-program-create)       | Create an audit program.                         | `prb audit-program create`         | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit-program/create/create.go#L65)     |
 | [`prb audit-program delete`](#prb-audit-program-delete)       | Delete an audit program, keeping its audits.     | `prb audit-program delete <id>`    | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit-program/delete/delete.go#L42)     |
-| [`prb audit-program list`](#prb-audit-program-list)           | List audit programs in an organization.          | `prb audit-program list`           | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit-program/list/list.go#L93)         |
+| [`prb audit-program list`](#prb-audit-program-list)           | List audit programs in an organization.          | `prb audit-program list`           | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit-program/list/list.go#L91)         |
 | [`prb audit-program plan-next`](#prb-audit-program-plan-next) | Create the next audit of an audit program cycle. | `prb audit-program plan-next <id>` | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit-program/plannext/plannext.go#L60) |
 | [`prb audit-program update`](#prb-audit-program-update)       | Update an audit program.                         | `prb audit-program update <id>`    | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit-program/update/update.go#L59)     |
-| [`prb audit-program view`](#prb-audit-program-view)           | View an audit program.                           | `prb audit-program view <id>`      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit-program/view/view.go#L87)         |
+| [`prb audit-program view`](#prb-audit-program-view)           | View an audit program.                           | `prb audit-program view <id>`      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit-program/view/view.go#L85)         |
 
 ## prb audit-program
 
@@ -120,7 +120,7 @@ prb audit-program list
 prb audit-program ls --order-by NAME --order-direction ASC --output json
 ```
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit-program/list/list.go#L93).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit-program/list/list.go#L91).
 
 ## prb audit-program plan-next
 
@@ -215,4 +215,4 @@ Requires 1 positional argument.
 | `--json`         | boolean | `false` | —        | Output JSON (same as --output json)  |
 | `--output`, `-o` | string  | `""`    | —        | Output format: json, table (default) |
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit-program/view/view.go#L87).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit-program/view/view.go#L85).
