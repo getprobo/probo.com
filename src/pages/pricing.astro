@@ -55,7 +55,7 @@ const badgeClass =
 const planBadgeClass = `${badgeClass} absolute -top-px left-1/2 z-10 -translate-x-1/2 -translate-y-1/2`;
 
 const description =
-  "Compare Probo plans: self-host the open-source platform for free, choose managed hosting, or work with a dedicated compliance officer.";
+  "Probo pricing: the open-source platform is free to self-host, Probo Cloud is priced on request, and Done for you with a dedicated compliance officer starts at $10,000 a year.";
 const productSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -69,7 +69,19 @@ const productSchema = {
     url:
       plan.id === "open-source" ? githubUrl : "https://www.probo.com/contact",
     description: plan.summary,
+    priceCurrency: "USD",
     ...(plan.id === "open-source" ? { price: 0 } : {}),
+    // GEO option E: minimum price in the schema
+    ...(plan.id === "done-for-you"
+      ? {
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            minPrice: 10000,
+            priceCurrency: "USD",
+            unitText: "year",
+          },
+        }
+      : {}),
   })),
 };
 const faqSchema = {
@@ -149,6 +161,7 @@ const faqSchema = {
         >.
       </p>
     </section>
+
 
     <section id="plans" class="container" aria-label="Probo plans">
       <slot name="plans-before" />
@@ -790,6 +803,37 @@ const faqSchema = {
           class="text-[#5d770d] hover:underline"
           >what SOC 2 costs a startup in 2026</a
         >.
+      </p>
+    </section>
+
+    {/* GEO option C: year-one cost example */}
+    <section
+      id="year-one"
+      class="border-border-solid bg-level-0 mx-auto my-16 max-w-[720px] rounded-3xl border px-6 py-8 lg:px-10"
+      aria-labelledby="year-one-heading"
+    >
+      <h2 id="year-one-heading" class="text-h4 mb-2 font-semibold">
+        What a first SOC 2 costs with Probo
+      </h2>
+      <p class="text-muted-foreground mb-6 text-base">
+        Example for a startup under 15 people, SOC 2 Type 2, year one.
+      </p>
+      <dl class="grid gap-3 text-base">
+        <div class="flex justify-between gap-4">
+          <dt>Done for you: platform and compliance officer</dt>
+          <dd class="font-semibold whitespace-nowrap">from $10,000</dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>Audit, passed on at cost with no margin</dt>
+          <dd class="font-semibold whitespace-nowrap">about $5,000</dd>
+        </div>
+        <div class="border-border-solid flex justify-between gap-4 border-t pt-3">
+          <dt class="font-semibold">Total, year one</dt>
+          <dd class="font-semibold whitespace-nowrap">about $15,000</dd>
+        </div>
+      </dl>
+      <p class="text-muted-foreground mt-6 text-sm">
+        Larger teams, more frameworks or an on-site audit raise the total.
       </p>
     </section>
 
