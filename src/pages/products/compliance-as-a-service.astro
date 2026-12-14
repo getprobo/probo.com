@@ -238,7 +238,7 @@ const faqs = [
   {
     question: "What is compliance as a service?",
     answer:
-      "Compliance as a service means an outside team runs your compliance program for you: risk analysis, policies, evidence, recurring controls and the audit. With Probo, a dedicated compliance officer does this on Probo's cloud platform, all year.",
+      "Compliance as a service means an outside team runs your compliance program for you: risk analysis, policies, evidence, recurring controls and the audit. With Probo, a dedicated compliance officer does this on Probo's cloud platform, all year. For a startup that needs a SOC 2 report, it is a SOC 2 compliance service that does the work for you.",
   },
   {
     question:
@@ -259,7 +259,7 @@ const faqs = [
   {
     question: "What is a fractional compliance officer?",
     answer:
-      "A part-time compliance officer who works for several companies instead of one, so you get the experience without a full-time salary. That is how Probo works: one dedicated person who knows your company, on Slack and on calls, for a yearly price.",
+      "A part-time compliance officer who works for several companies instead of one, so you get the experience without a full-time salary. It is also called compliance officer as a service. That is how Probo works: one dedicated person who knows your company, on Slack and on calls, for a yearly price.",
   },
   {
     question: "How much does it cost?",
@@ -311,6 +311,14 @@ const faqSchema = {
   })),
 };
 
+const webPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: pageTitle,
+  url: "https://www.probo.com/products/compliance-as-a-service",
+  dateModified: "2026-12-14",
+};
+
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -328,6 +336,7 @@ const serviceSchema = {
 <Layout title={pageTitle} description={pageDescription}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
   <BreadcrumbSchema
     items={[
       { label: "Products", href: "/products" },
