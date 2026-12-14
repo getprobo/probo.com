@@ -1,0 +1,122 @@
+---
+title: "HIPAA for startups: a US hospital wants it, where do you start?"
+metaTitle: "HIPAA Compliance for Startups: Where to Start When a Hospital Asks"
+highlight: "HIPAA for startups"
+eyebrow: "Guide"
+description: "A US hospital or health customer asked your startup for HIPAA compliance. What HIPAA really requires from a vendor, what the customer will ask for, and the steps to get there."
+tag: "Guide"
+accentColor: "from-emerald-400 to-teal-500"
+badges: ["HIPAA"]
+date: 2026-12-14
+faqs:
+  - question: "Is there a HIPAA certification?"
+    answer: "No. The US government does not certify anyone for HIPAA, and there is no official HIPAA certificate. Compliance is something you do and document. To prove it to a customer, startups use a signed business associate agreement, their policies and risk analysis, an independent assessment, and often a SOC 2 report that covers the same safeguards."
+  - question: "Does my startup need to be HIPAA compliant?"
+    answer: "If you create, receive, store or transmit protected health information on behalf of a hospital, clinic, health plan or another company that does, you are a business associate and HIPAA applies to you directly. If your product never touches patient data, you probably don't, but your customer may still ask you to prove it."
+  - question: "What is a business associate agreement (BAA)?"
+    answer: "A contract that a covered entity, such as a hospital, must sign with any vendor that handles its patients' health information. It says how you will protect the data, who you can share it with, and how fast you will report a breach. You also need BAAs with your own vendors that touch that data, such as your cloud provider."
+  - question: "How long does HIPAA compliance take for a startup?"
+    answer: "For a small team with a modern cloud stack, the core work (risk analysis, policies, safeguards, training and vendor BAAs) usually takes a few weeks with someone who has done it before. It takes much longer when nobody owns it. If you already have SOC 2, a large part of the controls carry over."
+  - question: "Is SOC 2 enough for a hospital customer?"
+    answer: "Often it is a big part of the answer, but not all of it. A hospital will still need a signed BAA and may ask HIPAA-specific questions, for example about breach notification or access to patient data. Many startups do SOC 2 and HIPAA together because most of the safeguards overlap."
+  - question: "Can Probo help with HIPAA?"
+    answer: "Yes. A Probo compliance officer runs your HIPAA program for you: the risk analysis, the policies written for your company, the safeguards, team training and the vendor list, alongside SOC 2 if you need it. For HIPAA, Probo starts at $8,000 for the year, platform and compliance officer service included."
+---
+
+A US hospital likes your product. Then their security team asks if you are HIPAA compliant, and sends a business associate agreement to sign.
+
+Before you sign anything or put "HIPAA compliant" on your website: slow down. A BAA is a legal commitment, and what you sign is what you will be held to.
+
+## Key takeaways
+
+- **There is no HIPAA certificate.** HIPAA is a law. You comply with it and document it, and you prove it with paperwork, not a badge.
+- **If you handle patient data for a hospital, HIPAA applies to you directly.** You are a business associate, not just a vendor.
+- **The BAA comes first.** Read it before signing: it sets your breach reporting deadline and what you are allowed to do with the data.
+- **SOC 2 and HIPAA overlap a lot.** If a customer asks for both, do them together.
+
+## Does HIPAA apply to your startup?
+
+HIPAA protects **protected health information (PHI)**: anything that identifies a patient and relates to their health, their care or how they pay for it. A name next to an appointment time is PHI. So is a voice recording of a patient call.
+
+The law applies to two kinds of companies:
+
+- **Covered entities:** hospitals, clinics, doctors, health plans and clearinghouses.
+- **Business associates:** companies that handle PHI on their behalf. A scheduling tool for clinics, an AI scribe, a billing platform for therapists, a voice agent that answers patient calls.
+
+If your product stores, processes or transmits PHI for a covered entity, you are a business associate. HIPAA applies to you directly, and regulators can fine you, not just your customer.
+
+If your product never touches PHI, you probably don't need HIPAA. Say so clearly to the customer, and make sure it stays true: one free-text field where a nurse types a diagnosis changes the answer.
+
+## What the hospital will actually ask for
+
+Expect some or all of these:
+
+1. **A signed BAA.** Usually their template.
+2. **A security questionnaire,** with a HIPAA section on top of the usual questions. Here's [how to answer a security questionnaire](/hub/how-to-answer-a-security-questionnaire).
+3. **Your HIPAA policies and risk analysis,** or at least proof that they exist.
+4. **A SOC 2 report,** increasingly common, even though HIPAA doesn't require one.
+5. **For large health systems, sometimes HITRUST.** It's heavier and more expensive. Don't start there unless a customer writes it into the contract.
+
+## What HIPAA requires from you
+
+For a startup, most of the work sits in the **Security Rule**. It asks for three kinds of safeguards, and it lets you size them to your company. A 10-person remote team is not expected to look like a hospital.
+
+**1. Run a risk analysis.** This is the one requirement you can't skip. List where PHI lives and flows in your product, what could go wrong, and what you do about it. Everything else follows from it.
+
+**2. Put the administrative safeguards in place.** Someone named as responsible for security, written policies, workforce training, access that is granted and removed on purpose, and an incident response plan.
+
+**3. Put the technical safeguards in place.** Unique accounts, MFA, encryption in transit and at rest, audit logs of who accessed PHI, automatic logoff and backups.
+
+**4. Cover the physical side.** For a cloud startup this is mostly your cloud provider's data centers and your team's laptops: disk encryption, screen lock, and what happens when a laptop is lost.
+
+**5. Sign BAAs with your own vendors.** Every vendor that touches PHI needs one: cloud hosting, database, logging, email, support tools, and AI model providers. The large cloud providers sign BAAs, but only for their eligible services. Check that the services you actually use are on the list.
+
+**6. Know your breach deadline.** As a business associate, you must tell your customer about a breach of unsecured PHI without unreasonable delay, and no later than 60 days after you discover it. Your BAA may set a shorter deadline. Many do.
+
+**7. Keep the paperwork.** Policies, risk analysis and the records of what you did must be kept for six years.
+
+## Mistakes we see founders make
+
+- **Signing the hospital's BAA without reading it.** Some ask for breach notice within days, unlimited liability, or obligations you can't meet. You can negotiate it.
+- **Writing "HIPAA certified" on the website.** There's no such thing, and a security reviewer will notice.
+- **Downloading HIPAA policy templates.** A policy that describes a hospital's controls, not your company's, fails the first time anyone checks it against what you do.
+- **Forgetting the AI and logging vendors.** PHI leaks into prompts, error logs and support tickets more often than into the main database.
+- **Treating HIPAA as a one-time project.** Access reviews, training, vendor checks and the risk analysis have to be kept up as the product changes.
+
+## HIPAA and SOC 2 together
+
+Most of the HIPAA Security Rule is the same work as SOC 2: access control, encryption, logging, vendor management, incident response, training. If you already have SOC 2, you have most of the controls and mostly need the HIPAA-specific pieces: the PHI risk analysis, the BAAs and the breach process.
+
+If you need both and have neither, build one program and map it to both. That's what teams like [Bluejay](/stories/bluejay-soc2) and [Blaxel](/stories/blaxel-soc2) did with Probo: SOC 2 first, then HIPAA on the same controls.
+
+## Compliance is a business decision
+
+Do HIPAA when a real health customer needs it, and do it properly: tailored to the PHI you actually handle, not copied from a hospital's binder.
+
+With Probo, a dedicated compliance officer runs your HIPAA program for you, from the risk analysis and the policies to training your team and keeping it up all year, alongside SOC 2 if you need it. See [how compliance as a service works](/products/compliance-as-a-service), or [book a call](/contact) and bring the BAA you were sent.
+
+## Frequently asked questions
+
+### Is there a HIPAA certification?
+
+No. The US government does not certify anyone for HIPAA, and there is no official HIPAA certificate. Compliance is something you do and document. To prove it to a customer, startups use a signed business associate agreement, their policies and risk analysis, an independent assessment, and often a SOC 2 report that covers the same safeguards.
+
+### Does my startup need to be HIPAA compliant?
+
+If you create, receive, store or transmit protected health information on behalf of a hospital, clinic, health plan or another company that does, you are a business associate and HIPAA applies to you directly. If your product never touches patient data, you probably don't, but your customer may still ask you to prove it.
+
+### What is a business associate agreement (BAA)?
+
+A contract that a covered entity, such as a hospital, must sign with any vendor that handles its patients' health information. It says how you will protect the data, who you can share it with, and how fast you will report a breach. You also need BAAs with your own vendors that touch that data, such as your cloud provider.
+
+### How long does HIPAA compliance take for a startup?
+
+For a small team with a modern cloud stack, the core work (risk analysis, policies, safeguards, training and vendor BAAs) usually takes a few weeks with someone who has done it before. It takes much longer when nobody owns it. If you already have SOC 2, a large part of the controls carry over.
+
+### Is SOC 2 enough for a hospital customer?
+
+Often it is a big part of the answer, but not all of it. A hospital will still need a signed BAA and may ask HIPAA-specific questions, for example about breach notification or access to patient data. Many startups do SOC 2 and HIPAA together because most of the safeguards overlap.
+
+### Can Probo help with HIPAA?
+
+Yes. A Probo compliance officer runs your HIPAA program for you: the risk analysis, the policies written for your company, the safeguards, team training and the vendor list, alongside SOC 2 if you need it. For HIPAA, Probo starts at $8,000 for the year, platform and compliance officer service included.
