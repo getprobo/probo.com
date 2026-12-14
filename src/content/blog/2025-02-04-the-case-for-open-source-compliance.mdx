@@ -1,65 +1,83 @@
 ---
 category: Perspectives
-title: "The case for open-source compliance"
+title: "Open-source compliance for SOC 2 and ISO 27001: the case for it"
 date: 2025-02-04
-excerpt: "Why traditional compliance tools fail founders and how an open-source
-  approach fixes the industry's pricing, flexibility, and lock-in problems."
+dateModified: 2026-12-14
+excerpt: "Why SOC 2, ISO 27001 and HIPAA compliance should run on open-source software: no lock-in, your data, your integrations. And what open source does not do."
 author:
   name: "Antoine Bouchardy"
 ogImage: "/blog/The_case_for_open_source_compliance.png"
 coverImage: "/blog/covers-phosphor/megaphone-2x.webp"
 coverImageAlt: "Megaphone icon on a cream and fluorescent yellow background."
+faqs:
+  - question: "What is an open-source compliance platform?"
+    answer: "In security compliance, it is software for running a SOC 2, ISO 27001, HIPAA or GDPR program (risks, controls, policies, vendors, evidence, audits) whose source code is public and that you can self-host. It is different from open-source license compliance tools, which check the licenses of the open-source packages in your code."
+  - question: "Is there an open-source alternative to Vanta or Drata?"
+    answer: "Yes. Probo is an open-source compliance platform under the MIT license, free to self-host with Docker, and also available hosted on Probo Cloud. Other open-source options exist, such as CISO Assistant and Comp AI. Compare who does the work, not only the license."
+  - question: "Is Probo really open source?"
+    answer: "Yes. The Probo platform is on GitHub under the MIT license, with about 1,600 stars. You can read the code, run it on your own infrastructure, export your data and build your own integrations through its GraphQL API, MCP server and CLI."
+  - question: "Can I get SOC 2 with open-source software alone?"
+    answer: "The software does not get you SOC 2. Someone still has to run the risk analysis, write policies that match your company, collect evidence and go through the audit with an independent CPA firm. Open-source software means you own the system that does it. With Probo, a compliance officer can also do the work for you."
+  - question: "How much does open-source compliance cost?"
+    answer: "The Probo platform is free to self-host. Probo Cloud, the hosted version, is priced on request. With a dedicated compliance officer who runs the program for you, Probo starts at $10,000 for the year, platform included. The audit is paid to the auditor at cost."
 ---
 
-In our past experience, my cofounder & I faced a harsh reality with compliance
-tools:
+When we say open-source compliance, we mean **security compliance**: running a SOC 2, ISO 27001, HIPAA or GDPR program on software whose code is public and that you can run yourself. Not open-source license compliance, which checks the licenses of the packages in your code. Different problem, different tools.
 
-- Basic functionality hidden behind a $10k paywall
-- Rigid, [one-size-fits-all solutions](/blog/2025-02-17-why-a-one-size-fit-all-solution-like-vanta-is-not-ideal) that are not tailored to your business
-- No guidance, leaving you guessing what you actually need to do
+Probo is that kind of platform: an open-source compliance platform under the MIT license, on [GitHub](https://github.com/getprobo/probo). Here's why we built it in the open.
 
-That's why we are building Probo.
+## Key takeaways
 
-## The Compliance Tool Trap
+- **Your compliance data should be yours.** Leaving a vendor shouldn't mean losing two years of policies, risks and evidence.
+- **Open source removes lock-in, not work.** The software doesn't write your risk analysis or pass your audit.
+- **Missing integration? Build it.** An open API, an MCP server and a CLI beat taking screenshots for evidence.
+- **Pay for the work, not for access.** The platform is free to self-host. What you pay for is someone doing the compliance.
 
-When building a new product, you're juggling dozens of priorities. Then
-suddenly, a customer asks for a [SOC 2](/blog/2025-10-28-what-is-soc2) report.
+## Why we built Probo in the open
 
-1. You will take a 30 minutes sales call to get a price indexed on how desperate
-   you are
-2. You pay to access a 80 tasks board and 20 templates that are the same for a
-   F500 or a small company
-3. You invest time to complete this generic board list, and realize you have to
-   pay for an external auditor ontop of your tool
-4. As you grow and add new framework, the bill get insanely high for the exact
-   same templates and tasks.
+Before Probo, my cofounder and I ran into the same wall with compliance tools:
 
-Ultimately, you end up implementing measures you don't need, maintaining
-processes you barely understand, all while paying premium prices for basic
-functionality. After speaking with over 100 founders, one thing is clear:
-everyone feels extorted and locked into these platforms.
+- A 30-minute sales call to get a price that seemed to depend on how badly you needed the report.
+- A board of tasks and templates that looked the same for a Fortune 500 and a 10-person startup.
+- An auditor to pay on top of the tool, which nobody mentioned up front.
+- A bill that grew with every new framework, for the same templates.
 
-## Time for a change: open-source compliance
+You end up implementing measures you don't need and paying a premium for basic functionality. After talking with over 100 founders, one thing was clear: most of them felt locked into their platform.
 
-Here is our vision of how compliance should work:
+## What open source changes for compliance
 
-- **Core frameworks and templates should be free:** We’re making those tasks and
-  templates freely available to everyone. The fundamentals of compliance
-  shouldn't be locked behind paywalls.
+**1. You own your data.** Your policies, risks, controls, vendors and evidence live in a system you can export or run yourself. If you leave, you leave with everything. A vendor can't raise the price as you grow just because moving is painful.
 
-- **Complete data ownership:** Your compliance data belongs to you. You should
-  not be locked in a supplier that will end up charging you $100k+ as you grow
-  just because you can’t easily leave.
+**2. You can see how it works.** Compliance is about trust. A platform whose code anyone can read is easier to trust than one you have to take on faith, especially for a security team reviewing where its compliance data lives.
 
-- **Build your own integrations instead of taking endless screenshots:** If an
-  integration is missing, feel free to [build it](/docs/developers/api-overview) and add it to the product. It
-  will save you time in the long run and benefit the whole community.
+**3. You build what's missing.** If an integration doesn't exist, build it through the [GraphQL API](/docs/developers/graphql), the [MCP server](/docs/developers/api/mcp/overview) or the [prb CLI](/docs/developers/cli/overview), and contribute it back. AI agents can work on your compliance through the same interfaces.
 
-- **Pay only for actual value-added services, with transparent pricing:** You
-  should be able to test the product before you buy. Our price will always be
-  fair, transparent and predictable.
+**4. You can self-host.** Run Probo on your own infrastructure with Docker Compose or Kubernetes, following the [self-hosting guide](/docs/deployment/self-hosting). Some teams need their compliance data to stay inside their own perimeter. Others just prefer it.
 
-<br />
+## What open source doesn't do for you
 
-If you’re aligned with our vision and would like to contribute, please [reach
-out](/contact)!
+Here's the honest part. Free software doesn't get you a SOC 2 report.
+
+Someone still has to run a risk analysis of your company, write policies that describe how you actually work, collect evidence, fix gaps and sit with an independent auditor. An open-source tool, like any tool, gives you a structure for that work. It doesn't own the outcome.
+
+That's why most teams don't choose between open source and done-for-you. They want both: software they own, and someone who does the work.
+
+## Three ways to use Probo
+
+| Option             | Who runs the program              | Price                                        |
+| ------------------ | --------------------------------- | -------------------------------------------- |
+| Self-hosted        | Your team                         | Free (MIT license)                           |
+| Probo Cloud        | Your team                         | On request                                   |
+| Compliance officer | Your dedicated compliance officer | From $10,000 for the year, platform included |
+
+With the last option, a compliance officer runs your program on Probo, whatever the framework: SOC 2, ISO 27001, HIPAA, GDPR and more. The audit is paid to the auditor at cost. See [how compliance as a service works](/products/compliance-as-a-service).
+
+## Other open-source compliance tools
+
+Probo isn't the only one. CISO Assistant and Comp AI are also open source, and older GRC tools have community editions. When you compare, look past the license: who does the work, how your data gets out, and whether the auditor at the end is one your customers will trust.
+
+## The bottom line
+
+Compliance software should be open, your data should be yours, and you should pay for real work, not for access to templates.
+
+If that matches how you think, star or self-host [Probo on GitHub](https://github.com/getprobo/probo), or [talk to us](/contact) if you'd rather have the work done for you.
