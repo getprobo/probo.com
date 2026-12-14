@@ -1,0 +1,114 @@
+---
+title: "How to answer a security questionnaire from an enterprise customer"
+metaTitle: "How to Answer a Security Questionnaire (Even Without SOC 2)"
+highlight: "security questionnaire"
+eyebrow: "Guide"
+description: "An enterprise customer sent you a 200-question security questionnaire and you have no security team. How to answer it honestly, fast, and in a way that keeps the deal moving."
+tag: "Guide"
+accentColor: "from-emerald-400 to-teal-500"
+date: 2026-12-14
+faqs:
+  - question: "How do I answer a security questionnaire if I don't have SOC 2?"
+    answer: "Answer every question truthfully from what your company really does today, and say plainly that SOC 2 is in progress if it is. Mark partial answers as partial and add one line on the plan and the date. Buyers accept honest gaps with a plan much more readily than a wall of yes answers they cannot verify."
+  - question: "How long does it take to answer a security questionnaire?"
+    answer: "The first one is the slow one, often a few days of a founder's or CTO's time for a long questionnaire, because the answers have to be found or decided. Once your answers, policies and evidence are written down in one place, the next questionnaires mostly reuse them."
+  - question: "What are SIG and CAIQ questionnaires?"
+    answer: "They are standard security questionnaires. The SIG comes from Shared Assessments and comes in a shorter Lite and a longer Core version. The CAIQ comes from the Cloud Security Alliance and is built for cloud and SaaS vendors. Many companies also send their own spreadsheet, which usually covers the same ground in a different order."
+  - question: "Can I use AI to fill in a security questionnaire?"
+    answer: "Yes, for the first draft, if the AI answers from your real policies and records and not from what most companies do. Every answer still needs a human review before it goes to the customer. A wrong yes in a questionnaire can end up in your contract."
+  - question: "Does SOC 2 replace security questionnaires?"
+    answer: "No. It reduces them. Many buyers accept a SOC 2 report instead of their questionnaire or ask far fewer questions once they have it, but some will still send theirs. A compliance portal with your report and policies behind an NDA cuts the rest down further."
+  - question: "Can Probo answer security questionnaires for us?"
+    answer: "Yes. With Probo, your compliance officer drafts your customers' security questionnaires with AI, from your real program in Probo, and reviews every answer before it goes out. Joining a live due diligence call with the customer is available as an extra. Probo starts at $10,000 for the year, platform and compliance officer service included."
+---
+
+An enterprise customer wants to sign. Then their procurement team sends a spreadsheet with 200 security questions, and nobody at your company owns security.
+
+Before you start typing yes in every row: slow down. This document is part of the deal, and what you write in it can end up in the contract.
+
+## Key takeaways
+
+- **Honest beats perfect.** A partial answer with a plan and a date is accepted far more often than a yes nobody can verify.
+- **The first questionnaire is the expensive one.** Write your answers down once, in one place, and the next ones mostly reuse them.
+- **You don't need SOC 2 to answer one.** You need to know what your company really does, and say so clearly.
+- **A report and a compliance portal shrink the next ones.** They don't make questionnaires disappear.
+
+## What's in a security questionnaire?
+
+Most questionnaires ask the same things in a different order. Expect sections on:
+
+- **Governance.** Who is responsible for security, which policies you have, how often you review them.
+- **Access control.** SSO, MFA, how you give and remove access, how often you review it.
+- **Data.** What customer data you store, where it is hosted, how it's encrypted, how long you keep it.
+- **Infrastructure and development.** Cloud provider, logging, vulnerability scans, code review, penetration tests.
+- **Vendors.** Which third parties touch customer data, and how you check them.
+- **Incidents and continuity.** Your incident response plan, backups, and how you would notify the customer.
+- **People.** Background checks, security training, onboarding and offboarding.
+
+Some buyers use a standard format. The **SIG** (from Shared Assessments) comes in a Lite and a Core version. The **CAIQ** (from the Cloud Security Alliance) is built for cloud and SaaS vendors. Many send their own spreadsheet instead, which covers the same ground.
+
+## How to answer it without a security team
+
+**1. Ask for the deadline and the format first.** Find out when they need it, whether a SOC 2 report or a security page would replace part of it, and whether you can answer in their portal or in the spreadsheet.
+
+**2. Answer from what you really do, not from what sounds right.** If MFA is enforced on Google Workspace but not on your cloud console, that's a partial, not a yes. Security reviewers spot copy-pasted answers quickly, and they can ask for evidence later.
+
+**3. Use four kinds of answer.** Yes, No, Partial, or Not applicable. Then one or two sentences of substance: the tool, the setting, the policy name. Skip the marketing tone. A reviewer wants "Yes. MFA is enforced for all employees through Google Workspace" and nothing more.
+
+**4. Turn gaps into a plan.** For each No or Partial, add what you will do and by when: "Partial. Access reviews are done informally today. A quarterly review starts in January 2027." A dated plan reads as a company that is getting organized. A silent No reads as a risk.
+
+**5. Write the missing policies, but only ones you'll follow.** Questionnaires often ask whether you have an incident response plan or an access control policy. Writing one that describes how you actually work is fine. Downloading a template that describes a company you are not is how you fail your audit later.
+
+**6. Keep every answer in one place.** Save the final answers, the policies and the evidence (screenshots, settings, exports) together. The second questionnaire will ask 80% of the same questions.
+
+## Should you say SOC 2 is in progress?
+
+If it is, yes. Say where you are and when you expect the report, and offer the auditor's engagement letter if you have one. Here's [how to announce SOC 2 in progress](/blog/2026-09-17-how-to-announce-soc-2-in-progress) without looking like you're bluffing.
+
+If it isn't, don't imply it. "We are not SOC 2 certified" is a normal answer for a young company. What the buyer wants to know is whether you take their data seriously, and the rest of the questionnaire is where you show it. If questionnaires keep arriving, read [do you need a SOC 2 report yet?](/blog/2026-04-22-do-you-need-a-soc-2-report) before you decide.
+
+## How to get fewer questionnaires
+
+You won't get to zero. But you can make each one shorter.
+
+- **A SOC 2 report or ISO 27001 certificate.** Many buyers accept it instead of their questionnaire, or ask only what it doesn't cover. It reduces questionnaires. It doesn't eliminate them.
+- **A compliance portal.** Put your policies, your report, your subprocessors and a completed standard questionnaire in one place, and gate the confidential parts behind an NDA. Buyers serve themselves, and procurement gets an answer the same day. See [what a compliance portal is](/blog/2026-08-12-what-is-a-trust-center).
+- **One source of truth.** When your policies, controls, risks and vendors are kept up to date in one system, a questionnaire becomes lookup work instead of a research project.
+
+## Can AI fill it in?
+
+It can write the first draft, and it should. The catch: AI that answers from "what companies usually do" writes confident yes answers about controls you don't have. That's worse than leaving the cell empty.
+
+The draft is only safe when the AI answers from your real records (your policies, controls, vendors and audits) and flags what it can't find instead of guessing. Then a human who knows the company reviews every answer before it goes out.
+
+## Questionnaires are a symptom
+
+A questionnaire is a buyer asking one question 200 ways: can we trust you with our data? Rushing a spreadsheet answers it once. Having a real security program, written down and kept current, answers it every time.
+
+With Probo, your compliance officer drafts your customers' questionnaires with AI from your program in Probo, reviews every answer, and keeps your [compliance portal](/products/compliance-portal) up to date so the next buyer needs fewer questions. See [how compliance as a service works](/products/compliance-as-a-service), or [book a call](/contact) and bring the questionnaire you just received.
+
+## Frequently asked questions
+
+### How do I answer a security questionnaire if I don't have SOC 2?
+
+Answer every question truthfully from what your company really does today, and say plainly that SOC 2 is in progress if it is. Mark partial answers as partial and add one line on the plan and the date. Buyers accept honest gaps with a plan much more readily than a wall of yes answers they cannot verify.
+
+### How long does it take to answer a security questionnaire?
+
+The first one is the slow one, often a few days of a founder's or CTO's time for a long questionnaire, because the answers have to be found or decided. Once your answers, policies and evidence are written down in one place, the next questionnaires mostly reuse them.
+
+### What are SIG and CAIQ questionnaires?
+
+They are standard security questionnaires. The SIG comes from Shared Assessments and comes in a shorter Lite and a longer Core version. The CAIQ comes from the Cloud Security Alliance and is built for cloud and SaaS vendors. Many companies also send their own spreadsheet, which usually covers the same ground in a different order.
+
+### Can I use AI to fill in a security questionnaire?
+
+Yes, for the first draft, if the AI answers from your real policies and records and not from what most companies do. Every answer still needs a human review before it goes to the customer. A wrong yes in a questionnaire can end up in your contract.
+
+### Does SOC 2 replace security questionnaires?
+
+No. It reduces them. Many buyers accept a SOC 2 report instead of their questionnaire or ask far fewer questions once they have it, but some will still send theirs. A compliance portal with your report and policies behind an NDA cuts the rest down further.
+
+### Can Probo answer security questionnaires for us?
+
+Yes. With Probo, your compliance officer drafts your customers' security questionnaires with AI, from your real program in Probo, and reviews every answer before it goes out. Joining a live due diligence call with the customer is available as an extra. Probo starts at $10,000 for the year, platform and compliance officer service included.
