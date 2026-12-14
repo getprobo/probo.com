@@ -1,0 +1,14 @@
+---
+title: "See the health checks behind a connector's status"
+description: "Probo now checks connectors in the background and keeps every result. The connector page lists each check with its time, status and failure code, so a disconnected badge comes with its history."
+date: 2026-12-09
+tags: ["Integrations"]
+---
+
+A connector badge says Connected, Disconnected, Not authorized or Reconnect required. Until now it was the result of a live call to the provider each time you opened the page, and nothing was kept.
+
+Probo now checks every connector in the background, about once an hour, and stores each verdict. A new connector is checked right after it is created. Opening a connector page reads the stored result and no longer calls the provider. More on how credentials are used in [integration security](/docs/product/access-review/integration-security).
+
+The connector details page has a new health history table: time, status and failure code for each check, newest first. A connector that has not been checked yet shows its status as unknown.
+
+Also available from the API, MCP, `prb connector health`, and n8n.

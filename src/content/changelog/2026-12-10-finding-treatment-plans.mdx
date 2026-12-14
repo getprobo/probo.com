@@ -1,0 +1,15 @@
+---
+title: "Plan the fix for a finding with treatment plans"
+description: "Treatment plans group the tasks that address one or more audit findings, with an owner, a due date and a progress bar. Findings and tasks are now linked through these plans instead of directly."
+date: 2026-12-10
+images: ["/changelog/2026-12-10-finding-treatment-plans-1.png"]
+tags: ["Audits"]
+---
+
+An auditor raises a finding. Fixing it usually takes a few tasks, and one fix can close more than one finding. [Treatment plans](/docs/product/audits-and-findings#treatment-plans) hold that work: a title, a description, an owner and a due date, linked to the findings it addresses and the tasks that carry it out.
+
+The finding page has a new Treatment plans section. Add a plan by title, link or unlink tasks, and follow its progress bar as tasks move to in progress and done. The task page lists the findings it serves, read-only.
+
+Also available from the API, MCP, `prb treatment-plan`, and n8n.
+
+Heads up: findings and tasks are no longer linked directly. Each finding that had tasks now has one plan named "Treatment plan" holding them, so no link was lost. The finding-to-task link operations are gone from the API, MCP and n8n. The risk analysis plans that were also called treatment plans are now [mitigations](/docs/product/risk-management), at `/mitigations` in the console, `prb mitigation`, and the n8n Mitigation resource. Scripts and bookmarks that use the old names need updating.
