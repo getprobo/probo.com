@@ -153,4 +153,6 @@ probod v0.370.0 also added a `status` field to `ComplianceFramework`, either `CO
 
 probod v0.372.0 removed audit program status from the schema. Stop selecting the audit program `status` field. `AuditProgram.cycle.nextAuditDueAt` is now the earliest start date among the program's open audits whose audit period has not ended.
 
+probod v0.373.0 renamed `AuditProgram.cycle.nextAuditDueAt` to `nextAuditAt`, and replaced the single `Audit.reportFile` field with the `Audit.reportFiles` list. `uploadAuditReport` now adds a file to the list instead of replacing the report, and `deleteAuditReport` takes the `fileId` of the report file to delete next to `auditId`. Clients that still select `nextAuditDueAt` or `reportFile` fail schema validation after the upgrade. The same release added a `filter: { auditProgramId }` argument to `Organization.audits` and the `exportAuditProgramCalendar` mutation, which returns the program's schedule as iCalendar data with its `filename`, a `feedUrl` subscription feed, and a `webcalUrl`.
+
 When a higher-level interface already covers the workflow, prefer the [CLI](/docs/developers/cli/overview), [MCP](/docs/developers/api/mcp/overview), or [n8n](/docs/developers/api/n8n/overview) references for day-to-day automation, and use GraphQL when you need a custom client or query shape.

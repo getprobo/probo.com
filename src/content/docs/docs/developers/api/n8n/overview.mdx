@@ -99,6 +99,14 @@ Fail** setting when later items should still run; failed items then contain an
 `error` field. Handle partial success deliberately when a workflow changes
 multiple Probo records.
 
+Since probod v0.373.0, audit and audit program operations return
+`cycle.nextAuditAt` instead of `cycle.nextAuditDueAt`, and audits return a
+`reportFiles` list instead of a single `reportFile`. **Audit → Upload Report**
+adds a file to that list, and **Audit → Delete Report** needs the **File ID**
+of the report to remove. **Audit → Get Many** has an **Audit Program ID**
+filter, and **Audit Program → Export Calendar** returns the program's schedule
+as an `.ics` binary file. Update workflows that map the old field names.
+
 ## Explore the integration
 
 <CardGrid>

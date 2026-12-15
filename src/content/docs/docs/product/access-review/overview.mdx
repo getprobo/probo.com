@@ -44,6 +44,10 @@ Providers are connected under **Settings** > **Connectors**: click **Add more** 
 
 See [How Probo Protects Integration Credentials](/docs/product/access-review/integration-security) for encryption, access control, and data handling.
 
+## Connector Cleanup
+
+Delete a connector under **Settings** > **Connectors** when you stop using the provider. Since probod v0.373.0, deleting a connector also deletes the access sources built on it, instead of being refused while sources exist. Past campaigns keep their history, so earlier reviews stay available as evidence. A connector still used by a SCIM configuration cannot be deleted: remove the SCIM configuration first.
+
 ## Review Boundaries
 
 Provider APIs expose different fields and may omit MFA, login, status, or role information. A blank value means the source did not provide it; it should not be interpreted as a passing or failing control. Reviewers remain responsible for deciding whether an identity and its access are appropriate.

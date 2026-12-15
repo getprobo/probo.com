@@ -136,8 +136,18 @@ finding's plans. Update agents and prompts that call the old risk treatment
 plan tools, because the same tool names now create a different record.
 
 Since probod v0.372.0, audit program schemas no longer include a status.
-An audit program's next audit due date is the earliest start date among its
-open audits whose audit period has not ended.
+
+Since probod v0.373.0, the audit program field `next_audit_due_at` is renamed
+`next_audit_at`: the start date of the earliest open audit whose audit period
+has not ended. An audit now holds several report files, listed in
+`report_file_ids`. `getAuditReportUrl` and `deleteAuditReport` take the
+`file_id` of the report next to the audit `id`, and `getAuditReportUrl`
+returns a files API download URL instead of a 15-minute presigned link.
+`listAudits` accepts `filter.audit_program_id` to list one program's audits,
+and the read-only `exportAuditProgramCalendar` tool returns a program's
+schedule as `.ics` `content` with a `filename`, a `feed_url`, and a
+`webcal_url` that calendar apps can subscribe to. Update agents and prompts
+that read `next_audit_due_at` or delete a report without a `file_id`.
 
 To attach a link as evidence, `addInternalControlLinkEvidence` takes an HTTP or
 HTTPS URL and uploads it to an internal control as a `.uri` file, the same

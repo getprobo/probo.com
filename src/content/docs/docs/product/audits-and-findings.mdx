@@ -15,11 +15,23 @@ Define the audit independently from a framework. An audit may review all or part
 
 ## Audit programs
 
-An audit program groups the related audits for one framework, such as an initial certification, its surveillance audits, and the recertification. Open **Audits** and select the **Programs** tab to see them. Creating an audit or an audit program opens its own page.
+An audit program groups the related audits for one framework, such as an initial certification, its surveillance audits, and the recertification. Open **Audits** and select **Programs** to see them. Creating an audit or an audit program opens its own page.
 
-A program holds the certificate window and its audits. Each audit in a program has a free-text role, such as "Surveillance 1". The program's next audit due date is the earliest start date among its open audits whose audit period has not ended.
+A program holds the certificate window and its audits. Each audit in a program has a free-text role, such as "Surveillance 1". The program's **Next audit** date is the earliest start date among its open audits whose audit period has not ended. Since probod v0.373.0, this field is named `nextAuditAt` in GraphQL, n8n, and the CLI's JSON output, and `next_audit_at` in MCP (it was `nextAuditDueAt` before), and the console label changed from "Next audit due" to "Next audit".
 
-To add an audit to a program, open the program and select **Add audit** in its audits section. The new audit page opens with the program and its framework already selected. You can also drop a PDF report on the **Audits** page to open the new audit page with that file selected. Audit programs are also available on GraphQL and MCP.
+To add an audit to a program, open the program and select **Add audit** in its audits section. The new audit page opens with the program and its framework already selected. You can also drop a PDF report on the **Audits** page to open the new audit page with that file selected.
+
+The **Audits** list has a **Program** column that links each audit to its program page. Use the program filter above the list to show only the audits of one program.
+
+### Add a program to a calendar
+
+On a program page, select **Add to calendar** to put the program's schedule in your calendar. The calendar has one event per audit in the program, covering its audit period, and one event for the date the certificate expires.
+
+- **Google**, **Apple**, **Office 365**, or **Outlook** subscribes that calendar app to a live feed, so it stays in sync when audit dates change.
+- **Download iCal** saves a one-time `.ics` file that does not update.
+- **Copy subscription link (WebCal)** copies the feed address for any other calendar app.
+
+The subscription link contains its own access token and works without signing in, so share it only with people who may see the audit schedule. Audit programs, including the calendar export, are also available on GraphQL, MCP, n8n, and the [`prb audit-program`](/docs/developers/cli/commands/audit-program) command.
 
 ## Findings
 
@@ -40,6 +52,12 @@ Findings and tasks are not linked directly. A finding reaches its tasks, and a t
 Treatment plans are not linked to internal controls, and they are different from the [mitigations](/docs/product/risk-management) that score and treat a risk in a risk analysis. Since probod v0.370.0, the direct finding-to-task links were replaced by treatment plans: each finding that had linked tasks received one plan holding those tasks. Treatment plans are also available on GraphQL, MCP, the [`prb treatment-plan`](/docs/developers/cli/commands/treatment-plan) command, and the [n8n Treatment Plan resource](/docs/developers/api/n8n/resources/treatment-plan).
 
 ## Reports and evidence
+
+An audit can hold several report files, such as the final report and its management letter, or the report of each audit stage. Open the audit and upload files in its **Audit Reports** section. Each upload adds a file to the list; it no longer replaces the previous report. To remove a report, delete that file from the list. The other files stay attached.
+
+When an audit is shown on the [compliance portal](/docs/product/compliance-portal), visitors request access to it, and its report files are grouped under the audit in the access list and in Slack access request notifications.
+
+Since probod v0.373.0, the API exposes a list of report files instead of a single one: `reportFiles` in GraphQL and `report_file_ids` in MCP, and deleting a report needs the ID of the file to delete.
 
 Audit reports are generated from current audit records. Before sharing a report, verify the scope, linked controls, finding classification, and supporting evidence. Document publication and electronic signatures provide separate approval records when a report or policy requires formal sign-off.
 
