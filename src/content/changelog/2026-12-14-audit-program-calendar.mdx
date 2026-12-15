@@ -1,0 +1,17 @@
+---
+title: "Add an audit program to your calendar"
+description: "Put an audit program's schedule in Google, Apple, Office 365 or Outlook calendars. The subscription stays in sync when audit dates change, and the audit list now filters by program."
+date: 2026-12-14
+images: ["/changelog/2026-12-14-audit-program-calendar-1.png"]
+tags: ["Audits"]
+---
+
+An [audit program](/docs/product/audits-and-findings#add-a-program-to-a-calendar) page now has an Add to calendar menu. Pick Google, Apple, Office 365 or Outlook and that app subscribes to a live feed of the program. Each audit shows up as an all-day event over its audit period, plus one event on the day the certificate expires. Move an audit date in Probo and the calendar follows.
+
+Download iCal saves a one-off `.ics` file instead, and Copy subscription link (WebCal) gives the feed address for any other calendar app. The link carries its own access token and works without signing in, so only share it with people who may see the audit schedule.
+
+The Audits list has a Program column and a filter to show only the audits of one program.
+
+Also available from the API, MCP, `prb audit-program export-calendar` (`--url` prints the WebCal link), and n8n.
+
+Heads up: `nextAuditDueAt` is now `nextAuditAt` in GraphQL, n8n and the `prb` JSON output, and `next_audit_at` in MCP. The console label is now "Next audit".
