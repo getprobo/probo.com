@@ -19,7 +19,7 @@ Every command also inherits the [global flags](/docs/developers/cli/commands#glo
 | [`prb audit create`](#prb-audit-create)                     | Create a new audit.               | `prb audit create`                      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/create/create.go#L93)                   |
 | [`prb audit delete`](#prb-audit-delete)                     | Delete an audit.                  | `prb audit delete <id>`                 | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/delete/delete.go#L43)                   |
 | [`prb audit link-framework`](#prb-audit-link-framework)     | Link a framework to an audit.     | `prb audit link-framework <audit-id>`   | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/linkframework/linkframework.go#L43)     |
-| [`prb audit list`](#prb-audit-list)                         | List audits in an organization.   | `prb audit list`                        | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/list/list.go#L89)                       |
+| [`prb audit list`](#prb-audit-list)                         | List audits in an organization.   | `prb audit list`                        | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/list/list.go#L90)                       |
 | [`prb audit unlink-framework`](#prb-audit-unlink-framework) | Unlink a framework from an audit. | `prb audit unlink-framework <audit-id>` | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/unlinkframework/unlinkframework.go#L43) |
 | [`prb audit update`](#prb-audit-update)                     | Update an audit.                  | `prb audit update <id>`                 | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/update/update.go#L86)                   |
 | [`prb audit view`](#prb-audit-view)                         | View an audit.                    | `prb audit view <id>`                   | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/view/view.go#L116)                      |
@@ -131,6 +131,7 @@ Accepts no positional arguments.
 | Flag                | Type    | Default  | Required | Description                                                                                   |
 | ------------------- | ------- | -------- | -------- | --------------------------------------------------------------------------------------------- |
 | `--after`           | string  | `""`     | —        | Cursor from the previous page (the Next cursor line)                                          |
+| `--audit-program`   | string  | `""`     | —        | Filter by audit program ID                                                                    |
 | `--json`            | boolean | `false`  | —        | Output JSON (same as --output json)                                                           |
 | `--limit`, `-L`     | integer | `30`     | —        | Maximum number of audits to list                                                              |
 | `--order-by`        | string  | `""`     | —        | Order by field (CREATED_AT, VALID_FROM, VALID_UNTIL, AUDIT_START_DATE, AUDIT_END_DATE, STATE) |
@@ -146,9 +147,12 @@ prb audit list
 
 # List audits sorted by state
 prb audit ls --order-by STATE --output json
+
+# List audits in an audit program
+prb audit ls --audit-program <audit-program-id>
 ```
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/list/list.go#L89).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/audit/list/list.go#L90).
 
 ## prb audit unlink-framework
 
