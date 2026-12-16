@@ -115,6 +115,7 @@ export async function onRequestPost(context: {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Basic ${auth}`,
+        "User-Agent": "cloudflare",
       },
       body: JSON.stringify({
         eventType: "ORDER_FORM",
