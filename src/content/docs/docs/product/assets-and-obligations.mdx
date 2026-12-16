@@ -15,7 +15,13 @@ Link assets to the controls, internal controls, risks, and other records that ex
 
 ### Asset inventory
 
-The **Assets** page lists manual assets and the assets discovered by inventory sync in one register. Filter it by provider, kind, and owner, or search by name. Open a discovered asset to see its details, such as its kind, region, external ID, and the connector it came from. Deactivated assets stay under their own tab and can be restored.
+The **Assets** page lists manual assets and the assets discovered by inventory sync in one register. For a discovered asset, the list shows the account it came from, its kind, the tags imported from the cloud account, and when it was last seen, with the year. Open a discovered asset to see its details, such as its kind, region, external ID, tags, and the connector it came from.
+
+Filter the list by provider, kind, and owner, or use the search box. Bare text matches the asset name. `tag:name` matches assets with that tag; repeat it to require every tag, and quote names that contain spaces, such as `tag:"eu west"`.
+
+Select assets in the list to update their owner in one go or to deactivate them. Deactivated assets keep their tags, stay under their own tab, and can be restored from there.
+
+Deactivating keeps an asset and its change history. An asset a person typed can also be deleted for good: select **Delete** on its details page, or use `removeAsset` in GraphQL and MCP, or `prb asset remove`. This cannot be undone. A discovered asset cannot be deleted; deactivate it instead. Both deactivation and deletion need the `core:asset:delete` permission.
 
 Inventory sync discovers assets from a connected [AWS account](/docs/product/access-review/aws), with the same read-only audit role used for access reviews. It lists:
 
@@ -25,6 +31,8 @@ Inventory sync discovers assets from a connected [AWS account](/docs/product/acc
 If the audit role cannot list one kind of asset, only that kind fails; the rest of the sync continues.
 
 When asset inventory is enabled for the organization, owners and admins can select **Refresh** on the **Assets** page to sync again. Probo queues a sync for every connected account whose provider supports asset sync (today, AWS), and skips accounts that already have a sync queued or running.
+
+The status of the last sync (queued, running, succeeded, or failed) shows beside the asset count, with its time in a tooltip.
 
 ### Change history
 

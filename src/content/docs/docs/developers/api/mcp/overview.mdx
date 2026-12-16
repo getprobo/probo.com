@@ -149,6 +149,11 @@ schedule as `.ics` `content` with a `filename`, a `feed_url`, and a
 `webcal_url` that calendar apps can subscribe to. Update agents and prompts
 that read `next_audit_due_at` or delete a report without a `file_id`.
 
+Since probod v0.374.0, the destructive `removeAsset` tool permanently deletes
+an asset a person typed. A discovered asset is refused and stays in the
+register: call `deleteAsset` to deactivate it instead. Both tools need the same
+`core:asset:delete` permission.
+
 To attach a link as evidence, `addInternalControlLinkEvidence` takes an HTTP or
 HTTPS URL and uploads it to an internal control as a `.uri` file, the same
 evidence the console link form creates.
