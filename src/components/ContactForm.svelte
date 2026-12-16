@@ -187,6 +187,7 @@
         body: JSON.stringify(payload),
       });
 
+      if (response.status >= 500) return continueWithoutLead(payload);
       if (!response.ok) {
         const result = await response.json().catch(() => ({}));
         serverError =
@@ -206,10 +207,27 @@
       step = mode === "slack" ? "slack" : exploring ? "explore" : "schedule";
     } catch (error) {
       console.error("cannot submit contact form:", error);
-      serverError = "Something went wrong. Please try again.";
+      continueWithoutLead(payload);
     } finally {
       submitting = false;
     }
+  }
+
+  // The lead could not be saved (server or network error): still let the
+  // visitor book, and keep the answers in PostHog so the lead can be rebuilt.
+  function continueWithoutLead(payload: ContactPayload) {
+    capturePosthogEvent("contact_form_fallback", {
+      email: payload.email,
+      first_name: payload.firstName,
+      last_name: payload.lastName,
+      website: payload.website,
+      frameworks: [...selected, ...customFrameworks].join(", "),
+      timing,
+      source,
+      slack: String(mode === "slack" || slackChecked),
+      mode,
+    });
+    step = exploring ? "explore" : "schedule";
   }
 
   // "Chat with us on Slack instead": the lead already exists, this only
