@@ -19,7 +19,7 @@ Every command also inherits the [global flags](/docs/developers/cli/commands#glo
 | [`prb treatment-plan create`](#prb-treatment-plan-create)                 | Create a treatment plan.                             | `prb treatment-plan create`         | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/treatment-plan/create/create.go#L66)                 |
 | [`prb treatment-plan delete`](#prb-treatment-plan-delete)                 | Delete a treatment plan.                             | `prb treatment-plan delete <id>`    | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/treatment-plan/delete/delete.go#L42)                 |
 | [`prb treatment-plan link-finding`](#prb-treatment-plan-link-finding)     | Link a finding to a treatment plan.                  | `prb treatment-plan link-finding`   | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/treatment-plan/link-finding/link_finding.go#L49)     |
-| [`prb treatment-plan link-task`](#prb-treatment-plan-link-task)           | Link a task to a treatment plan.                     | `prb treatment-plan link-task`      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/treatment-plan/link-task/link_task.go#L49)           |
+| [`prb treatment-plan link-task`](#prb-treatment-plan-link-task)           | Link a task to a treatment plan.                     | `prb treatment-plan link-task`      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/treatment-plan/link-task/link_task.go#L50)           |
 | [`prb treatment-plan list`](#prb-treatment-plan-list)                     | List treatment plans.                                | `prb treatment-plan list`           | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/treatment-plan/list/list.go#L137)                    |
 | [`prb treatment-plan unlink-finding`](#prb-treatment-plan-unlink-finding) | Unlink a finding from a treatment plan.              | `prb treatment-plan unlink-finding` | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/treatment-plan/unlink-finding/unlink_finding.go#L45) |
 | [`prb treatment-plan unlink-task`](#prb-treatment-plan-unlink-task)       | Unlink a task from a treatment plan.                 | `prb treatment-plan unlink-task`    | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/treatment-plan/unlink-task/unlink_task.go#L45)       |
@@ -134,18 +134,19 @@ Accepts no positional arguments.
 
 ### Flags
 
-| Flag                  | Type   | Default | Required | Description                  |
-| --------------------- | ------ | ------- | -------- | ---------------------------- |
-| `--task-id`           | string | `""`    | Required | Task ID (required)           |
-| `--treatment-plan-id` | string | `""`    | Required | Treatment plan ID (required) |
+| Flag                  | Type   | Default | Required | Description                                                    |
+| --------------------- | ------ | ------- | -------- | -------------------------------------------------------------- |
+| `--task-id`           | string | `""`    | Required | Task ID (required)                                             |
+| `--treatment-plan-id` | string | `""`    | Required | Treatment plan ID (required)                                   |
+| `--type`              | string | `""`    | Required | Task type: CORRECTIVE_ACTION or EFFECTIVENESS_CHECK (required) |
 
 ### Examples
 
 ```bash
-prb treatment-plan link-task --treatment-plan-id <id> --task-id <id>
+prb treatment-plan link-task --treatment-plan-id <id> --task-id <id> --type CORRECTIVE_ACTION
 ```
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/treatment-plan/link-task/link_task.go#L49).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/treatment-plan/link-task/link_task.go#L50).
 
 ## prb treatment-plan list
 
