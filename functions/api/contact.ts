@@ -56,6 +56,7 @@ async function forward(env: Env, payload: unknown): Promise<Response> {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Basic ${auth}`,
+      "User-Agent": "cloudflare",
     },
     body: JSON.stringify(payload),
   });
