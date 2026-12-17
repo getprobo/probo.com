@@ -1,0 +1,150 @@
+---
+title: "Do you need an MDM for SOC 2? Device requirements for small teams"
+metaTitle: "Do You Need an MDM for SOC 2? Device Requirements Explained"
+highlight: "MDM for SOC 2"
+eyebrow: "SOC 2 guide"
+description: "SOC 2 and ISO 27001 do not require an MDM. What auditors actually check on laptops, when an MDM is worth it, BYOD, and the cheapest evidence for a small team."
+tag: "Guide"
+accentColor: "from-sky-400 to-indigo-500"
+badges: ["SOC2_TYPE2", "ISO27001"]
+date: 2026-12-17
+faqs:
+  - question: "Does SOC 2 require an MDM?"
+    answer: "No. The SOC 2 criteria never name a tool. They ask you to protect company data on endpoints, prevent malware and control access. An MDM is one way to show that, but disk encryption, screen lock, updates and malware protection checked on each laptop are enough for most small teams."
+  - question: "What device evidence does a SOC 2 auditor ask for?"
+    answer: "Proof that laptops which access company data are encrypted, lock automatically, stay updated and run malware protection, plus a list of those devices and their owners. A Type 2 auditor samples devices over the observation period. The proof can come from an MDM, a posture agent or dated screenshots."
+  - question: "Can employees use personal laptops for SOC 2?"
+    answer: "Yes, if your policy allows it and the laptops meet the same checks: encryption, screen lock, updates, malware protection. Write the rule in your acceptable use or BYOD policy, list the devices, and collect the same evidence as for company laptops."
+  - question: "Is an MDM required for ISO 27001?"
+    answer: "No. ISO 27001 asks you to protect information on user endpoint devices (Annex A 8.1) based on your risk assessment. If your risks are low and your data lives in the cloud, basic device checks and a clear policy can be enough. The auditor checks that what you do matches what your policy says."
+  - question: "When is an MDM worth it?"
+    answer: "When laptops hold sensitive data locally, when you manage more devices than you can check by hand (often past 30 to 50 people), or when a customer contract asks for remote wipe. Below that, an MDM is usually more tooling than risk."
+  - question: "Is the Probo device agent an MDM?"
+    answer: "No. It is an open-source posture agent. It reports nine fixed checks, such as disk encryption and screen lock, to your Probo organization. It cannot install software, run commands, lock or wipe the machine. If you already have an MDM, you can keep it."
+---
+
+A prospect asked for your SOC 2 report, you started reading about the audit, and now every vendor page says you need an MDM on every laptop.
+
+Before you buy one: slow down. Neither SOC 2 nor ISO 27001 requires an MDM. Auditors need proof that your laptops are protected. How you produce that proof is your call.
+
+## Key takeaways
+
+- **No framework requires an MDM.** SOC 2 and ISO 27001 ask for protected endpoints, not a specific tool.
+- **Auditors check four things on laptops:** disk encryption, screen lock, updates and malware protection. Plus a list of devices and who owns them.
+- **For most teams under 30 people, an MDM is overkill.** Basic checks and a clear policy pass the audit.
+- **An MDM earns its place** when laptops hold sensitive data locally, when the fleet grows past what you can check by hand, or when a contract asks for remote wipe.
+- **Personal laptops are fine** if your policy allows them and they meet the same checks.
+
+## What SOC 2 actually says about devices
+
+SOC 2 is built on the AICPA Trust Services Criteria. They describe outcomes, never tools. The criteria that touch laptops ask you to:
+
+- control who can access systems and data (CC6.1),
+- protect data when it moves, including on removable media and endpoints (CC6.7),
+- prevent or detect malicious software (CC6.8),
+- detect configuration weaknesses and vulnerabilities (CC7.1).
+
+Nothing in there says "MDM". An auditor tests whether your controls meet the criteria, and you write those controls. If your control says "all laptops have full-disk encryption, a five-minute screen lock, automatic updates and malware protection, checked every quarter", the auditor checks exactly that.
+
+ISO 27001 works the same way. Annex A 8.1 (user endpoint devices) asks you to protect information on laptops and phones, and the depth depends on your risk assessment. A five-person remote team with all its data in the cloud does not carry the same risk as a 200-person company with offices and local file shares. It should not have the same controls.
+
+**Compliance is tailored, not a checklist.** The vendor that tells you every startup needs the same device stack is selling the stack.
+
+## What auditors check on laptops
+
+In practice, device evidence comes down to five items:
+
+1. **A device inventory.** Which laptops access company data, and who owns each one.
+2. **Disk encryption.** FileVault on macOS, BitLocker on Windows, LUKS on Linux.
+3. **Screen lock.** The laptop locks itself after a few minutes idle.
+4. **Updates.** The operating system updates automatically, or within a set delay.
+5. **Malware protection.** Built-in protection (XProtect, Microsoft Defender) is usually enough. Some teams add an EDR such as CrowdStrike or SentinelOne.
+
+Some auditors also look at the host firewall and password policy. For a Type 2 report, the auditor samples devices across the observation period, so the evidence has to cover the whole period, not just audit week.
+
+Notice what is not on the list: remote wipe, app allow-lists, VPN, USB blocking. These can be good controls. They are not required, and you only add them if your risk assessment says you need them.
+
+## Three ways to produce the evidence
+
+### 1. Dated screenshots
+
+Each employee takes a screenshot of their encryption, screen lock and update settings, with the date visible. You store them with the device inventory.
+
+This works for very small teams and costs nothing. The weak spot is the Type 2 period: screenshots show one day, so you repeat them (quarterly is common) and hope nobody turned anything off in between.
+
+### 2. A posture agent
+
+A small program on each laptop reports the settings on a schedule. It checks, it does not control. You see at any time which laptop is encrypted, locked and updated, and the auditor gets a history that covers the whole period.
+
+This is the sweet spot for most startups: continuous evidence, no remote control over employees' machines, and nothing to administer.
+
+### 3. An MDM
+
+A mobile device management tool (Jamf, Kandji, Intune, Rippling, or open-source Fleet) enrolls each device and can push settings, install software, lock and wipe it. It also produces the evidence.
+
+An MDM does far more than the audit needs. That is fine when you need the rest. It is a cost and an admin job when you don't.
+
+## When an MDM is worth it
+
+Buy an MDM when one of these is true:
+
+- **Laptops hold sensitive data locally.** Customer exports, health data, source code that must never leave the company. Then remote wipe matters, because a lost laptop becomes a breach.
+- **The fleet outgrew manual checks.** Past roughly 30 to 50 people, onboarding and offboarding laptops by hand gets slow and error-prone. Enforcing settings beats checking them.
+- **A customer requires it.** Some enterprise contracts and security questionnaires ask for remote wipe or managed devices. Read the contract: if it says so, do it.
+- **You are in a regulated setting** where the regulator expects locked-down devices, for example shared machines in a clinic.
+
+If none of these apply, an MDM mostly adds a tool, a bill and a support load for your team. We've seen teams buy one because a compliance platform made it mandatory, then fight it for months.
+
+## Personal laptops (BYOD)
+
+You can pass SOC 2 or ISO 27001 with employees on their own laptops. Plenty of startups do.
+
+Three things make it work:
+
+1. **Write the rule.** Your acceptable use or BYOD policy says personal devices are allowed and must meet the same requirements as company devices.
+2. **Apply the same checks.** Encryption, screen lock, updates, malware protection. A personal laptop that fails them does not touch company data.
+3. **Keep data in the cloud.** If work happens in Google Workspace, GitHub and your cloud provider, offboarding means revoking access, not recovering a machine.
+
+What doesn't work with BYOD is a heavy MDM. Employees rarely accept a tool that can wipe their personal laptop. A read-only posture check is a much easier conversation.
+
+## What about contractors?
+
+Contractors who access your systems are in scope. Either they follow your device rules (and you collect the same evidence), or their access is limited to systems you control, and their company's own security covers their laptop. Write down which one applies to each contractor.
+
+## How Probo handles devices
+
+Probo's [device agent](/device-agent) is an open-source posture agent for macOS, Windows, Linux and FreeBSD. It reports nine fixed checks (disk encryption, screen lock, firewall, time sync, OS version, auto-update, password policy, remote login and malware protection) to your Probo organization, and it is not an MDM: Probo cannot install software, run commands, lock or wipe a machine. Your security team can read the code.
+
+It is optional. If you already run Jamf, Intune or Fleet, keep it: its compliance reports work as evidence. If you would rather not install anything, your compliance officer collects screenshots with you in a short evidence call. Either way, your [compliance officer](/products/compliance-as-a-service) writes the device policy for your real setup, not a template written for a company ten times your size.
+
+## The bottom line
+
+Auditors don't care which tool you use. They care that every laptop touching company data is encrypted, locked, updated and protected, and that you can prove it for the whole period. Start with the lightest evidence that proves it, and add an MDM the day your risks, your headcount or a contract call for it.
+
+If you want someone to set this up with you and run it through the audit, [book a 15-minute call](/contact).
+
+## Frequently asked questions
+
+### Does SOC 2 require an MDM?
+
+No. The SOC 2 criteria never name a tool. They ask you to protect company data on endpoints, prevent malware and control access. An MDM is one way to show that, but disk encryption, screen lock, updates and malware protection checked on each laptop are enough for most small teams.
+
+### What device evidence does a SOC 2 auditor ask for?
+
+Proof that laptops which access company data are encrypted, lock automatically, stay updated and run malware protection, plus a list of those devices and their owners. A Type 2 auditor samples devices over the observation period. The proof can come from an MDM, a posture agent or dated screenshots.
+
+### Can employees use personal laptops for SOC 2?
+
+Yes, if your policy allows it and the laptops meet the same checks: encryption, screen lock, updates, malware protection. Write the rule in your acceptable use or BYOD policy, list the devices, and collect the same evidence as for company laptops.
+
+### Is an MDM required for ISO 27001?
+
+No. ISO 27001 asks you to protect information on user endpoint devices (Annex A 8.1) based on your risk assessment. If your risks are low and your data lives in the cloud, basic device checks and a clear policy can be enough. The auditor checks that what you do matches what your policy says.
+
+### When is an MDM worth it?
+
+When laptops hold sensitive data locally, when you manage more devices than you can check by hand (often past 30 to 50 people), or when a customer contract asks for remote wipe. Below that, an MDM is usually more tooling than risk.
+
+### Is the Probo device agent an MDM?
+
+No. It is an open-source posture agent. It reports nine fixed checks, such as disk encryption and screen lock, to your Probo organization. It cannot install software, run commands, lock or wipe the machine. If you already have an MDM, you can keep it.

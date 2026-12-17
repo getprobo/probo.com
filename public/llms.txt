@@ -44,6 +44,9 @@ For a token-efficient Markdown version of a supported page, request its canonica
 - [SOC 2 vs. ISO 27001](https://www.probo.com/hub/which-compliance-framework)
 - [What is compliance software?](https://www.probo.com/hub/what-is-compliance-software)
 - [Third-party risk management](https://www.probo.com/hub/third-party-risk-management)
+- [How long is a SOC 2 report valid?](https://www.probo.com/hub/how-long-is-soc2-report-valid)
+- [Do you need an MDM for SOC 2?](https://www.probo.com/hub/soc2-mdm-device-requirements)
+- [ISO 42001 certification for AI startups](https://www.probo.com/hub/iso-42001-certification)
 - [Compliance framework recommender](https://www.probo.com/hub/compliance-recommender)
 
 ## Documentation

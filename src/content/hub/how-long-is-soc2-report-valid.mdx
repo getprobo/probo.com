@@ -1,0 +1,138 @@
+---
+title: "How long is a SOC 2 report valid? And what happens in year two"
+metaTitle: "How Long Is a SOC 2 Report Valid? Renewal and Year Two Explained"
+highlight: "SOC 2 report valid"
+eyebrow: "SOC 2 guide"
+description: "A SOC 2 report has no official expiry date, but buyers treat it as current for 12 months. How renewal works, how to avoid gaps, and what year two costs and involves."
+tag: "Guide"
+accentColor: "from-amber-400 to-orange-500"
+badges: ["SOC2_TYPE2"]
+date: 2026-12-17
+faqs:
+  - question: "How long is a SOC 2 report valid?"
+    answer: "There is no official expiry date. In practice, buyers accept a SOC 2 Type 2 report for about 12 months after the end of the period it covers. Between the end of that period and your next report, a bridge letter covers the gap for up to about three months."
+  - question: "Does a SOC 2 report expire?"
+    answer: "Not formally. The AICPA sets no expiry date. But a Type 2 report only describes a past period, so it gets stale. Most customers ask for a new report every year, which is why SOC 2 is in practice an annual audit."
+  - question: "How often do you need a SOC 2 audit?"
+    answer: "Every year, if your customers keep asking for the report. After a first observation period of about three months, most companies move to a 12-month period that starts the day the previous one ended, so there is never a gap."
+  - question: "How long is a SOC 2 Type 1 report valid?"
+    answer: "A Type 1 report describes your controls on a single date, so it ages faster. Buyers usually accept it as a starting point and expect a Type 2 report within the following months. Plan your first Type 2 observation period right after the Type 1."
+  - question: "Is SOC 2 cheaper in year two?"
+    answer: "The audit fee stays about the same, because a Type 2 report is a full audit every year. The preparation is lighter, because the program already runs. With Probo, the service costs the same unless your company doubles in size, or you can keep the platform alone at about $4,000 a year, or self-host it for free."
+  - question: "What happens if we stop doing SOC 2?"
+    answer: "Your last report keeps describing its period, but it gets older every month and customers will ask for the next one. If you restart later, the new observation period begins after the gap, and buyers will see it. Stop only if no customer needs the report anymore."
+---
+
+You got your first SOC 2 Type 2 report. The deal closed, the report is on your trust page, and now a customer asks: "When is your next one?"
+
+Here is the short version. A SOC 2 report has no official expiry date, but buyers treat it as current for about 12 months. SOC 2 is, in practice, a yearly audit. The good news: year two is lighter than year one, if you planned it.
+
+## Key takeaways
+
+- **No official expiry, 12 months in practice.** Buyers accept a Type 2 report for about a year after the end of the period it covers.
+- **A bridge letter covers short gaps.** Up to about three months between the end of your period and your next report.
+- **Avoid gaps by chaining periods.** Start the next observation period the day after the last one ended.
+- **The audit comes back every year at about the same fee.** The preparation is lighter, because the program already runs.
+- **Year two is real work.** Access reviews, policy and vendor reviews, risk updates, training, questionnaires. It is what the next auditor checks.
+
+## Does a SOC 2 report expire?
+
+Not formally. The AICPA, which defines SOC 2, sets no expiry date.
+
+But think about what a Type 2 report says. An auditor tested your controls over a period, for example April 1 to June 30, and gave an opinion on that period. Nothing after. Every month that passes, the report describes a company that is a little further in the past.
+
+So buyers set their own rule, and it is remarkably consistent: **a Type 2 report is current for about 12 months after the end of its period.** Past that, their security team asks for the new one. Some customers write it into the contract: "provide an updated SOC 2 report every year."
+
+### What about a Type 1 report?
+
+A Type 1 report describes your controls on a single day. Buyers take it as proof you started, not as proof your controls work over time. Expect them to ask for a Type 2 report within the next months. We covered the choice in [SOC 2 Type 1 vs Type 2](/hub/soc2-type1-vs-type2).
+
+## How the yearly cycle works
+
+A typical calendar for a startup:
+
+| When                          | What happens                                                                                                            |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Year one                      | First observation period of about three months, then the audit fieldwork, then the report about two to four weeks later |
+| Right after                   | The second period starts the day after the first one ended, usually for 12 months                                       |
+| End of each period            | Audit, report, and the next period starts immediately                                                                   |
+| Between period end and report | A [bridge letter](/hub/soc2-bridge-letter) covers the gap for customers who ask                                         |
+
+The rule that saves you: **book your next observation period before the current one ends.** If you chain periods, a customer never sees more than a few weeks between "period ended" and "new report", and a one-page bridge letter covers them.
+
+If you let the period lapse for six months, the next report starts after the gap. Buyers notice, and some will ask what happened in those months.
+
+## What year two looks like
+
+Year one is building the program. Year two is running it, and the auditor checks that you did, all year, not just in the last week.
+
+The recurring work for a small team:
+
+- **Access reviews.** Who has access to what, reviewed every quarter, and removed when someone leaves. This is the control auditors sample most. (We wrote about [automating offboarding and access reviews](/blog/2026-08-17-offboarding-access-review-automation).)
+- **Policy reviews.** Every policy reviewed and approved at least once a year, and new hires sign them.
+- **Risk assessment update.** Once a year, or when something big changes: a new product, a new market, a new cloud provider.
+- **Vendor reviews.** New vendors assessed before you use them, existing critical vendors re-checked yearly.
+- **Security training.** Every employee, every year, with a record.
+- **Onboarding and offboarding evidence.** Background checks where you committed to them, accounts created and removed on time.
+- **Incident response.** A logged incident or a tabletop exercise, so the plan is tested.
+- **Customer requests.** Security questionnaires, bridge letters, contract reviews. These grow with your customer base. (See [how to answer a security questionnaire](/hub/how-to-answer-a-security-questionnaire).)
+
+None of this is hard. It is regular. The companies that struggle in year two are the ones that treated year one as a project with an end date. **SOC 2 is a habit, not a certificate.**
+
+## What year two costs
+
+The bill has the same three lines as year one: the platform, the work, and the audit.
+
+- **The audit** comes back every year at about the same fee, because a Type 2 report is a full examination of a new period. The preparation is lighter: you know the auditor, the evidence already exists, and nothing is a surprise.
+- **The work** depends on who does it. If your team runs the program, count a few hours a month. If a service runs it, the price is time-based.
+- **The platform** keeps your evidence, policies and history in one place, which is exactly what the next auditor asks for.
+
+Our [SOC 2 cost guide](/blog/2025-03-04-what-is-soc2-cost) has the year-one numbers.
+
+## What about ISO 27001?
+
+ISO 27001 works differently. The certificate lasts three years. Year one is the full certification audit, years two and three are shorter surveillance audits at about half the price, and year four is a recertification. The yearly work is similar to SOC 2: the surveillance auditor checks that your management system kept running. The numbers are in our [ISO 27001 cost guide](/hub/iso27001-certification-cost).
+
+## Can you stop?
+
+Yes. SOC 2 is a business decision, every year. If no customer needs the report anymore, you can stop, keep the good practices, and avoid an audit fee.
+
+Just be honest about the consequence. Your last report keeps aging, and the next prospect who asks for it will see its date. Restarting later means a new observation period, and a visible gap. Most companies that sell to businesses keep going for exactly that reason.
+
+## How Probo handles year two
+
+With Probo, year two is where your compliance officer earns their place. They run the quarterly access reviews with you, send policies for review and signature, re-assess vendors, update the risk analysis, answer security questionnaires, write bridge letters when customers ask, and book the next audit period before the current one ends. Everything stays in the open-source Probo platform, so the auditor finds a full year of evidence, not a scramble.
+
+Year two costs the same as year one unless your company doubles in size. If you would rather run the program yourself, keep the platform alone at about $4,000 a year, or self-host the open-source version and export everything. No lock-in. See [pricing](/pricing) for details.
+
+## The bottom line
+
+A SOC 2 report doesn't expire on paper, but your customers give it a year. Chain your observation periods, keep a bridge letter ready for the weeks in between, and run the program all year so the next audit is a formality.
+
+If your first report is done and you want someone to run year two for you, [book a 15-minute call](/contact).
+
+## Frequently asked questions
+
+### How long is a SOC 2 report valid?
+
+There is no official expiry date. In practice, buyers accept a SOC 2 Type 2 report for about 12 months after the end of the period it covers. Between the end of that period and your next report, a bridge letter covers the gap for up to about three months.
+
+### Does a SOC 2 report expire?
+
+Not formally. The AICPA sets no expiry date. But a Type 2 report only describes a past period, so it gets stale. Most customers ask for a new report every year, which is why SOC 2 is in practice an annual audit.
+
+### How often do you need a SOC 2 audit?
+
+Every year, if your customers keep asking for the report. After a first observation period of about three months, most companies move to a 12-month period that starts the day the previous one ended, so there is never a gap.
+
+### How long is a SOC 2 Type 1 report valid?
+
+A Type 1 report describes your controls on a single date, so it ages faster. Buyers usually accept it as a starting point and expect a Type 2 report within the following months. Plan your first Type 2 observation period right after the Type 1.
+
+### Is SOC 2 cheaper in year two?
+
+The audit fee stays about the same, because a Type 2 report is a full audit every year. The preparation is lighter, because the program already runs. With Probo, the service costs the same unless your company doubles in size, or you can keep the platform alone at about $4,000 a year, or self-host it for free.
+
+### What happens if we stop doing SOC 2?
+
+Your last report keeps describing its period, but it gets older every month and customers will ask for the next one. If you restart later, the new observation period begins after the gap, and buyers will see it. Stop only if no customer needs the report anymore.
