@@ -21,11 +21,11 @@ Every command also inherits the [global flags](/docs/developers/cli/commands#glo
 | [`prb asset change view`](#prb-asset-change-view) | View an asset change event.                   | `prb asset change view <id>` | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/change/view/view.go#L72) |
 | [`prb asset create`](#prb-asset-create)           | Create a new asset.                           | `prb asset create`           | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/create/create.go#L73)    |
 | [`prb asset delete`](#prb-asset-delete)           | Delete an asset.                              | `prb asset delete <id>`      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/delete/delete.go#L43)    |
-| [`prb asset list`](#prb-asset-list)               | List assets in an organization.               | `prb asset list`             | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/list/list.go#L73)        |
+| [`prb asset list`](#prb-asset-list)               | List assets in an organization.               | `prb asset list`             | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/list/list.go#L75)        |
 | [`prb asset publish`](#prb-asset-publish)         | Publish the asset list as a document version. | `prb asset publish`          | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/publish/publish.go#L84)  |
 | [`prb asset remove`](#prb-asset-remove)           | Remove a manual asset.                        | `prb asset remove <id>`      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/remove/remove.go#L43)    |
 | [`prb asset update`](#prb-asset-update)           | Update an asset.                              | `prb asset update <id>`      | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/update/update.go#L67)    |
-| [`prb asset view`](#prb-asset-view)               | View an asset.                                | `prb asset view <id>`        | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/view/view.go#L66)        |
+| [`prb asset view`](#prb-asset-view)               | View an asset.                                | `prb asset view <id>`        | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/view/view.go#L68)        |
 
 ## prb asset
 
@@ -192,7 +192,7 @@ prb asset list
 prb asset ls --order-by AMOUNT --output json
 ```
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/list/list.go#L73).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/list/list.go#L75).
 
 ## prb asset publish
 
@@ -296,4 +296,4 @@ Requires 1 positional argument.
 | `--json`         | boolean | `false` | —        | Output JSON (same as --output json)  |
 | `--output`, `-o` | string  | `""`    | —        | Output format: json, table (default) |
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/view/view.go#L66).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/asset/view/view.go#L68).
