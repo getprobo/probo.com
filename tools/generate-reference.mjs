@@ -905,7 +905,7 @@ function categoryForTool(name) {
     ["Product feedback", /^submit_feedback$/],
     [
       "Tags and search",
-      /^(create|update|delete|attach|detach)Tag$|^listTags(ForResource)?$|^search$/,
+      /^(create|update|delete|attach|detach)Tag$|^applyTagChanges$|^listTags(ForResource)?$|^search$/,
     ],
   ];
   const category = categories.find(([, pattern]) => pattern.test(name))?.[0];
