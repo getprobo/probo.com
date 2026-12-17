@@ -49,6 +49,8 @@ Use a finding for the reviewed issue, a treatment plan for how it will be addres
 
 Findings and tasks are not linked directly. A finding reaches its tasks, and a task its findings, through the plans they share. On the finding page, the **Treatment plans** section lets you add a plan by title, link or unlink tasks in each plan, and follow its progress as tasks are done. This preserves the original conclusion while allowing owners, due dates, and implementation evidence to change as work progresses.
 
+Since probod v0.376.0, a treatment plan can be published as a generated [document](/docs/product/document-management) that lists its linked findings and tasks. On the finding page, select **Publish document** on a plan, choose a minor or major version, and optionally add approvers. The first publish creates the document; each later publish adds a new version to the same document, so the plan keeps a stable document link. Select **View document** to open it. Publishing needs the `core:treatment-plan:publish` permission.
+
 Treatment plans are not linked to internal controls, and they are different from the [mitigations](/docs/product/risk-management) that score and treat a risk in a risk analysis. Since probod v0.370.0, the direct finding-to-task links were replaced by treatment plans: each finding that had linked tasks received one plan holding those tasks. Treatment plans are also available on GraphQL, MCP, the [`prb treatment-plan`](/docs/developers/cli/commands/treatment-plan) command, and the [n8n Treatment Plan resource](/docs/developers/api/n8n/resources/treatment-plan).
 
 ## Reports and evidence

@@ -154,6 +154,16 @@ an asset a person typed. A discovered asset is refused and stays in the
 register: call `deleteAsset` to deactivate it instead. Both tools need the same
 `core:asset:delete` permission.
 
+Since probod v0.376.0, assets return a `display_name` next to `name`. `name`
+is the discovered name and `display_name` is the name to show: sync keeps it
+equal to the discovered name until a person sets a different one. The `name`
+you send to `updateAsset` sets `display_name`, so a rename survives later
+syncs. The same release added `publishTreatmentPlan`, which publishes a
+treatment plan as a generated document with its linked findings and tasks.
+It takes the plan `id`, `minor`, and optional `approver_ids`, and returns the
+`document_id` and `document_version_id`. The first call creates the document;
+later calls add a version to the same document.
+
 To attach a link as evidence, `addInternalControlLinkEvidence` takes an HTTP or
 HTTPS URL and uploads it to an internal control as a `.uri` file, the same
 evidence the console link form creates.

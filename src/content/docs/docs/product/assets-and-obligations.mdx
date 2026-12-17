@@ -17,6 +17,8 @@ Link assets to the controls, internal controls, risks, and other records that ex
 
 The **Assets** page lists manual assets and the assets discovered by inventory sync in one register. For a discovered asset, the list shows the account it came from, its kind, the tags imported from the cloud account, and when it was last seen, with the year. Open a discovered asset to see its details, such as its kind, region, external ID, tags, and the connector it came from.
 
+Each asset has a display name, the name shown in the asset table, on the details page, and in published asset lists. It starts as the discovered name, and sync keeps it in step with the discovered name until a person renames the asset from the asset form. After a rename, later syncs leave the display name alone, so discovery never overrides it. The discovered name stays on the asset. In GraphQL and MCP, the asset's `name` is the discovered name and `displayName` (`display_name` in MCP) is the name to show; the `name` you send when you update an asset sets the display name. This is available since probod v0.376.0.
+
 Filter the list by provider, kind, and owner, or use the search box. Bare text matches the asset name. `tag:name` matches assets with that tag; repeat it to require every tag, and quote names that contain spaces, such as `tag:"eu west"`.
 
 Select assets in the list to update their owner in one go or to deactivate them. Deactivated assets keep their tags, stay under their own tab, and can be restored from there.
