@@ -7,6 +7,8 @@ import Layout from "../../layouts/Layout.astro";
 import BreadcrumbSchema from "../../components/schema/BreadcrumbSchema.astro";
 import ProductDiscovery from "../../components/block/ProductDiscovery.astro";
 import Button from "../../components/ui/Button.svelte";
+import ProboPlanesHero from "../../components/ui/ProboPlanesHero.astro";
+import { getProductHeroConfig } from "../../lib/webgl/product-hero-presets";
 import LogosScroll from "../../components/LogosScroll.svelte";
 import LottiePlayer from "../../components/LottiePlayer.svelte";
 import PaulSinai from "../../assets/testimonial/paul-sinai.jpg";
@@ -21,6 +23,8 @@ const heroDescription =
 const heroAsset = findAsset("hero-document-management");
 const heroHighResolutionAsset = findAsset("hero-document-management-2x");
 const testimonialAsset = findAsset("testimonial");
+
+const heroPlanesConfig = getProductHeroConfig("document-management");
 const overviewFeatures = [
   {
     icon: "ph-files",
@@ -372,11 +376,7 @@ const serviceSchema = {
   />
   <main class="-mt-16 overflow-hidden pt-16" data-document-management-page>
     <div class="product-hero relative isolate">
-      <div
-        aria-hidden="true"
-        class="trust-hero-orb pointer-events-none absolute top-[-1314px] left-1/2 z-0 size-[2265px] rounded-full border-[350px] border-[#E6FF03] blur-[96px]"
-      >
-      </div>
+      <ProboPlanesHero config={heroPlanesConfig} />
 
       <section class="relative z-10 container py-16 text-center sm:py-24">
         <div
@@ -967,30 +967,6 @@ const serviceSchema = {
   .access-review-browser img {
     width: 100%;
     height: auto;
-  }
-
-  .trust-hero-orb {
-    opacity: 1;
-    transform: translateX(-50%) scale(1);
-    transform-origin: center;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .trust-hero-orb {
-      animation: trust-hero-orb-scale-in cubic-bezier(0.785, 0.135, 0.15, 0.86)
-        3s both;
-      animation-delay: -1200ms;
-    }
-  }
-
-  @keyframes trust-hero-orb-scale-in {
-    from {
-      transform: translateX(-50%) scale(0);
-    }
-
-    to {
-      transform: translateX(-50%) scale(1);
-    }
   }
 
   [data-trust-reveal],

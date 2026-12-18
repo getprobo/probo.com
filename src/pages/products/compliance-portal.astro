@@ -6,6 +6,8 @@ import Layout from "../../layouts/Layout.astro";
 import BreadcrumbSchema from "../../components/schema/BreadcrumbSchema.astro";
 import ProductDiscovery from "../../components/block/ProductDiscovery.astro";
 import Button from "../../components/ui/Button.svelte";
+import ProboPlanesHero from "../../components/ui/ProboPlanesHero.astro";
+import { getProductHeroConfig } from "../../lib/webgl/product-hero-presets";
 import LottiePlayer from "../../components/LottiePlayer.svelte";
 import LogosScroll from "../../components/LogosScroll.svelte";
 import PaulSinai from "../../assets/testimonial/paul-sinai.jpg";
@@ -374,12 +376,7 @@ const serviceSchema = {
   />
   <main class="-mt-16 overflow-hidden pt-16">
     <div class="product-hero relative isolate">
-      <div
-        aria-hidden="true"
-        data-node-id="241:851"
-        class="trust-hero-orb pointer-events-none absolute top-[-1314px] left-1/2 z-0 size-[2265px] rounded-full border-[350px] border-[#E6FF03] blur-[96px]"
-      >
-      </div>
+      <ProboPlanesHero config={getProductHeroConfig("compliance-portal")} />
 
       <section class="relative z-10 container py-16 text-center sm:py-24">
         <div
@@ -838,30 +835,6 @@ const serviceSchema = {
 </script>
 
 <style>
-  .trust-hero-orb {
-    opacity: 1;
-    transform: translateX(-50%) scale(1);
-    transform-origin: center;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .trust-hero-orb {
-      animation: trust-hero-orb-scale-in cubic-bezier(0.785, 0.135, 0.15, 0.86)
-        3s both;
-      animation-delay: -1200ms;
-    }
-  }
-
-  @keyframes trust-hero-orb-scale-in {
-    from {
-      transform: translateX(-50%) scale(0);
-    }
-
-    to {
-      transform: translateX(-50%) scale(1);
-    }
-  }
-
   [data-trust-reveal],
   :global([data-product-discovery] [data-trust-reveal]) {
     --trust-reveal-delay: 0ms;
