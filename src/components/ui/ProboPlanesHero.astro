@@ -1,0 +1,41 @@
+---
+import type { ProboPlanesConfig } from "../../lib/webgl/probo-planes-3d";
+
+interface Props {
+  config: Partial<ProboPlanesConfig>;
+  class?: string;
+}
+
+const { config, class: className } = Astro.props;
+const groundColor = config.ground === "sage" ? "#F6F9F5" : "#FFFFFB";
+---
+
+<probo-planes
+  aria-hidden="true"
+  class:list={[
+    "probo-planes-hero pointer-events-none absolute -top-16 right-0 left-0 z-0 h-[clamp(560px,56.25vw,920px)] overflow-hidden",
+    className,
+  ]}
+  style={`background-color: ${groundColor};`}
+>
+  <script type="application/json" set:html={JSON.stringify(config)} />
+</probo-planes>
+
+<script>
+  import { customElementDefine } from "../../lib/dom";
+  import { ProboPlanesElement } from "../../lib/elements/probo-planes";
+
+  customElementDefine("probo-planes", () => ProboPlanesElement);
+</script>
+
+<style>
+  .probo-planes-hero {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 76%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+  }
+</style>
