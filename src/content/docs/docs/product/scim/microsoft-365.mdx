@@ -55,6 +55,10 @@ The Microsoft 365 Bridge connects to Microsoft Graph using OAuth2, retrieves you
 | `preferredLanguage` | `preferredLanguage` |
 | `id` | `externalId` |
 
+:::note
+The Microsoft 365 Bridge does not sync directory photos, even when [SCIM avatar sync](/docs/product/scim/overview#profile-photos) is enabled. Microsoft Graph does not return photos with the user list, and Probo does not look up each user's photo during a sync. People keep the avatar they upload in Probo.
+:::
+
 ## Step 1: Register an Entra ID application
 
 <Steps>
