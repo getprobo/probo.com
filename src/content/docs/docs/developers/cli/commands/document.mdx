@@ -31,7 +31,7 @@ Every command also inherits the [global flags](/docs/developers/cli/commands#glo
 | [`prb document comment resolve`](#prb-document-comment-resolve)                 | Resolve a comment thread.                                                    | `prb document comment resolve <thread-id>`                       | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/comment/comment.go#L542)                                |
 | [`prb document comment update`](#prb-document-comment-update)                   | Edit your own comment.                                                       | `prb document comment update <comment-id>`                       | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/comment/comment.go#L449)                                |
 | [`prb document comment view`](#prb-document-comment-view)                       | View a comment thread.                                                       | `prb document comment view <thread-id>`                          | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/comment/comment.go#L222)                                |
-| [`prb document create`](#prb-document-create)                                   | Create a new document.                                                       | `prb document create`                                            | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/create/create.go#L69)                                   |
+| [`prb document create`](#prb-document-create)                                   | Create a new document.                                                       | `prb document create`                                            | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/create/create.go#L70)                                   |
 | [`prb document delete`](#prb-document-delete)                                   | Delete a document.                                                           | `prb document delete <id>`                                       | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/delete/delete.go#L43)                                   |
 | [`prb document export`](#prb-document-export)                                   | Export a document as a PDF.                                                  | `prb document export <document-id> [path]`                       | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/export/export.go#L64)                                   |
 | [`prb document list`](#prb-document-list)                                       | List documents in an organization.                                           | `prb document list`                                              | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/list/list.go#L81)                                       |
@@ -50,12 +50,12 @@ Every command also inherits the [global flags](/docs/developers/cli/commands#glo
 | [`prb document suggestion table`](#prb-document-suggestion-table)               | Add a table row, column, or table redline to a suggestion.                   | `prb document suggestion table <suggestion-id>`                  | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/suggestion/suggestion.go#L515)                          |
 | [`prb document suggestion view`](#prb-document-suggestion-view)                 | View a suggestion.                                                           | `prb document suggestion view <suggestion-id>`                   | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/suggestion/suggestion.go#L214)                          |
 | [`prb document unarchive`](#prb-document-unarchive)                             | Unarchive a document.                                                        | `prb document unarchive <id>`                                    | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/unarchive/unarchive.go#L53)                             |
-| [`prb document update`](#prb-document-update)                                   | Update a document.                                                           | `prb document update <id>`                                       | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/update/update.go#L76)                                   |
-| [`prb document view`](#prb-document-view)                                       | View a document.                                                             | `prb document view <id>`                                         | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/view/view.go#L78)                                       |
+| [`prb document update`](#prb-document-update)                                   | Update a document.                                                           | `prb document update <id>`                                       | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/update/update.go#L77)                                   |
+| [`prb document view`](#prb-document-view)                                       | View a document.                                                             | `prb document view <id>`                                         | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/view/view.go#L80)                                       |
 | [`prb document view-approval-decision`](#prb-document-view-approval-decision)   | View an approval decision.                                                   | `prb document view-approval-decision <id>`                       | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/view-approval-decision/view_approval_decision.go#L78)   |
 | [`prb document view-approval-quorum`](#prb-document-view-approval-quorum)       | View an approval quorum.                                                     | `prb document view-approval-quorum <id>`                         | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/view-approval-quorum/view_approval_quorum.go#L66)       |
 | [`prb document view-history-snapshot`](#prb-document-view-history-snapshot)     | View the content and edit highlights of a revision.                          | `prb document view-history-snapshot <document-id> <revision-id>` | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/view-history-snapshot/view_history_snapshot.go#L77)     |
-| [`prb document view-version`](#prb-document-view-version)                       | View a document version, a tag on the document history.                      | `prb document view-version <id>`                                 | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/view-version/view_version.go#L80)                       |
+| [`prb document view-version`](#prb-document-view-version)                       | View a document version, a tag on the document history.                      | `prb document view-version <id>`                                 | [View implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/view-version/view_version.go#L82)                       |
 
 ## prb document
 
@@ -442,6 +442,7 @@ Accepts no positional arguments.
 | `--classification`   | string | `""`    | —        | Classification: PUBLIC, INTERNAL, CONFIDENTIAL, SECRET                                                                                      |
 | `--content`          | string | `""`    | —        | Document content as markdown or ProseMirror JSON. Images and links to /api/files/v1/\{id\} are kept                                         |
 | `--document-type`    | string | `""`    | —        | Document type: OTHER, GOVERNANCE, POLICY, PROCEDURE, PLAN, REGISTER, RECORD, REPORT, TEMPLATE                                               |
+| `--effective-date`   | string | `""`    | —        | Effective date (YYYY-MM-DD or RFC3339)                                                                                                      |
 | `--org`              | string | `""`    | —        | Organization ID                                                                                                                             |
 | `--starting-version` | string | `""`    | —        | Version number the first publish takes, as &lt;major&gt;.&lt;minor&gt; (for example 3.2), for a document that already has a version history |
 | `--title`            | string | `""`    | —        | Document title                                                                                                                              |
@@ -459,7 +460,7 @@ prb document create --title "Access Policy" --document-type POLICY --classificat
 prb document create
 ```
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/create/create.go#L69).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/create/create.go#L70).
 
 ## prb document delete
 
@@ -1008,9 +1009,10 @@ Requires 1 positional argument.
 | `--classification` | string | `""`    | —        | Classification: PUBLIC, INTERNAL, CONFIDENTIAL, SECRET                                                                    |
 | `--content`        | string | `""`    | —        | Document content as markdown or ProseMirror JSON. Images and links to /api/files/v1/\{id\} are kept                       |
 | `--document-type`  | string | `""`    | —        | Document type: OTHER, GOVERNANCE, POLICY, PROCEDURE, PLAN, REGISTER, RECORD, REPORT, TEMPLATE, STATEMENT_OF_APPLICABILITY |
+| `--effective-date` | string | `""`    | —        | Effective date (YYYY-MM-DD or RFC3339). Empty value clears it.                                                            |
 | `--title`          | string | `""`    | —        | Document title                                                                                                            |
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/update/update.go#L76).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/update/update.go#L77).
 
 ## prb document view
 
@@ -1031,7 +1033,7 @@ Requires 1 positional argument.
 | `--json`         | boolean | `false` | —        | Output JSON (same as --output json)  |
 | `--output`, `-o` | string  | `""`    | —        | Output format: json, table (default) |
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/view/view.go#L78).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/view/view.go#L80).
 
 ## prb document view-approval-decision
 
@@ -1122,4 +1124,4 @@ Requires 1 positional argument.
 | `--json`         | boolean | `false` | —        | Output JSON (same as --output json)  |
 | `--output`, `-o` | string  | `""`    | —        | Output format: json, table (default) |
 
-[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/view-version/view_version.go#L80).
+[View command implementation](https://github.com/getprobo/probo/blob/main/pkg/cmd/document/view-version/view_version.go#L82).
