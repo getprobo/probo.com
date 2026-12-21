@@ -100,6 +100,7 @@ const htmlRedirects = {
   "/fr/terms": redirect("/terms"),
   "/fr/yc": redirect("/yc"),
   "/docs/developers/cli": redirect("/docs/developers/cli/overview"),
+  "/api-docs": redirect("/docs/developers/api-overview"),
   "/docs/developers/api": redirect("/docs/developers/api-overview"),
   "/docs/developers/api/overview": redirect("/docs/developers/api-overview"),
   "/docs/developers/api/graphql": redirect("/docs/developers/graphql"),
