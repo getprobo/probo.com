@@ -21,7 +21,7 @@ const image = post.data.coverImage ?? post.data.titleImage;
         image && (
           <img
             src={image}
-            alt=""
+            alt={post.data.coverImageAlt ?? ""}
             loading={featured ? "eager" : "lazy"}
             decoding="async"
             width="1080"
