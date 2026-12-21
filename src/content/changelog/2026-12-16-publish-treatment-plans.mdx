@@ -1,0 +1,19 @@
+---
+title: "Publish a treatment plan as a document"
+description: "Turn a treatment plan into a versioned document listing its findings and tasks. Each publish adds a version to the same document, and linked tasks are now marked as corrective actions or effectiveness checks."
+date: 2026-12-16
+images:
+  [
+    "/changelog/2026-12-16-publish-treatment-plans-1.png",
+    "/changelog/2026-12-16-publish-treatment-plans-2.png",
+  ]
+tags: ["Audits"]
+---
+
+A [treatment plan](/docs/product/audits-and-findings#treatment-plans) can now be published as a document. On the finding page, click the publish icon on a plan, add approvers if you want them, then Publish or Publish as minor. The document lists the plan, its linked findings and its tasks. The first publish creates it. Each later publish adds a version to the same document, so the link you gave the auditor keeps working.
+
+Linked tasks now have a type: corrective action or effectiveness check. Pick it in the Link a task dialog, or change it on a task already linked. Existing links were set to corrective action.
+
+Also available from the API, MCP, `prb treatment-plan publish`, and n8n.
+
+Heads up: `prb treatment-plan link-task` now requires `--type` (`CORRECTIVE_ACTION` or `EFFECTIVENESS_CHECK`), and so does `type` on the MCP and GraphQL link inputs.

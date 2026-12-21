@@ -1,0 +1,15 @@
+---
+title: "Attach several reports to an audit"
+description: "An audit can now hold more than one report file, such as the final report and the management letter. Uploading adds a file instead of replacing the last one, and the compliance portal groups them by audit."
+date: 2026-12-14
+images: ["/changelog/2026-12-14-multiple-audit-reports-1.png"]
+tags: ["Audits"]
+---
+
+An audit often comes with more than one PDF: the final report and its management letter, or one report per audit stage. Until now an audit held a single report, and a new upload replaced it.
+
+The Audit Reports section of an [audit](/docs/product/audits-and-findings#reports-and-evidence) now keeps a list. Each upload adds a file, and each file has its own download and delete.
+
+On the compliance portal, visitors still see every file. In the access list and in Slack access request notifications, files are grouped under their audit, so you approve the audit once.
+
+Heads up: the API now returns a list. It is `reportFiles` in GraphQL and n8n, `report_file_ids` in MCP, and deleting or downloading a report needs the file ID.

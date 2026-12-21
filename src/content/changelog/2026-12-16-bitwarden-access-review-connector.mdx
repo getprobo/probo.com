@@ -1,0 +1,14 @@
+---
+title: "Review Bitwarden access"
+description: "Connect a Bitwarden Password Manager organization to Access Review. Probo lists its members with their role, admin status, confirmation status and whether two-step login is on."
+date: 2026-12-16
+images: ["/changelog/2026-12-16-bitwarden-access-review-connector-1.svg"]
+imagesLayout: "logos"
+tags: ["Access Review"]
+---
+
+[Bitwarden](/docs/product/access-review/bitwarden) is now an access review connector. It reads the members of a Bitwarden Password Manager organization: role (Owner, Admin, User or Custom), admin status, two-step login, and whether the member is confirmed. Invited and revoked members show up as inactive.
+
+The connection uses the organization API key from the Admin Console, plus the region you sign in on (us or eu). It needs a Teams or Enterprise organization, and only the Owner can see that key. Self-hosted servers are not supported.
+
+Bitwarden has no read-only key, so the organization key can also change members and policies. Probo only reads the member and policy lists. Store the key like an admin credential.
