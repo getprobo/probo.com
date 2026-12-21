@@ -19,20 +19,32 @@ The **Assets** page lists manual assets and the assets discovered by inventory s
 
 Each asset has a display name, the name shown in the asset table, on the details page, and in published asset lists. It starts as the discovered name, and sync keeps it in step with the discovered name until a person renames the asset from the asset form. After a rename, later syncs leave the display name alone, so discovery never overrides it. The discovered name stays on the asset. In GraphQL and MCP, the asset's `name` is the discovered name and `displayName` (`display_name` in MCP) is the name to show; the `name` you send when you update an asset sets the display name. This is available since probod v0.376.0.
 
+Sort the list by **Last seen**. It shows the most recently seen assets first by default, and the sort direction is kept in the URL, so a shared link opens the same order. The kind filter shows each provider's logo next to its options.
+
+Add tags to an asset, create new ones, or remove them from the **Tags** field on the asset details page (since probod v0.377.0).
+
 Filter the list by provider, kind, and owner, or use the search box. Bare text matches the asset name. `tag:name` matches assets with that tag; repeat it to require every tag, and quote names that contain spaces, such as `tag:"eu west"`.
 
 Select assets in the list to update their owner in one go or to deactivate them. Deactivated assets keep their tags, stay under their own tab, and can be restored from there.
 
 Deactivating keeps an asset and its change history. An asset a person typed can also be deleted for good: select **Delete** on its details page, or use `removeAsset` in GraphQL and MCP, or `prb asset remove`. This cannot be undone. A discovered asset cannot be deleted; deactivate it instead. Both deactivation and deletion need the `core:asset:delete` permission.
 
-Inventory sync discovers assets from a connected [AWS account](/docs/product/access-review/aws), with the same read-only audit role used for access reviews. It lists:
+Inventory sync discovers assets from connected cloud accounts and GitHub, with the same read-only access used for access reviews.
+
+From a connected [AWS account](/docs/product/access-review/aws), it lists:
 
 - compute and data: EC2 instances, S3 buckets, Lambda functions, load balancers, DynamoDB tables, EKS clusters, ECS services, API Gateway REST APIs, CloudFront distributions, and RDS databases with their snapshots, subnet groups, parameter groups, and automated backups;
 - the network they sit on: VPCs, subnets, NAT and internet gateways, addresses, transit gateways, peering connections, VPNs, VPC endpoints, security groups, and Route 53 hosted zones.
 
+From a connected [Google Cloud project](/docs/product/access-review/gcp) (since probod v0.378.0), it lists Compute Engine instances, persistent disks, VPC networks, subnets, firewall rules, routes, static addresses, forwarding rules, backend services, Cloud Storage buckets, Cloud SQL instances, GKE clusters, and Cloud DNS zones. The Compute Engine and network kinds need `roles/compute.viewer`, granted by version 0.3.0 of the audit role module. See [Google Cloud](/docs/product/access-review/gcp#asset-discovery).
+
+From a connected [Azure subscription](/docs/product/access-review/azure) (since probod v0.378.0), it lists virtual machines, disks, AKS clusters, virtual networks, subnets, network interfaces, network security groups, public IP addresses, load balancers and their backend pools, DNS zones, SQL servers, and storage accounts.
+
+From a connected [GitHub](/docs/product/access-review/github) installation (since probod v0.378.0), it lists each repository, with settings such as its visibility, default branch, branch protection, rulesets, environments, webhooks, and the names (never the values) of its Actions, Dependabot, and environment secrets and variables.
+
 If the audit role cannot list one kind of asset, only that kind fails; the rest of the sync continues.
 
-When asset inventory is enabled for the organization, owners and admins can select **Refresh** on the **Assets** page to sync again. Probo queues a sync for every connected account whose provider supports asset sync (today, AWS), and skips accounts that already have a sync queued or running.
+When asset inventory is enabled for the organization, owners and admins can select **Refresh** on the **Assets** page to sync again. Probo queues a sync for every connected account whose provider supports asset sync (AWS, Google Cloud, Azure, and GitHub), and skips accounts that already have a sync queued or running.
 
 The status of the last sync (queued, running, succeeded, or failed) shows beside the asset count, with its time in a tooltip.
 

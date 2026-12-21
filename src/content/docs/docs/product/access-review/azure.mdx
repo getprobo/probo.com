@@ -38,17 +38,17 @@ Probo lists principals that hold Azure RBAC at subscription scope, including ass
 
 Probo lists `User` and `AgentUser` principals on the subscription.
 
-| Probo field | Azure field                                              | Notes                                                                                                                                                                       |
-| ----------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name        | Graph `displayName`                                      | Empty when directory read is denied                                                                                                                                         |
-| Email       | Graph `mail`                                             | Falls back to `userPrincipalName` when mail is empty                                                                                                                        |
-| Role        | Azure RBAC role names                                    | Role names bound at subscription scope                                                                                                                                      |
-| Admin       | Azure RBAC role definitions                              | Flagged when Owner, User Access Administrator, or Role Based Access Control Administrator is present. Left unknown otherwise, because a custom role can grant the same access |
-| Status      | Graph `accountEnabled`                                   | Active when the account is enabled. Unknown when directory read is denied                                                                                                   |
-| MFA         | Graph `userRegistrationDetails.isMfaCapable`             | Enabled when the user can complete MFA. Unknown unless directory read is granted and the tenant has Entra ID P1 or P2                                                       |
-| Last login  | Graph `signInActivity`                                   | The most recent successful sign-in, then the last sign-in time. Empty when Graph has no activity, the tenant has no Entra ID P1 or P2, or directory read is denied          |
-| External ID | Entra object ID                                          | Stable identifier used to track the account across reviews                                                                                                                  |
-| Created at  | —                                                        | Azure RBAC does not expose a created-at attribute on a role assignment                                                                                                      |
+| Probo field | Azure field                                  | Notes                                                                                                                                                                         |
+| ----------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name        | Graph `displayName`                          | Empty when directory read is denied                                                                                                                                           |
+| Email       | Graph `mail`                                 | Falls back to `userPrincipalName` when mail is empty                                                                                                                          |
+| Role        | Azure RBAC role names                        | Role names bound at subscription scope                                                                                                                                        |
+| Admin       | Azure RBAC role definitions                  | Flagged when Owner, User Access Administrator, or Role Based Access Control Administrator is present. Left unknown otherwise, because a custom role can grant the same access |
+| Status      | Graph `accountEnabled`                       | Active when the account is enabled. Unknown when directory read is denied                                                                                                     |
+| MFA         | Graph `userRegistrationDetails.isMfaCapable` | Enabled when the user can complete MFA. Unknown unless directory read is granted and the tenant has Entra ID P1 or P2                                                         |
+| Last login  | Graph `signInActivity`                       | The most recent successful sign-in, then the last sign-in time. Empty when Graph has no activity, the tenant has no Entra ID P1 or P2, or directory read is denied            |
+| External ID | Entra object ID                              | Stable identifier used to track the account across reviews                                                                                                                    |
+| Created at  | —                                            | Azure RBAC does not expose a created-at attribute on a role assignment                                                                                                        |
 
 Users are recorded with an SSO auth method.
 
@@ -56,33 +56,33 @@ Users are recorded with an SSO auth method.
 
 Probo lists `Group` and `ForeignGroup` principals on the subscription.
 
-| Probo field | Azure field             | Notes                                                                                                                                                                       |
-| ----------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name        | Graph `displayName`     | Empty when directory read is denied                                                                                                                                         |
-| Email       | Graph `mail`            | Empty when the group has no mail address                                                                                                                                    |
-| Role        | Azure RBAC role names   | Role names bound at subscription scope                                                                                                                                      |
-| Admin       | Azure RBAC role definitions | Flagged when Owner, User Access Administrator, or Role Based Access Control Administrator is present. Left unknown otherwise                                                |
-| Status      | —                       | Unknown, because a group has no enabled flag on this path                                                                                                                   |
-| MFA         | —                       | Not collected, because a group has no MFA state                                                                                                                             |
-| Last login  | —                       | Not collected, because a group does not sign in                                                                                                                             |
-| External ID | Entra object ID         | Stable identifier used to track the account across reviews                                                                                                                  |
-| Created at  | —                       | Azure RBAC does not expose a created-at attribute on a role assignment                                                                                                      |
+| Probo field | Azure field                 | Notes                                                                                                                        |
+| ----------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Name        | Graph `displayName`         | Empty when directory read is denied                                                                                          |
+| Email       | Graph `mail`                | Empty when the group has no mail address                                                                                     |
+| Role        | Azure RBAC role names       | Role names bound at subscription scope                                                                                       |
+| Admin       | Azure RBAC role definitions | Flagged when Owner, User Access Administrator, or Role Based Access Control Administrator is present. Left unknown otherwise |
+| Status      | —                           | Unknown, because a group has no enabled flag on this path                                                                    |
+| MFA         | —                           | Not collected, because a group has no MFA state                                                                              |
+| Last login  | —                           | Not collected, because a group does not sign in                                                                              |
+| External ID | Entra object ID             | Stable identifier used to track the account across reviews                                                                   |
+| Created at  | —                           | Azure RBAC does not expose a created-at attribute on a role assignment                                                       |
 
 ### Service Principals
 
 Probo lists `ServicePrincipal`, `AgentServicePrincipal`, and `Device` principals on the subscription. Devices are recorded as service accounts.
 
-| Probo field | Azure field             | Notes                                                                                                                                                                       |
-| ----------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name        | Graph `displayName`     | Empty when directory read is denied. A device often stays empty, because Graph `getByIds` only asks for user, group, and service principal                                  |
-| Email       | —                       | Not collected, because a service principal has no mail on this path                                                                                                         |
-| Role        | Azure RBAC role names   | Role names bound at subscription scope                                                                                                                                      |
+| Probo field | Azure field                 | Notes                                                                                                                                                                         |
+| ----------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name        | Graph `displayName`         | Empty when directory read is denied. A device often stays empty, because Graph `getByIds` only asks for user, group, and service principal                                    |
+| Email       | —                           | Not collected, because a service principal has no mail on this path                                                                                                           |
+| Role        | Azure RBAC role names       | Role names bound at subscription scope                                                                                                                                        |
 | Admin       | Azure RBAC role definitions | Flagged when Owner, User Access Administrator, or Role Based Access Control Administrator is present. Left unknown otherwise, because a custom role can grant the same access |
-| Status      | Graph `accountEnabled`  | Active when the account is enabled. Unknown when Graph cannot resolve the object                                                                                            |
-| MFA         | —                       | Not collected, because a service principal has no MFA state                                                                                                                 |
-| Last login  | —                       | Not collected, because this path does not read service-principal sign-in                                                                                                    |
-| External ID | Entra object ID         | Stable identifier used to track the account across reviews                                                                                                                  |
-| Created at  | —                       | Azure RBAC does not expose a created-at attribute on a role assignment                                                                                                      |
+| Status      | Graph `accountEnabled`      | Active when the account is enabled. Unknown when Graph cannot resolve the object                                                                                              |
+| MFA         | —                           | Not collected, because a service principal has no MFA state                                                                                                                   |
+| Last login  | —                           | Not collected, because this path does not read service-principal sign-in                                                                                                      |
+| External ID | Entra object ID             | Stable identifier used to track the account across reviews                                                                                                                    |
+| Created at  | —                           | Azure RBAC does not expose a created-at attribute on a role assignment                                                                                                        |
 
 Neither MFA nor last login is an attribute on the role assignment, so Probo reads them from Microsoft Graph. MFA comes from authentication-method registration, and last login comes from sign-in activity. The Terraform module grants those Graph reads only when `grant_directory_read` is true. Those reads also need Entra ID P1 or P2. On Azure China or Azure Government DoD, Graph can omit those APIs, and those columns stay unknown.
 
@@ -122,6 +122,10 @@ For Azure Government or Azure China, set `environment` on the root `azurerm` and
 Probo first names the source after the subscription ID, for example `11111111-1111-1111-1111-111111111111`. A background worker then replaces that ID with the subscription display name, or keeps the ID when Azure returns no name.
 
 Federation can take a few minutes to propagate. If the connector shows as disconnected, wait and try again.
+
+## Asset discovery
+
+Since probod v0.378.0, the same connection also feeds the [asset inventory](/docs/product/assets-and-obligations#asset-inventory). For the connected subscription, Probo lists virtual machines, disks, AKS clusters, virtual networks, subnets, network interfaces, network security groups, public IP addresses, load balancers and their backend pools, DNS zones, SQL servers, and storage accounts, with their Azure tags.
 
 ## Troubleshooting
 

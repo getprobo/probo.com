@@ -12,7 +12,7 @@ Before you begin, create at least one access source. Connect a provider from the
 
 ## Create a Campaign
 
-1. In Probo, open your organization and go to **Access Review** > **Campaigns**.
+1. In Probo, open your organization and go to **Access Review** > **Decide & flag** > **Reviews**.
 2. Click **New campaign**.
 3. Enter a **Name** and, optionally, a **Description**.
 4. Select the sources that belong in the review, then click **Create**.
@@ -63,29 +63,29 @@ An entry can carry more than one flag. You can set flags on a single account or 
 
 ### Account
 
-| Flag                 | Use when                                                                                          |
-| -------------------- | ------------------------------------------------------------------------------------------------- |
-| Orphan account       | The account has no clear owner, or it no longer maps to a known person in the organization.       |
-| Dormant              | The account looks unused for a long period relative to your review policy.                        |
-| Terminated user      | The person has left the organization and the account should no longer have access.                |
-| Contractor expired   | A contractor or temporary worker's engagement has ended, but the account remains.                 |
+| Flag               | Use when                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------- |
+| Orphan account     | The account has no clear owner, or it no longer maps to a known person in the organization. |
+| Dormant            | The account looks unused for a long period relative to your review policy.                  |
+| Terminated user    | The person has left the organization and the account should no longer have access.          |
+| Contractor expired | A contractor or temporary worker's engagement has ended, but the account remains.           |
 
 ### Privileges
 
-| Flag                   | Use when                                                                                          |
-| ---------------------- | ------------------------------------------------------------------------------------------------- |
-| Excessive privileges   | The account has more access than the role or job requires.                                        |
-| SoD conflict           | The account combines duties that your segregation-of-duties policy separates.                     |
-| Privileged access      | The account holds elevated or administrative rights that deserve explicit review.                 |
-| Role creep             | Access has accumulated over time beyond what the current role needs.                              |
+| Flag                 | Use when                                                                          |
+| -------------------- | --------------------------------------------------------------------------------- |
+| Excessive privileges | The account has more access than the role or job requires.                        |
+| SoD conflict         | The account combines duties that your segregation-of-duties policy separates.     |
+| Privileged access    | The account holds elevated or administrative rights that deserve explicit review. |
+| Role creep           | Access has accumulated over time beyond what the current role needs.              |
 
 ### Anomaly
 
-| Flag              | Use when                                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------------------- |
-| No justification  | There is no clear business reason for the account or its level of access.                         |
-| Out of department | The account belongs outside the team or department that should own this system.                   |
-| Shared account    | More than one person uses the same login, or the account is otherwise shared.                     |
+| Flag              | Use when                                                                        |
+| ----------------- | ------------------------------------------------------------------------------- |
+| No justification  | There is no clear business reason for the account or its level of access.       |
+| Out of department | The account belongs outside the team or department that should own this system. |
+| Shared account    | More than one person uses the same login, or the account is otherwise shared.   |
 
 Flags are reviewer annotations. Probo does not auto-detect them from provider data; choose them based on what the snapshot and your internal context show.
 

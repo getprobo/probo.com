@@ -36,49 +36,49 @@ Google Cloud Audit Logs attributes every API call to your federated principal, s
 
 Probo lists `user:` members on the project IAM policy.
 
-| Probo field | Google Cloud field              | Notes                                                                                                                                                                                                         |
-| ----------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name        | IAM member email                | A project binding has no display name, so the email identifies the user                                                                                                                                       |
-| Email       | `user:` member                  | The Google account on the binding                                                                                                                                                                             |
-| Role        | Project IAM roles               | Role names bound to the member                                                                                                                                                                                |
-| Admin       | Project IAM roles               | Flagged when `roles/owner` is present. Left unknown otherwise, because a custom role can grant the same access                                                                                                |
-| Status      | Project IAM policy              | Unknown, because a user has no enabled flag on the project policy                                                                                                                                             |
-| MFA         | Admin SDK `isEnrolledIn2Sv`     | Enabled when the user has 2-Step Verification. Unknown unless you assign a Users-read admin role to `probo-audit` in the Google Admin console                                                                 |
-| Last login  | Cloud Audit Logs Admin Activity | The most recent Admin Activity event for the user. Cloud Logging keeps 90 days of that history, so a user with no action in that window stays empty                                                           |
-| External ID | IAM principal                   | `user:<email>`. Stable identifier used to track the account across reviews                                                                                                                                    |
-| Created at  | —                               | Google Cloud IAM does not expose a created-at attribute on a project binding                                                                                                                                  |
+| Probo field | Google Cloud field              | Notes                                                                                                                                               |
+| ----------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name        | IAM member email                | A project binding has no display name, so the email identifies the user                                                                             |
+| Email       | `user:` member                  | The Google account on the binding                                                                                                                   |
+| Role        | Project IAM roles               | Role names bound to the member                                                                                                                      |
+| Admin       | Project IAM roles               | Flagged when `roles/owner` is present. Left unknown otherwise, because a custom role can grant the same access                                      |
+| Status      | Project IAM policy              | Unknown, because a user has no enabled flag on the project policy                                                                                   |
+| MFA         | Admin SDK `isEnrolledIn2Sv`     | Enabled when the user has 2-Step Verification. Unknown unless you assign a Users-read admin role to `probo-audit` in the Google Admin console       |
+| Last login  | Cloud Audit Logs Admin Activity | The most recent Admin Activity event for the user. Cloud Logging keeps 90 days of that history, so a user with no action in that window stays empty |
+| External ID | IAM principal                   | `user:<email>`. Stable identifier used to track the account across reviews                                                                          |
+| Created at  | —                               | Google Cloud IAM does not expose a created-at attribute on a project binding                                                                        |
 
 ### Groups
 
 Probo lists `group:` members on the project IAM policy.
 
-| Probo field | Google Cloud field | Notes                                                                                        |
-| ----------- | ------------------ | -------------------------------------------------------------------------------------------- |
-| Name        | IAM member email   | A project binding has no display name, so the email identifies the group                     |
-| Email       | `group:` member    | The group address on the binding                                                             |
-| Role        | Project IAM roles  | Role names bound to the group                                                                |
-| Admin       | Project IAM roles  | Flagged when `roles/owner` is present. Left unknown otherwise                                |
-| Status      | Project IAM policy | Unknown, because a group has no enabled flag on the project policy                           |
-| MFA         | —                  | Not collected, because a group has no 2-Step Verification state                              |
-| Last login  | —                  | Not collected, because a group does not sign in                                              |
-| External ID | IAM principal      | `group:<email>`. Stable identifier used to track the account across reviews                  |
-| Created at  | —                  | Google Cloud IAM does not expose a created-at attribute on a project binding                 |
+| Probo field | Google Cloud field | Notes                                                                        |
+| ----------- | ------------------ | ---------------------------------------------------------------------------- |
+| Name        | IAM member email   | A project binding has no display name, so the email identifies the group     |
+| Email       | `group:` member    | The group address on the binding                                             |
+| Role        | Project IAM roles  | Role names bound to the group                                                |
+| Admin       | Project IAM roles  | Flagged when `roles/owner` is present. Left unknown otherwise                |
+| Status      | Project IAM policy | Unknown, because a group has no enabled flag on the project policy           |
+| MFA         | —                  | Not collected, because a group has no 2-Step Verification state              |
+| Last login  | —                  | Not collected, because a group does not sign in                              |
+| External ID | IAM principal      | `group:<email>`. Stable identifier used to track the account across reviews  |
+| Created at  | —                  | Google Cloud IAM does not expose a created-at attribute on a project binding |
 
 ### Service Accounts
 
 Probo lists `serviceAccount:` members on the project policy, plus every service account that lives in the project.
 
-| Probo field | Google Cloud field                                 | Notes                                                                                                                                                            |
-| ----------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name        | Service account `displayName`                      | Empty when the account has no display name                                                                                                                       |
-| Email       | Service account email                              |                                                                                                                                                                  |
-| Role        | Project IAM roles                                  | Empty when the account has no project binding                                                                                                                    |
-| Admin       | Project IAM roles                                  | Flagged when `roles/owner` is present. Left unknown otherwise, because a custom role can grant the same access                                                   |
-| Status      | Service account `disabled`                         | Active when the account is not disabled. Unknown when the account cannot be listed                                                                               |
-| MFA         | —                                                  | Not collected, because a service account has no 2-Step Verification                                                                                              |
-| Last login  | Policy Analyzer `serviceAccountLastAuthentication` | Falls back to Admin Activity if Policy Analyzer is denied, and stays empty if there is no activity in the 90-day window                                          |
-| External ID | Service account unique ID                          | Falls back to `serviceAccount:<email>` when the unique ID is missing. Stable identifier used to track the account across reviews                                 |
-| Created at  | —                                                  | Google Cloud IAM does not expose a created-at attribute on a service account listing                                                                             |
+| Probo field | Google Cloud field                                 | Notes                                                                                                                            |
+| ----------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Name        | Service account `displayName`                      | Empty when the account has no display name                                                                                       |
+| Email       | Service account email                              |                                                                                                                                  |
+| Role        | Project IAM roles                                  | Empty when the account has no project binding                                                                                    |
+| Admin       | Project IAM roles                                  | Flagged when `roles/owner` is present. Left unknown otherwise, because a custom role can grant the same access                   |
+| Status      | Service account `disabled`                         | Active when the account is not disabled. Unknown when the account cannot be listed                                               |
+| MFA         | —                                                  | Not collected, because a service account has no 2-Step Verification                                                              |
+| Last login  | Policy Analyzer `serviceAccountLastAuthentication` | Falls back to Admin Activity if Policy Analyzer is denied, and stays empty if there is no activity in the 90-day window          |
+| External ID | Service account unique ID                          | Falls back to `serviceAccount:<email>` when the unique ID is missing. Stable identifier used to track the account across reviews |
+| Created at  | —                                                  | Google Cloud IAM does not expose a created-at attribute on a service account listing                                             |
 
 Service accounts with a user-managed key are recorded with an API-key auth method.
 
@@ -86,7 +86,7 @@ Neither MFA nor last login is an attribute on the IAM binding, so Probo reads th
 
 ## Step 1: Deploy the Audit Role
 
-The connect page prefills the issuer, the audience, the subject, and a suggested service account name (`probo-audit`). **Install via Terraform** copies a module snippet for `getprobo/audit-role/gcp`. The module creates a Workload Identity Pool, an OIDC provider, and a read-only service account. The account attaches `roles/iam.securityReviewer` and `roles/iam.serviceAccountViewer`, plus `roles/logging.viewAccessor` on the `_Required`/`_AllLogs` view and `roles/policyanalyzer.activityAnalysisViewer`.
+The connect page prefills the issuer, the audience, the subject, and a suggested service account name (`probo-audit`). **Install via Terraform** copies a module snippet for `getprobo/audit-role/gcp`. The module creates a Workload Identity Pool, an OIDC provider, and a read-only service account. The account attaches `roles/iam.securityReviewer` and `roles/iam.serviceAccountViewer`, plus `roles/logging.viewAccessor` on the `_Required`/`_AllLogs` view and `roles/policyanalyzer.activityAnalysisViewer`. Since version 0.3.0, it also grants `roles/compute.viewer` for [asset discovery](#asset-discovery).
 
 <Steps>
 
@@ -118,6 +118,12 @@ For Cloud de Confiance (S3NS), point the root `google` provider at that universe
 
 Probo names the source after the Google Cloud project. It first shows the project number, for example `123456789012`. A background worker then replaces that number with the project display name, or with the project ID when Google Cloud returns no name.
 
+## Asset discovery
+
+Since probod v0.378.0, the same connection also feeds the [asset inventory](/docs/product/assets-and-obligations#asset-inventory). For each connected project, Probo lists Compute Engine instances, persistent disks, VPC networks, subnets, firewall rules, routes, static addresses, forwarding rules, backend services, Cloud Storage buckets, Cloud SQL instances, GKE clusters, and Cloud DNS zones.
+
+Buckets, Cloud SQL instances, GKE clusters, and Cloud DNS zones only need the `roles/iam.securityReviewer` grant you already have. The Compute Engine and network kinds need `roles/compute.viewer`, which version 0.3.0 of the `getprobo/audit-role/gcp` module adds. If you applied an earlier version, bump the module to `0.3.0` and apply it again. Until you do, those kinds fail with a 403 and their **Last seen** stops moving; the other kinds still sync.
+
 ## Troubleshooting
 
 - **Probo could not impersonate the audit service account.** Make sure the module is applied in the project you connect, and that the issuer and subject match the values on the connect page. Copy those values rather than retyping them.
@@ -125,4 +131,5 @@ Probo names the source after the Google Cloud project. It first shows the projec
 - **Service account email rejected.** Probo needs a service account email, for example `probo-audit@PROJECT_ID.iam.gserviceaccount.com`.
 - **MFA stays unknown.** The service account has no Users-read admin role in the Google Admin console. Assign that role if you want MFA on this source, or leave it unknown.
 - **Last login stays empty.** The identity has no Admin Activity in the last 90 days, the `_Required` bucket is not in `global`, or the account cannot read that view. If Cloud Logging moved `_Required`, set `required_bucket_location` on the module.
+- **Compute Engine or network assets are missing.** The audit role predates module version 0.3.0 and lacks `roles/compute.viewer`. Apply version `0.3.0` or later of the module.
 - **The source name still shows the project number.** The worker that resolves the name has not run yet. When it runs, it prefers the project display name, then the project ID.

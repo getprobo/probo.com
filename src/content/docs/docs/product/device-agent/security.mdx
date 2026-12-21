@@ -35,6 +35,8 @@ There is no WebSocket, long-poll command queue, or reverse-shell style channel. 
 
 When the agent heartbeats, the response contains only scheduling metadata: device id, heartbeat interval, posture interval, and server time. It does **not** include commands, check definitions, scripts, or file payloads.
 
+When the agent talks to `us.probo.com` or `eu.probo.com`, it pins the certificate chain: since probo-agent v0.12.0, the server's certificate must chain to one of the Amazon Trust Services root keys built into the agent, otherwise enrollment and heartbeats are refused. Pinning the roots rather than the server's own key means a routine certificate renewal does not break devices. Agents enrolled with a self-hosted server are not pinned.
+
 ## Fixed check set
 
 Posture checks are **compiled into the agent binary**. Each platform registers the same named checks at build time (for example disk encryption, screen lock, firewall, time sync, OS version, auto-update, password policy, remote login, and malware protection).

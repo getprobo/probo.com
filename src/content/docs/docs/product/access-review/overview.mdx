@@ -15,6 +15,8 @@ Access reviews let an organization take a point-in-time snapshot of identities a
 4. Review entries, add [flags](/docs/product/access-review/campaigns#flags) where useful, and record decisions.
 5. Complete the campaign after every entry has a decision.
 
+Between campaigns, [Live access](/docs/product/access-review/live-access) keeps every connected source in sync and shows the grants as they are now, with a feed of what changed.
+
 Campaign statistics describe the current review state. The snapshot remains separate from the provider’s live directory, so remediation in a provider does not silently rewrite the decision history.
 
 See [Run an Access Review Campaign](/docs/product/access-review/campaigns) for the complete console workflow.
@@ -40,7 +42,7 @@ For each account in a review, Probo shows the following, wherever the provider e
 - **Workload identity.** Used by [Amazon Web Services](/docs/product/access-review/aws), [Google Cloud](/docs/product/access-review/gcp), and [Microsoft Azure](/docs/product/access-review/azure). For AWS, you create a read-only IAM role in your AWS account, and Probo assumes it with a short-lived token. Probo stores no AWS credentials.
 - **CSV.** Paste an exported account list for a system Probo cannot connect to directly, from the **CSV** card in **Access Review** > **Sources** > **Add sources**. See [Create a CSV Access Source](/docs/product/access-review/csv-sources).
 
-Providers are connected under **Settings** > **Connectors**: click **Add more** to open the **Marketplace**, pick the provider, choose a connection method when it offers more than one, give the connector a **Name**, and click **Connect**. Access reviews live under **Access Review** in your organization sidebar: **Sources** turns connected providers into access sources, **Campaigns** runs reviews.
+Providers are connected under **Settings** > **Connectors**: click **Add more** to open the **Marketplace**, pick the provider, choose a connection method when it offers more than one, give the connector a **Name**, and click **Connect**. Access reviews live under **Access Review** in your organization sidebar: **Live access** and **Access changes** show current access, **Decide & flag** > **Reviews** runs campaigns, and **Sources** turns connected providers into access sources.
 
 See [How Probo Protects Integration Credentials](/docs/product/access-review/integration-security) for encryption, access control, and data handling.
 

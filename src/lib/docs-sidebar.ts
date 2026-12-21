@@ -280,6 +280,11 @@ export const docsSidebarGroups: DocsSidebarGroup[] = [
         slug: "docs/product/access-review/overview",
       },
       {
+        label: "Live access",
+        icon: "broadcast",
+        slug: "docs/product/access-review/live-access",
+      },
+      {
         label: "Run a campaign",
         icon: "list-checks",
         slug: "docs/product/access-review/campaigns",

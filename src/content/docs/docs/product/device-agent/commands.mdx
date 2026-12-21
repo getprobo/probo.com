@@ -97,6 +97,29 @@ probo-agent update --check
 
 After a successful update, restart the OS service (or let the supervisor restart after the agent exits with the dedicated restart code).
 
+## diagnostics
+
+Write a support bundle to share with Probo support (since probo-agent v0.11.0).
+
+```bash
+probo-agent diagnostics
+```
+
+The command writes `probo-support-<UTC timestamp>.txt` to the signed-in user's Desktop, or to their home directory when the Desktop cannot be used, and prints the path. On macOS and Windows, the tray item **Save support bundle…** runs the same command as the signed-in user.
+
+The file records the host identity, including the hardware UUID and serial number, whether the device is enrolled, whether the service is installed, and the last 200 records of the service log. Read it before sending it if you need to check what it contains.
+
+## Logs
+
+Since probo-agent v0.11.0, the service logs through the operating system's own facility, which also rotates the logs:
+
+| Platform | Where the logs go                                                  |
+| -------- | ------------------------------------------------------------------ |
+| macOS    | `/var/log/probo-agent.log`, rotated by newsyslog                   |
+| Linux    | The systemd journal                                                |
+| FreeBSD  | syslog                                                             |
+| Windows  | The Application event log (a console `run` still writes to stderr) |
+
 ## Enrollment paths
 
 - **macOS:** install the signed `.pkg`, then enroll from the Probo console via `Probo Agent.app` / `probo://` deeplink. See [macOS](/docs/product/device-agent/macos).

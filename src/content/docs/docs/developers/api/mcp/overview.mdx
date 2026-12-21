@@ -1,6 +1,6 @@
 ---
 title: Probo MCP server
-description: Introduces the Probo MCP server, covering how connections authenticate, the 468 available tools, read-only testing, and the MCP Inspector.
+description: Introduces the Probo MCP server, covering how connections authenticate, the 481 available tools, read-only testing, and the MCP Inspector.
 next:
   link: "/docs/developers/api/mcp/integrations"
   label: "Choose an MCP integration"
@@ -104,7 +104,7 @@ The exact approval experience depends on the MCP client.
 
 ## Tools and schemas
 
-Probo currently exposes **468 tools** generated from its server specification.
+Probo currently exposes **481 tools** generated from its server specification.
 They cover organizations, identity, risks, controls, frameworks, evidence,
 documents (including review comments, suggestions, and PDF export), tasks and their Linear
 and Asana sync (publish, link, and project mapping), assets, audits, audit programs, findings,
@@ -191,6 +191,12 @@ server specification:
   description="Find tool names, schemas, categories, and behavior hints"
   href="/docs/developers/api/mcp/tools"
 />
+
+## Agent Skills
+
+Since probod v0.378.0, the server also serves Probo's packaged Agent Skills through the Skills over MCP extension (`io.modelcontextprotocol/skills`). A client that supports the extension can list the skills with `skills/list` and load one with `skills/get`, without installing anything locally. Each skill file is exposed as a `skill://` resource with its size and SHA-256 digest.
+
+The served skills are `access-review`, `architecture-diagrams`, `compliance-portal-commitments`, `missing-signatures`, `open-source-compliance`, and `using-prb`. The `using-prb` skill runs the `prb` CLI, so it only works in a client that has `prb` installed.
 
 <span id="server-exploration" />
 

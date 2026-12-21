@@ -21,17 +21,17 @@ If your workspace is on an ElevenLabs data residency environment, such as `eu.re
 
 ## Collected Fields
 
-| Probo field | ElevenLabs field                                         | Notes                                                                                                                       |
-| ----------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Name        | `first_name`                                             | ElevenLabs stores only a first name. A member who has not set one is listed under their email address                       |
-| Email       | `email`                                                  |                                                                                                                             |
+| Probo field | ElevenLabs field                                         | Notes                                                                                                                                                                                                    |
+| ----------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name        | `first_name`                                             | ElevenLabs stores only a first name. A member who has not set one is listed under their email address                                                                                                    |
+| Email       | `email`                                                  |                                                                                                                                                                                                          |
 | Role        | `seat_type`, `is_owner`                                  | `workspace_admin`, `workspace_member` and `workspace_lite_member` map to Workspace Admin, Workspace Member and Workspace Lite Member. An owner also carries Owner, since ownership sits on top of a seat |
-| Admin       | `is_owner`, `seat_type`                                  | Flagged for the workspace owner and for anyone holding the `workspace_admin` seat                                            |
-| Status      | `is_locked`                                              | A locked member is listed as inactive. They keep their seat and their history, so they stay in the campaign |
-| MFA         | <Badge text="Not supported" class="badge-unsupported" /> |                                                                                                                             |
-| Last login  | <Badge text="Not supported" class="badge-unsupported" /> |                                                                                                                             |
-| External ID | `user_id`                                                | Stable identifier used to track the account across reviews                                                                  |
-| Created at  | <Badge text="Not supported" class="badge-unsupported" /> |                                                                                                                             |
+| Admin       | `is_owner`, `seat_type`                                  | Flagged for the workspace owner and for anyone holding the `workspace_admin` seat                                                                                                                        |
+| Status      | `is_locked`                                              | A locked member is listed as inactive. They keep their seat and their history, so they stay in the campaign                                                                                              |
+| MFA         | <Badge text="Not supported" class="badge-unsupported" /> |                                                                                                                                                                                                          |
+| Last login  | <Badge text="Not supported" class="badge-unsupported" /> |                                                                                                                                                                                                          |
+| External ID | `user_id`                                                | Stable identifier used to track the account across reviews                                                                                                                                               |
+| Created at  | <Badge text="Not supported" class="badge-unsupported" /> |                                                                                                                                                                                                          |
 
 The members endpoint returns the whole workspace in one response, and that response includes locked members. A campaign therefore covers every member of the workspace, with no paging to follow. ElevenLabs leaves service accounts out of that response, so they do not appear in the campaign.
 

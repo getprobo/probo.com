@@ -1,0 +1,68 @@
+---
+title: Live Access
+description: Browse the access grants Probo keeps in sync from your connected sources, follow each grant's history, and tune how often sources sync.
+---
+
+import { LinkCard, CardGrid } from "@astrojs/starlight/components";
+
+**Live access** shows who has access to what right now, across every access source you have connected. Probo syncs each source in the background and keeps the result as an inventory of access grants. Campaigns still take a fixed snapshot for review; Live access is the current view between reviews. This is available since probod v0.377.0.
+
+**Access Review** opens on **Live access**. The sidebar also holds **Access changes**, **Decide & flag** (with **Reviews**, where [campaigns](/docs/product/access-review/campaigns) run, decisions are recorded, and flags are set), and **Sources**.
+
+## The grant list
+
+Each row is one grant: a **Principal** (the account), a **Resource**, an **Entitlement** (the role or permission), its **Source**, its **Presence**, and when it was **Last seen**.
+
+- **Present** means the grant was found in the source's latest sync.
+- **Disappeared** means a completed sync no longer found it, for example after the account was removed in the provider.
+
+Filter the list by **Source** and by **Presence** (**All**, **Present**, or **Disappeared**). A disappeared grant stays listed for a few syncs, then is hidden from the default list. See [Hiding disappeared grants](#hiding-disappeared-grants).
+
+Open a grant to see its details: **Missing syncs** (how many completed syncs in a row did not find it), **First seen**, **Last seen**, and, when the provider reports it, when the provider changed it. The **Changelog** lists every change Probo observed on that grant, newest first, with the values before and after.
+
+## Access changes
+
+**Access changes** is a feed of every change across your sources: a grant that **Appeared**, **Disappeared**, or had an **Attribute changed**. Filter it by source, by change type, and by the dates the change was observed. Open a change to jump to its grant.
+
+## Sync status
+
+The top of **Live access** shows the sync status of your connected sources: how many are failing or syncing, when each last synced, and when it will sync next. A source that failed its latest sync is flagged, since its grants may be out of date. Click **Sync now** to sync without waiting for the next run.
+
+Sources sync on their own schedule:
+
+| Sources                                                                                            | Default interval |
+| -------------------------------------------------------------------------------------------------- | ---------------- |
+| Identity providers (Okta, Google Workspace, Microsoft 365, Authentik) and AWS, Google Cloud, Azure | 30 minutes       |
+| CSV sources                                                                                        | 24 hours         |
+| Every other connector                                                                              | 1 hour           |
+
+Uploading a new CSV file also queues a sync of that source. When Live access first comes online, the access entries from your existing campaigns seed the inventory, so the list is not empty before the first sync.
+
+To change the interval for one kind of provider, set an override with `prb access-review inventory update-provider-sync-config --provider-key OKTA --sync-cadence PT15M` (an ISO-8601 duration), the MCP `updateAccessInventoryProviderSyncConfig` tool, or the n8n Access Inventory resource.
+
+## Hiding disappeared grants
+
+A disappeared grant stays in the default list until it has been missing from 3 completed syncs in a row. After that it is hidden, so the list reflects current access without losing the record. Set **Presence** to **Disappeared** to see hidden grants again.
+
+Change the threshold to any value from 1 to 30 with `prb access-review inventory update-settings --hide-after 5`, the MCP `updateAccessInventorySettings` tool, or the n8n Access Inventory resource.
+
+## Live access and campaigns
+
+Live access does not replace campaigns. A campaign still freezes the access entries at the moment it starts, so its decisions remain evidence of what was reviewed. Use Live access to watch for new or removed access between reviews, and run a campaign when you need a recorded review.
+
+## Automation
+
+The inventory, its change history, sync status, and settings are available through GraphQL, MCP, the CLI (`prb access-review inventory`), and n8n.
+
+<CardGrid>
+  <LinkCard
+    title="CLI access-review"
+    description="Browse grants and changes with prb access-review inventory"
+    href="/docs/developers/cli/commands/access-review"
+  />
+  <LinkCard
+    title="MCP access reviews"
+    description="Read live access from supported AI tools"
+    href="/docs/developers/api/mcp/tools/catalog/access-reviews"
+  />
+</CardGrid>
