@@ -63,26 +63,32 @@ const productSchema = {
   description,
   url: "https://www.probo.com/pricing",
   brand: { "@type": "Brand", name: "Probo" },
-  offers: plans.map((plan) => ({
-    "@type": "Offer",
-    name: plan.name,
-    url:
-      plan.id === "open-source" ? githubUrl : "https://www.probo.com/contact",
-    description: plan.summary,
-    priceCurrency: "USD",
-    ...(plan.id === "open-source" ? { price: 0 } : {}),
-    // GEO option E: minimum price in the schema
-    ...(plan.id === "done-for-you"
-      ? {
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            minPrice: 10000,
-            priceCurrency: "USD",
-            unitText: "year",
-          },
-        }
-      : {}),
-  })),
+  // Google Merchant listings needs a `price` on every Offer, so plans
+  // priced on request (Probo Cloud) stay out of the schema.
+  offers: plans
+    .filter((plan) => plan.id === "open-source" || plan.id === "done-for-you")
+    .map((plan) => ({
+      "@type": "Offer",
+      name: plan.name,
+      url:
+        plan.id === "open-source" ? githubUrl : "https://www.probo.com/contact",
+      description: plan.summary,
+      priceCurrency: "USD",
+      ...(plan.id === "open-source" ? { price: 0 } : {}),
+      // GEO option E: starting price in the schema
+      ...(plan.id === "done-for-you"
+        ? {
+            price: 10000,
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: 10000,
+              minPrice: 10000,
+              priceCurrency: "USD",
+              unitText: "year",
+            },
+          }
+        : {}),
+    })),
 };
 const faqSchema = {
   "@context": "https://schema.org",
@@ -161,7 +167,6 @@ const faqSchema = {
         >.
       </p>
     </section>
-
 
     <section id="plans" class="container" aria-label="Probo plans">
       <slot name="plans-before" />
@@ -827,7 +832,9 @@ const faqSchema = {
           <dt>Audit, passed on at cost with no margin</dt>
           <dd class="font-semibold whitespace-nowrap">about $5,000</dd>
         </div>
-        <div class="border-border-solid flex justify-between gap-4 border-t pt-3">
+        <div
+          class="border-border-solid flex justify-between gap-4 border-t pt-3"
+        >
           <dt class="font-semibold">Total, year one</dt>
           <dd class="font-semibold whitespace-nowrap">about $15,000</dd>
         </div>
