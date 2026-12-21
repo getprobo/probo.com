@@ -868,7 +868,10 @@ function commandLabel(count) {
 
 function categoryForTool(name) {
   const categories = [
-    ["Access reviews", /AccessReview|AccessEntr|Connector/],
+    [
+      "Access reviews",
+      /AccessReview|AccessEntr|AccessInventory|AccessSourceSync|Connector/,
+    ],
     [
       "Internal controls, tasks, and evidence",
       /InternalControl|Task|Evidence|Linear|Asana/,
