@@ -164,6 +164,17 @@ It takes the plan `id`, `minor`, and optional `approver_ids`, and returns the
 `document_id` and `document_version_id`. The first call creates the document;
 later calls add a version to the same document.
 
+Since probod v0.379.0, `addDocument` and `updateDocument` take an optional
+`effective_date` (pass `null` to `updateDocument` to clear it), and documents
+and document versions return `effective_date`. A version keeps the effective
+date the live document had when it was published. The same release changed
+finding descriptions to rich text: `addFinding` and `updateFinding` take the
+`description` as Markdown, and finding outputs return it as Markdown.
+`corrective_action` and `effectiveness_check` are removed from the
+`addFinding` and `updateFinding` inputs; record that work as tasks in a
+treatment plan instead. Finding outputs still return the values saved before
+the upgrade. Update agents and prompts that still send those fields.
+
 To attach a link as evidence, `addInternalControlLinkEvidence` takes an HTTP or
 HTTPS URL and uploads it to an internal control as a `.uri` file, the same
 evidence the console link form creates.
