@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import PostHog from "../posthog.astro";
+import Faro from "../faro.astro";
 import { getDocsBreadcrumbs } from "../../lib/docs-navigation";
 
 const { head, entry, siteTitle, lastUpdated, sidebar } =
@@ -109,3 +110,4 @@ const docsSchemaJson = JSON.stringify(docsSchema).replace(/</g, "\\u003c");
 </script>
 <ClientRouter fallback="swap" />
 <PostHog />
+<Faro />

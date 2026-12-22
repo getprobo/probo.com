@@ -1,0 +1,13 @@
+---
+
+---
+
+<script>
+  import { configureFaroFromBanner } from "../lib/faro";
+
+  document.addEventListener(
+    "probo-ready",
+    (e) => configureFaroFromBanner((e as CustomEvent).detail.config),
+    { once: true },
+  );
+</script>
