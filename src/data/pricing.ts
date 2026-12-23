@@ -51,6 +51,7 @@ export const plans = [
     href: "/contact",
     includesLabel: "Everything in Probo Cloud, plus:",
     features: [
+      "SOC 2, ISO 27001, HIPAA, GDPR, ISO 42001 and more",
       "A dedicated compliance officer",
       "Available on Slack and calls",
       "We run your risk assessment, gap analysis and roadmap",
