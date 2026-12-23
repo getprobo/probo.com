@@ -49,6 +49,11 @@ For a token-efficient Markdown version of a supported page, request its canonica
 - [ISO 42001 certification for AI startups](https://www.probo.com/hub/iso-42001-certification)
 - [Compliance framework recommender](https://www.probo.com/hub/compliance-recommender)
 
+## Comparisons
+
+- [Vanta alternatives in 2026](https://www.probo.com/hub/vanta-alternatives-2026): 8 options compared on who does the work, price, auditor and open source.
+- [Drata alternatives in 2026](https://www.probo.com/hub/drata-alternatives): 6 options compared, including Probo as a done-for-you service or as an open-source platform run by your AI agents.
+
 ## Documentation
 
 - [Documentation overview](https://www.probo.com/docs)
