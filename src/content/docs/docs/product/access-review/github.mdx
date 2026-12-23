@@ -98,6 +98,10 @@ Probo names the source after your GitHub organization and pulls its members into
 
 Since probod v0.378.0, a GitHub connection made with the [GitHub App](#option-b-github-app) also feeds the [asset inventory](/docs/product/assets-and-obligations#asset-inventory). Probo lists every repository the app installation can access, with settings an auditor looks for: visibility, default branch, whether it is archived or a fork, branch protection, rulesets, environments, webhooks, and the names of its Actions, Dependabot, and environment secrets and variables. Probo never reads secret values.
 
+For branch protection, Probo records the classic protection rule of each repository's default branch only (since probod v0.380.0). Rulesets still cover every branch they target.
+
+Since probod v0.380.0, the connected GitHub organization is an asset too. Its configuration stores the organization settings GitHub already returns to the app, so the installation needs no new permissions: whether two-factor authentication is required, the default repository permission and branch, what members can create, delete, fork, or make public (repositories, Pages sites, teams), whether web commits need a sign-off, and the security features turned on for new repositories (dependency graph, Dependabot alerts and security updates, Advanced Security, secret scanning and push protection). Plan and billing details are left out.
+
 ## Troubleshooting
 
 - **The Organization field is empty.** When an organization restricts third-party OAuth App access, GitHub omits it from `GET /user/orgs` until an owner approves Probo. Ask an owner to approve Probo under **Organization Settings** > **Third-party Access** > **OAuth app policy**.

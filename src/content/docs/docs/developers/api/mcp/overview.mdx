@@ -135,6 +135,12 @@ plan instead. `listFindingTasks` still lists the tasks reached through a
 finding's plans. Update agents and prompts that call the old risk treatment
 plan tools, because the same tool names now create a different record.
 
+Since probod v0.380.0, the Markdown `content` of `addTask`, `updateTask`,
+`addTaskComment`, and `updateTaskComment` turns a link to a membership profile
+into a mention: write `@[Full Name](profile_id)` or `[@Full Name](profile_id)`,
+with no formatting inside the brackets. The mentioned member is notified, as
+for a mention added in the console. See [Mentions](/docs/product/tasks/overview#mentions).
+
 Since probod v0.372.0, audit program schemas no longer include a status.
 
 Since probod v0.373.0, the audit program field `next_audit_due_at` is renamed

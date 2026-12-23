@@ -1,11 +1,11 @@
 ---
 title: Notifications
-description: How Probo notifies members about signature requests, approval requests, task assignments, and task mentions, in the notifications panel and by email.
+description: How Probo notifies members about signature requests, approval requests, task assignments, and task mentions, in the notifications panel, by email, and in Slack.
 ---
 
 import DocImage from "../../../../components/docs/DocImage.astro";
 
-Probo notifies a member when something needs their attention: a document to sign, a document to approve, a task assigned to them, or a mention in a task. Each notification shows in the notifications panel, and can also arrive by email.
+Probo notifies a member when something needs their attention: a document to sign, a document to approve, a task assigned to them, or a mention in a task. Each notification shows in the notifications panel, and can also arrive by email and as a Slack direct message.
 
 ## What triggers a notification
 
@@ -68,13 +68,13 @@ Selecting a notification opens the item:
 The panel header has two icons:
 
 1. **Mark all as read** (the double check) clears every unread notification in the organization at once, including signature and approval requests that are still open. The underlying request stays open: the document still waits for your signature or approval.
-2. **Notification settings** (the gear) opens your email preferences.
+2. **Notification settings** (the gear) opens your email and Slack preferences.
 
-A cleared notification gets no further emails.
+A cleared notification gets no further emails or Slack messages.
 
 ## Email notifications
 
-Each member decides how every notification type reaches them by email. Select the gear in the notifications panel, or open **Notification settings** in the employee portal. The settings under **Email** apply to the current organization only.
+Each member decides how every notification type reaches them by email. Select the gear in the notifications panel, or open **Notification settings** in the employee portal. The page has an **Email** column and a **Slack** column for each type, and its settings apply to the current organization only.
 
 <DocImage src="/docs/notifications/notification-settings.webp" alt="Notification settings in the employee portal, with a delivery choice for document signature requests, document approval requests, task assignments, and task mentions" />
 
@@ -112,6 +112,12 @@ With **Reminders**, Probo sends a reminder one day after the first email, then t
 
 Each type has its own setting, so you can, for example, get each signature request right away and a weekly digest of task mentions.
 
+## Slack notifications
+
+Since probod v0.380.0, Probot can also send notifications as Slack direct messages. A member gets them when the organization has installed Probot in Slack and the member has linked their Slack account: run `/probot login` in Slack and confirm in the employee portal (see [Employee portal](/docs/product/employee-portal#slack)). Until then, the **Slack** column in **Notification settings** is greyed out, with a hint to run `/probot login`.
+
+Slack delivery is set separately from email, per notification type, with the same four options: **None**, **Each**, **Reminders**, and **Weekly**. The default for Slack is **Weekly**: one Monday message listing the items still uncleared. Slack messages follow the same schedule as emails (the same reminder cadence and the same weekly day and hour), so the self-hosting settings below apply to both.
+
 ## Self-hosting
 
 On Probo Cloud the timings above are fixed. A self-hosted deployment can change them:
@@ -124,7 +130,7 @@ On Probo Cloud the timings above are fixed. A self-hosted deployment can change 
 | `probod.notifications.weekly.weekday`          | `1` (Monday)      | Day of the weekly email, from `0` (Sunday) to `6` (Saturday)            |
 | `probod.notifications.weekly.hour`             | `16`              | Hour of the weekly email, in UTC                                        |
 
-Emails need a working mailer. See [Config file](/docs/deployment/configuration/config-file) and the [Config reference](/docs/deployment/configuration/config-reference#notifications).
+Emails need a working mailer. Slack messages need Probot (the Slackbot) enabled on the deployment. See [Config file](/docs/deployment/configuration/config-file) and the [Config reference](/docs/deployment/configuration/config-reference#notifications).
 
 ## Related
 

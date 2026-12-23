@@ -77,11 +77,13 @@ Type `@` in a task description or a comment, then pick an organization member fr
 - Members already mentioned in the earlier version of the description or comment are not notified again. Only mentions added by the edit count.
 - Deactivated members are not notified.
 
+Tasks and comments created or edited through [MCP](/docs/developers/api/mcp/overview) take Markdown. Since probod v0.380.0, a mention written as `@[Full Name](profile_id)` or `[@Full Name](profile_id)`, where `profile_id` is the member's profile ID, becomes a real mention and notifies the member, like one picked from the `@` list. Keep the name inside the brackets plain, without bold or other formatting.
+
 ### Notifications
 
 A mentioned member sees **You were mentioned in** followed by the task name in their notifications. A member gets **You were assigned** followed by the task name when someone else assigns them a task. Opening the task clears both.
 
-Each member chooses whether these also arrive by email: one email each, grouped reminders (the default), a weekly digest, or none. See [Notifications](/docs/product/notifications).
+Each member chooses whether these also arrive by email or in Slack: one message each, grouped reminders, a weekly digest, or none. See [Notifications](/docs/product/notifications).
 
 ## Linear
 

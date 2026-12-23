@@ -19,6 +19,8 @@ The **Assets** page lists manual assets and the assets discovered by inventory s
 
 Each asset has a display name, the name shown in the asset table, on the details page, and in published asset lists. It starts as the discovered name, and sync keeps it in step with the discovered name until a person renames the asset from the asset form. After a rename, later syncs leave the display name alone, so discovery never overrides it. The discovered name stays on the asset. In GraphQL and MCP, the asset's `name` is the discovered name and `displayName` (`display_name` in MCP) is the name to show; the `name` you send when you update an asset sets the display name. This is available since probod v0.376.0.
 
+The list shows 50 rows per page (since probod v0.380.0). The current page is kept in the URL, so a reload or a shared link opens the same page; changing a filter or the sort returns to the first page.
+
 Sort the list by **Last seen**. It shows the most recently seen assets first by default, and the sort direction is kept in the URL, so a shared link opens the same order. The kind filter shows each provider's logo next to its options.
 
 Add tags to an asset, create new ones, or remove them from the **Tags** field on the asset details page (since probod v0.377.0).
@@ -40,7 +42,7 @@ From a connected [Google Cloud project](/docs/product/access-review/gcp) (since 
 
 From a connected [Azure subscription](/docs/product/access-review/azure) (since probod v0.378.0), it lists virtual machines, disks, AKS clusters, virtual networks, subnets, network interfaces, network security groups, public IP addresses, load balancers and their backend pools, DNS zones, SQL servers, and storage accounts.
 
-From a connected [GitHub](/docs/product/access-review/github) installation (since probod v0.378.0), it lists each repository, with settings such as its visibility, default branch, branch protection, rulesets, environments, webhooks, and the names (never the values) of its Actions, Dependabot, and environment secrets and variables.
+From a connected [GitHub](/docs/product/access-review/github) installation (since probod v0.378.0), it lists the organization itself (since probod v0.380.0), with settings such as required two-factor authentication, default repository permission, and the security features enabled for new repositories, and each repository, with settings such as its visibility, default branch, branch protection, rulesets, environments, webhooks, and the names (never the values) of its Actions, Dependabot, and environment secrets and variables.
 
 If the audit role cannot list one kind of asset, only that kind fails; the rest of the sync continues.
 
