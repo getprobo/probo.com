@@ -1,0 +1,17 @@
+---
+title: "Find your assets in AWS, GCP, Azure and GitHub"
+description: "Probo now lists the resources in your connected AWS, GCP and Azure accounts and your GitHub repositories as assets, with their configuration, tags and change history, next to the assets you add by hand."
+date: 2026-12-22
+images: ["/changelog/2026-12-22-asset-discovery-1.png"]
+tags: ["Assets"]
+---
+
+An asset register typed in by hand is out of date the week after you write it. Probo now fills it from the accounts you connect.
+
+The [assets](/docs/product/assets-and-obligations) page lists discovered and manual assets together. AWS brings in EC2, RDS, S3, Lambda, load balancers, EKS, ECS and the network around them. GCP and Azure each bring 13 kinds, from virtual machines and buckets to Kubernetes clusters and DNS zones. For GitHub, each repository comes in with its visibility, default branch protection, rulesets, environments and webhooks, and the organization with its 2FA and default permission settings. Secret names are recorded, never their values.
+
+Open an asset to see its configuration, the account it came from, and a history of what changed between syncs. Cloud tags and GitHub topics are imported as tags, so `tag:` in the search box finds them. Probo syncs daily, and Refresh queues a sync now.
+
+You still set the owner, data types and amount. A sync never overwrites them, and a deactivated asset stays deactivated.
+
+Heads up: GCP discovery needs `roles/compute.viewer`. If you use the Probo GCP audit module, apply it again. GitHub needs no new permission.
