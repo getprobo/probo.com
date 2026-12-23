@@ -1,13 +1,14 @@
 ---
 title: "HIPAA for startups: a US hospital wants it, where do you start?"
-metaTitle: "HIPAA Compliance for Startups: Where to Start When a Hospital Asks"
+metaTitle: "HIPAA Compliance for Startups: Checklist, Cost and AI Vendor BAAs"
 highlight: "HIPAA for startups"
 eyebrow: "Guide"
-description: "A US hospital or health customer asked your startup for HIPAA compliance. What HIPAA really requires from a vendor, what the customer will ask for, and the steps to get there."
+description: "A US hospital asked your startup for HIPAA compliance. What HIPAA requires from a vendor, a checklist, what it costs, which AI providers sign a BAA, and who can run it for you."
 tag: "Guide"
 accentColor: "from-emerald-400 to-teal-500"
 badges: ["HIPAA"]
 date: 2026-12-14
+dateModified: 2026-12-23
 faqs:
   - question: "Is there a HIPAA certification?"
     answer: "No. The US government does not certify anyone for HIPAA, and there is no official HIPAA certificate. Compliance is something you do and document. To prove it to a customer, startups use a signed business associate agreement, their policies and risk analysis, an independent assessment, and often a SOC 2 report that covers the same safeguards."
@@ -19,8 +20,12 @@ faqs:
     answer: "For a small team with a modern cloud stack, the core work (risk analysis, policies, safeguards, training and vendor BAAs) usually takes a few weeks with someone who has done it before. It takes much longer when nobody owns it. If you already have SOC 2, a large part of the controls carry over."
   - question: "Is SOC 2 enough for a hospital customer?"
     answer: "Often it is a big part of the answer, but not all of it. A hospital will still need a signed BAA and may ask HIPAA-specific questions, for example about breach notification or access to patient data. Many startups do SOC 2 and HIPAA together because most of the safeguards overlap."
+  - question: "How much does HIPAA compliance cost for a startup?"
+    answer: "There is no certification fee, because HIPAA has no official certificate. The cost is the work: a risk analysis, policies, safeguards, training and vendor BAAs, then keeping it all up. You pay for it in your team's time, or in a consultant or a compliance service, plus any upgrades your vendors require before they sign a BAA and an optional independent assessment if a customer asks for one."
+  - question: "Which AI providers sign a BAA?"
+    answer: "As of December 2026: Anthropic for its API and Claude Enterprise, after a review of your use case; OpenAI for listed API endpoints with modified retention, and for ChatGPT Enterprise, Edu and its healthcare plans; Google Cloud for the Gemini products on its HIPAA list; and AWS for Amazon Bedrock. Consumer and small-team plans, such as Claude Free, Pro, Max and Team or ChatGPT Business, are not covered."
   - question: "Can Probo help with HIPAA?"
-    answer: "Yes. A Probo compliance officer runs your HIPAA program for you: the risk analysis, the policies written for your company, the safeguards, team training and the vendor list, alongside SOC 2 if you need it. For HIPAA, Probo starts at $8,000 for the year, platform and compliance officer service included."
+    answer: "Yes. A Probo compliance officer runs your HIPAA program for you: the risk analysis, the policies written for your company, the safeguards, team training and the vendor list. You can start with HIPAA alone, with SOC 2, or add HIPAA later when a customer asks for it. We share a fixed annual price after a short scoping call."
 ---
 
 A US hospital likes your product. Then their security team asks if you are HIPAA compliant, and sends a business associate agreement to sign.
@@ -75,6 +80,77 @@ For a startup, most of the work sits in the **Security Rule**. It asks for three
 
 **7. Keep the paperwork.** Policies, risk analysis and the records of what you did must be kept for six years.
 
+## HIPAA compliance checklist for startups
+
+Use this to see where you stand before the hospital's security review.
+
+**Scope**
+
+- You know which customers are covered entities, and you have read the BAA they sent.
+- You have mapped where PHI enters, is stored, is processed and leaves your product, including logs, backups, support tools and AI prompts.
+
+**People and paperwork**
+
+- One person is named as responsible for security.
+- A written risk analysis covers your PHI flows, with a decision for each risk.
+- Policies describe what your company actually does: access, encryption, incident response, devices, vendors, data retention.
+- Everyone with access to PHI has been trained, and you keep the record.
+
+**Technical safeguards**
+
+- Every person has a unique account, with MFA on everything that touches PHI.
+- PHI is encrypted in transit and at rest.
+- Audit logs show who accessed PHI, and someone reviews them.
+- Access is granted on purpose, reviewed regularly, and removed the day someone leaves.
+- Laptops are encrypted and lock automatically.
+- Backups exist and you have tested a restore.
+
+**Vendors**
+
+- Every vendor that touches PHI has signed a BAA, on the plan and the services you actually use.
+- Your AI providers are on a covered plan, with the retention settings the BAA requires.
+
+**Incidents**
+
+- An incident response plan says who decides, who tells the customer, and by when.
+- Your breach notice deadline matches the shortest one in the BAAs you signed.
+
+## AI providers and BAAs
+
+If your product sends patient data to a model, the AI provider is one of your vendors and needs to sign a BAA. This is where startups get caught: the plan you prototyped on is usually not the plan the BAA covers.
+
+Here's what the providers' own pages say, last checked in December 2026. Check again before you rely on it, because these terms change often.
+
+| Provider           | Covered by a BAA                                                                         | Not covered                                                  | Conditions                                                                                 |
+| ------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| **Anthropic**      | Claude API, Claude Enterprise, Claude Code for qualified accounts                        | Claude Free, Pro, Max and Team, beta features                | Signed case by case after a review of your use case; Claude Code needs zero data retention |
+| **OpenAI API**     | The endpoints on OpenAI's list (chat, responses, embeddings, audio, realtime and others) | Endpoints and features not on the list                       | Signed BAA plus modified data retention, requested in the API platform                     |
+| **OpenAI ChatGPT** | ChatGPT Enterprise, Edu and the healthcare plans, for the listed features                | ChatGPT Business, some features such as improved memory      | Through OpenAI's sales team                                                                |
+| **Google Cloud**   | The Gemini products on Google Cloud's HIPAA list, Gemini in Google Workspace             | Products not on the list, pre-GA offerings, Gemini in Chrome | Accept the Google Cloud BAA and keep PHI out of services that are not covered              |
+| **AWS**            | Amazon Bedrock, including Claude on Bedrock                                              | Services not on AWS's HIPAA-eligible list                    | Sign the AWS BAA and configure the service for HIPAA                                       |
+
+Two practical rules. Keep PHI out of every tool your team uses informally, including personal chat assistants. And check the logging and observability tools around your model calls: a prompt that contains PHI is PHI wherever it ends up.
+
+## What HIPAA costs a startup
+
+There is no certification fee, because there is no certificate. What you pay for is the work, and it comes in a few lines:
+
+- **Your team's time.** The risk analysis, policies, safeguards, training and vendor reviews, then keeping them up as the product changes. This is the biggest line when nobody on the team has done it before.
+- **Outside help, if you want it.** A consultant who writes the documents, or a service that runs the program with you all year.
+- **Vendor upgrades.** Several providers only sign a BAA on an enterprise plan or with specific settings, which can cost more than the plan you use today.
+- **An independent assessment, only if asked.** Some customers want a third party to check your HIPAA program, or a SOC 2 report that covers the HIPAA safeguards. It's not required by the law.
+- **Legal review of the BAA.** Worth an hour of a lawyer's time when the terms are unusual.
+
+## Who can run HIPAA for you
+
+You have three realistic options.
+
+- **Do it yourself.** Possible if someone on your team has the time and has done it before. The risk is a program that looks finished on paper but doesn't match what your company actually does.
+- **Hire a consultant.** Good for writing the first set of documents. Check who keeps them up to date after the engagement ends.
+- **Use a compliance service.** A dedicated person runs the program with you all year: the risk analysis, the policies, the vendor BAAs, training and the answers to your customers' security questionnaires.
+
+Software alone doesn't make you HIPAA compliant. It helps you track the work. Someone still has to do it.
+
 ## Mistakes we see founders make
 
 - **Signing the hospital's BAA without reading it.** Some ask for breach notice within days, unlimited liability, or obligations you can't meet. You can negotiate it.
@@ -117,6 +193,14 @@ For a small team with a modern cloud stack, the core work (risk analysis, polici
 
 Often it is a big part of the answer, but not all of it. A hospital will still need a signed BAA and may ask HIPAA-specific questions, for example about breach notification or access to patient data. Many startups do SOC 2 and HIPAA together because most of the safeguards overlap.
 
+### How much does HIPAA compliance cost for a startup?
+
+There is no certification fee, because HIPAA has no official certificate. The cost is the work: a risk analysis, policies, safeguards, training and vendor BAAs, then keeping it all up. You pay for it in your team's time, or in a consultant or a compliance service, plus any upgrades your vendors require before they sign a BAA and an optional independent assessment if a customer asks for one.
+
+### Which AI providers sign a BAA?
+
+As of December 2026: Anthropic for its API and Claude Enterprise, after a review of your use case; OpenAI for listed API endpoints with modified retention, and for ChatGPT Enterprise, Edu and its healthcare plans; Google Cloud for the Gemini products on its HIPAA list; and AWS for Amazon Bedrock. Consumer and small-team plans, such as Claude Free, Pro, Max and Team or ChatGPT Business, are not covered.
+
 ### Can Probo help with HIPAA?
 
-Yes. A Probo compliance officer runs your HIPAA program for you: the risk analysis, the policies written for your company, the safeguards, team training and the vendor list, alongside SOC 2 if you need it. For HIPAA, Probo starts at $8,000 for the year, platform and compliance officer service included.
+Yes. A Probo compliance officer runs your HIPAA program for you: the risk analysis, the policies written for your company, the safeguards, team training and the vendor list. You can start with HIPAA alone, with SOC 2, or add HIPAA later when a customer asks for it. We share a fixed annual price after a short scoping call.
