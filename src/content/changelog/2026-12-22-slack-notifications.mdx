@@ -1,0 +1,19 @@
+---
+title: "Get Probo notifications in Slack"
+description: "Probot can now send your signature requests, approval requests, task assignments and mentions as Slack direct messages. Pick Slack delivery per notification type, separately from email."
+date: 2026-12-22
+images:
+  [
+    "/changelog/2026-12-22-slack-notifications-2.png",
+    "/changelog/2026-12-22-slack-notifications-1.png",
+  ]
+tags: ["Governance"]
+---
+
+[Notifications](/docs/product/notifications#slack-notifications) can now reach you as Slack direct messages from Probot. That covers documents to sign or approve, tasks assigned to you, and mentions in tasks.
+
+Notification settings now has a Slack column next to Email, set per notification type: None, Each, Reminders or Weekly. Slack follows the same reminder cadence and weekly schedule as email. Clearing a notification in Probo stops the Slack messages too.
+
+Slack messages need Probot installed in your workspace and your Slack account linked. Run `/probot login` in Slack to link it. Until then, the Slack column is greyed out.
+
+Mentions written through MCP now notify people as well. In a task or comment, write `@[Full Name](profile_id)` and it becomes a real mention.

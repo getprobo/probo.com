@@ -1,0 +1,15 @@
+---
+title: "Rich-text finding descriptions"
+description: "Finding descriptions are now rich text, edited inline on the finding page like a task description. Corrective actions and effectiveness checks move to treatment plans for good."
+date: 2026-12-21
+images: ["/changelog/2026-12-21-rich-text-finding-descriptions-1.png"]
+tags: ["Audits"]
+---
+
+A [finding](/docs/product/audits-and-findings#findings) description is now rich text, with the same editor as a task description. You edit it inline under the title, and the title edits inline too, with the reference ID next to it.
+
+Existing plain-text descriptions were converted, one paragraph per line. Source and root cause moved to the side column, after the linked audits.
+
+MCP still takes and returns Markdown and converts it for you. Also available from the API, `prb`, and n8n.
+
+Heads up: finding create and update no longer accept corrective action or effectiveness check fields, in the API, MCP, `prb`, and n8n. Record that work as tasks in a [treatment plan](/docs/product/audits-and-findings#treatment-plans). Values saved before the upgrade stay visible on the finding, read only.

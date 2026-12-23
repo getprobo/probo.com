@@ -1,0 +1,14 @@
+---
+title: "Probo skills served over MCP"
+description: "The Probo MCP server now serves Probo's packaged Agent Skills, such as architecture-diagrams and access-review. A client that supports the Skills over MCP extension can load them with nothing installed locally."
+date: 2026-12-18
+tags: ["Integrations"]
+---
+
+Probo writes Agent Skills: instructions that teach an AI agent how to do a compliance job with Probo, like drawing your architecture diagrams or running an access review. Until now you had to install them in each client.
+
+The [Probo MCP server](/docs/developers/api/mcp/overview#agent-skills) now serves them through the Skills over MCP extension. A client that supports it lists the skills with `skills/list` and loads one with `skills/get`. Each file is also a `skill://` resource, with its size and SHA-256 digest.
+
+Six skills are served today: `access-review`, `architecture-diagrams`, `compliance-portal-commitments`, `missing-signatures`, `open-source-compliance`, and `using-prb`. The last one runs the `prb` CLI, so it only works where `prb` is installed.
+
+The extension is new, and few clients support it yet. Clients that don't just keep using the MCP tools as before.
