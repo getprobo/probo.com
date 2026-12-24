@@ -445,21 +445,21 @@ Accepts at most 1 positional argument.
 
 ### Flags
 
-| Flag                | Type    | Default  | Required | Description                                                                           |
-| ------------------- | ------- | -------- | -------- | ------------------------------------------------------------------------------------- |
-| `--account-type`    | string  | `""`     | —        | Filter by account type (USER, SERVICE_ACCOUNT)                                        |
-| `--active`          | boolean | `false`  | —        | Filter by active status at the source                                                 |
-| `--after`           | string  | `""`     | —        | Cursor from the previous page (the Next cursor line)                                  |
-| `--auth-method`     | string  | `""`     | —        | Filter by auth method (SSO, PASSWORD, API_KEY, OAUTH2, SSH, SERVICE_ACCOUNT, UNKNOWN) |
-| `--decision`        | string  | `""`     | —        | Filter by decision (PENDING, APPROVED, REVOKE, DEFER, ESCALATE)                       |
-| `--flag`            | string  | `""`     | —        | Filter by flag (NONE, ORPHANED, INACTIVE, EXCESSIVE, ROLE_MISMATCH, NEW)              |
-| `--is-admin`        | boolean | `false`  | —        | Filter by admin status                                                                |
-| `--json`            | boolean | `false`  | —        | Output JSON (same as --output json)                                                   |
-| `--limit`, `-L`     | integer | `30`     | —        | Maximum number of entries to list                                                     |
-| `--order-by`        | string  | `""`     | —        | Order by field (CREATED_AT)                                                           |
-| `--order-direction` | string  | `"DESC"` | —        | Sort direction (ASC, DESC)                                                            |
-| `--output`, `-o`    | string  | `""`     | —        | Output format: json, table (default)                                                  |
-| `--source-id`       | string  | `""`     | —        | Campaign source ID to list entries for                                                |
+| Flag                | Type    | Default  | Required | Description                                                                                                                                                                                                                       |
+| ------------------- | ------- | -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--account-type`    | string  | `""`     | —        | Filter by account type (USER, SERVICE_ACCOUNT)                                                                                                                                                                                    |
+| `--active`          | boolean | `false`  | —        | Filter by active status at the source                                                                                                                                                                                             |
+| `--after`           | string  | `""`     | —        | Cursor from the previous page (the Next cursor line)                                                                                                                                                                              |
+| `--auth-method`     | string  | `""`     | —        | Filter by auth method (SSO, PASSWORD, API_KEY, OAUTH2, SSH, SERVICE_ACCOUNT, UNKNOWN)                                                                                                                                             |
+| `--decision`        | string  | `""`     | —        | Filter by decision (PENDING, APPROVED, REVOKE, DEFER, ESCALATE)                                                                                                                                                                   |
+| `--flag`            | string  | `""`     | —        | Filter by flag (NONE, ORPHANED, INACTIVE, EXCESSIVE, ROLE_MISMATCH, NEW, DORMANT, TERMINATED_USER, CONTRACTOR_EXPIRED, SOD_CONFLICT, PRIVILEGED_ACCESS, ROLE_CREEP, NO_BUSINESS_JUSTIFICATION, OUT_OF_DEPARTMENT, SHARED_ACCOUNT) |
+| `--is-admin`        | boolean | `false`  | —        | Filter by admin status                                                                                                                                                                                                            |
+| `--json`            | boolean | `false`  | —        | Output JSON (same as --output json)                                                                                                                                                                                               |
+| `--limit`, `-L`     | integer | `30`     | —        | Maximum number of entries to list                                                                                                                                                                                                 |
+| `--order-by`        | string  | `""`     | —        | Order by field (CREATED_AT)                                                                                                                                                                                                       |
+| `--order-direction` | string  | `"DESC"` | —        | Sort direction (ASC, DESC)                                                                                                                                                                                                        |
+| `--output`, `-o`    | string  | `""`     | —        | Output format: json, table (default)                                                                                                                                                                                              |
+| `--source-id`       | string  | `""`     | —        | Campaign source ID to list entries for                                                                                                                                                                                            |
 
 ### Examples
 
