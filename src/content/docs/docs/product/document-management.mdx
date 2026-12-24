@@ -40,7 +40,7 @@ In **Viewing** mode, open **History** to list the document's revisions, with eac
 
 The side column follows the version on screen. A previous version shows its own approval decisions, read only, and its own signatures, so you can see who approved and signed that exact version.
 
-Versions published before probod v0.363.0 appear in the history once the `link-document-versions` command has linked each one to the revision it was taken at. A version whose content matches no revision stays out of the history.
+Versions published before probod v0.363.0 appear in the history once the `link-document-versions` command has linked each one to the revision it was taken at, by matching its content. Some older versions were published before the document had any revision history, so there is nothing to match them against. Since probod v0.381.0, running the command with `-rebuild` reconstructs the history of those documents: one revision per older version, with the existing history replayed on top, so the older versions can be linked too. A version whose content still matches no existing or reconstructed revision stays out of the history.
 
 Some documents are generated from Probo records instead of written by hand. Since probod v0.376.0, publishing a [treatment plan](/docs/product/audits-and-findings#treatment-plans) from its finding page generates a document from the plan, its linked findings, and its tasks. The first publish creates the document, and each later publish adds a version to that same document with the same minor, major, and approval choices as any other document, so its history shows how the plan evolved.
 

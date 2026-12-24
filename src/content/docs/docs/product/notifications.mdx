@@ -116,7 +116,7 @@ Each type has its own setting, so you can, for example, get each signature reque
 
 Since probod v0.380.0, Probot can also send notifications as Slack direct messages. A member gets them when the organization has installed Probot in Slack and the member has linked their Slack account: run `/probot login` in Slack and confirm in the employee portal (see [Employee portal](/docs/product/employee-portal#slack)). Until then, the **Slack** column in **Notification settings** is greyed out, with a hint to run `/probot login`.
 
-Slack delivery is set separately from email, per notification type, with the same four options: **None**, **Each**, **Reminders**, and **Weekly**. The default for Slack is **Weekly**: one Monday message listing the items still uncleared. Slack messages follow the same schedule as emails (the same reminder cadence and the same weekly day and hour), so the self-hosting settings below apply to both.
+Slack delivery is set separately from email, per notification type, with the same four options: **None**, **Each**, **Reminders**, and **Weekly**. Since probod v0.381.0, the default for Slack is **None**, so members get no Slack direct messages until they opt in for a notification type. A member who wants Slack delivery picks **Each**, **Reminders**, or **Weekly** (one Monday message listing the items still uncleared) for that type. Slack messages follow the same schedule as emails (the same reminder cadence and the same weekly day and hour), so the self-hosting settings below apply to both.
 
 ## Self-hosting
 
