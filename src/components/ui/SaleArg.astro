@@ -1,40 +1,25 @@
 ---
 import { clsx } from "clsx";
+import AutoplayVideo from "./AutoplayVideo.astro";
 interface Props {
   title: string;
   class?: string;
   video?: string;
 }
 const { title, video, ...props } = Astro.props;
-const poster = video?.replace(/\.mp4$/, ".webp");
 ---
 
 <section class={clsx("flex flex-col gap-8 sm:gap-10", props.class)}>
   <div class="space-y-2">
     {
       video && (
-        <autopilot-video class="group/video relative mb-6 block aspect-560/360 w-full overflow-hidden rounded-2xl bg-[#EEEDE8] sm:mb-10">
-          <video
-            muted
-            playsinline
-            loop
-            preload="none"
-            data-src={video}
-            class="relative block aspect-560/360 w-full rounded-2xl object-cover"
-            width={500}
-            height={360}
-          />
-          <img
-            src={poster}
-            alt={title}
-            width="1000"
-            height="720"
-            loading="lazy"
-            decoding="async"
-            class="absolute inset-0 h-full w-full rounded-2xl object-cover transition-opacity duration-300 group-data-playing/video:opacity-0"
-          />
+        <AutoplayVideo
+          src={video}
+          alt={title}
+          class="mb-6 aspect-560/360 rounded-2xl bg-[#EEEDE8] sm:mb-10"
+        >
           <div class="from-level-0 to-level-0/0 absolute right-0 bottom-0 left-0 z-10 h-20 bg-linear-to-t" />
-        </autopilot-video>
+        </AutoplayVideo>
       )
     }
     <h3 class="text-h4 font-medium">
@@ -45,70 +30,3 @@ const poster = video?.replace(/\.mp4$/, ".webp");
     </div>
   </div>
 </section>
-
-<script>
-  import { customElementDefine } from "../../lib/dom";
-
-  class AutopilotVideo extends HTMLElement {
-    private observer: IntersectionObserver | null = null;
-    private video: HTMLVideoElement | null = null;
-    private inView = false;
-
-    connectedCallback() {
-      this.video = this.querySelector("video");
-      if (!this.video) {
-        return;
-      }
-
-      this.observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            this.inView = entry.isIntersecting;
-            this.syncPlayback();
-          }
-        },
-        { rootMargin: "200px 0px", threshold: 0.01 },
-      );
-      this.observer.observe(this.video);
-      this.video.addEventListener("playing", this.onPlaying);
-      document.addEventListener("visibilitychange", this.onVisibilityChange);
-    }
-
-    private onPlaying = () => {
-      this.setAttribute("data-playing", "");
-    };
-
-    private onVisibilityChange = () => {
-      this.syncPlayback();
-    };
-
-    private syncPlayback() {
-      const video = this.video;
-      if (!video) {
-        return;
-      }
-
-      if (this.inView && document.visibilityState === "visible") {
-        const src = video.dataset.src;
-        if (src && video.getAttribute("src") !== src) {
-          video.src = src;
-        }
-        void video.play().catch(() => {
-          // Autoplay can be blocked; poster still shows.
-        });
-      } else {
-        video.pause();
-      }
-    }
-
-    disconnectedCallback() {
-      document.removeEventListener("visibilitychange", this.onVisibilityChange);
-      this.video?.removeEventListener("playing", this.onPlaying);
-      this.observer?.disconnect();
-      this.observer = null;
-      this.video = null;
-    }
-  }
-
-  customElementDefine("autopilot-video", () => AutopilotVideo);
-</script>

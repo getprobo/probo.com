@@ -8,7 +8,7 @@ import ProductDiscovery from "../../components/block/ProductDiscovery.astro";
 import Button from "../../components/ui/Button.svelte";
 import ProboPlanesHero from "../../components/ui/ProboPlanesHero.astro";
 import { getProductHeroConfig } from "../../lib/webgl/product-hero-presets";
-import LottiePlayer from "../../components/LottiePlayer.svelte";
+import AutoplayVideo from "../../components/ui/AutoplayVideo.astro";
 import LogosScroll from "../../components/LogosScroll.svelte";
 import PaulSinai from "../../assets/testimonial/paul-sinai.jpg";
 import BlaxelFounders from "../../assets/stories/blaxel-header.jpg";
@@ -53,7 +53,7 @@ const overviewFeatures = [
 const accessFeatures = [
   {
     title: "Approve requests from Slack",
-    lottie: "/lottie/trust-center/slack.json",
+    video: "/videos/product/trust-center/slack.mp4",
     bullets: [
       "Review access requests directly from Slack.",
       "Notify the right owners when a prospect needs access.",
@@ -62,7 +62,7 @@ const accessFeatures = [
   },
   {
     title: "Gate sensitive downloads with an NDA",
-    lottie: "/lottie/trust-center/nda.json",
+    video: "/videos/product/trust-center/nda.mp4",
     reverse: true,
     bullets: [
       "Require an NDA before sensitive files can be opened.",
@@ -72,7 +72,7 @@ const accessFeatures = [
   },
   {
     title: "Frictionless authentication",
-    lottie: "/lottie/trust-center/authentication.json",
+    video: "/videos/product/trust-center/authentication.mp4",
     bullets: [
       "Let visitors sign in with magic links or SSO.",
       "Remove account creation from the security review flow.",
@@ -81,7 +81,7 @@ const accessFeatures = [
   },
   {
     title: "Notify subscribers about the right updates",
-    lottie: "/lottie/trust-center/updates.json",
+    video: "/videos/product/trust-center/updates.mp4",
     reverse: true,
     bullets: [
       "Notify subscribers when selected security documents change.",
@@ -533,18 +533,17 @@ const serviceSchema = {
               data-trust-reveal
               style={`--trust-reveal-delay: ${index * 80}ms`}
             >
-              <div class="bg-subtle relative aspect-[508/664] w-full overflow-hidden rounded-2xl lg:w-[508px] lg:flex-none">
-                <LottiePlayer
-                  client:visible
-                  src={feature.lottie}
-                  label={`${feature.title} animation`}
-                  class="size-full origin-center scale-[1.12] transform-gpu"
+              <div class="bg-subtle relative aspect-[508/664] w-full min-w-0 overflow-hidden rounded-2xl lg:max-w-[508px] lg:flex-1">
+                <AutoplayVideo
+                  src={feature.video}
+                  alt={`${feature.title} animation`}
+                  class="size-full"
                 />
               </div>
 
               <div
                 class:list={[
-                  "w-full max-w-[508px] lg:w-[508px] lg:flex-none",
+                  "w-full max-w-[508px] min-w-0 lg:flex-1",
                   feature.reverse ? "lg:pr-16" : "lg:pl-16",
                 ]}
               >

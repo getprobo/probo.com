@@ -9,7 +9,7 @@ import Button from "../../components/ui/Button.svelte";
 import ProboPlanesHero from "../../components/ui/ProboPlanesHero.astro";
 import { getProductHeroConfig } from "../../lib/webgl/product-hero-presets";
 import LogosScroll from "../../components/LogosScroll.svelte";
-import LottiePlayer from "../../components/LottiePlayer.svelte";
+import AutoplayVideo from "../../components/ui/AutoplayVideo.astro";
 import PaulSinai from "../../assets/testimonial/paul-sinai.jpg";
 import BlaxelFounders from "../../assets/stories/blaxel-header.jpg";
 
@@ -52,7 +52,7 @@ const overviewFeatures = [
 
 type ReviewStep = {
   title: string;
-  lottie: string;
+  video: string;
   illustration: string;
   reverse?: boolean;
   bullets: string[];
@@ -61,7 +61,7 @@ type ReviewStep = {
 const reviewSteps: ReviewStep[] = [
   {
     title: "See what your site really loads",
-    lottie: "/lottie/access-review/1.json",
+    video: "/videos/product/access-review/1.mp4",
     illustration: "workflow-tracker-detection",
     bullets: [
       "Discover trackers from real visitor sessions, not from a crawler's guess.",
@@ -71,7 +71,7 @@ const reviewSteps: ReviewStep[] = [
   },
   {
     title: "Block resources until consent",
-    lottie: "/lottie/access-review/3.json",
+    video: "/videos/product/access-review/3.mp4",
     illustration: "workflow-resource-blocking",
     reverse: true,
     bullets: [
@@ -82,7 +82,7 @@ const reviewSteps: ReviewStep[] = [
   },
   {
     title: "Resolve the regulation by location",
-    lottie: "/lottie/access-review/2.json",
+    video: "/videos/product/access-review/2.mp4",
     illustration: "workflow-regional-consent",
     bullets: [
       "Detect each visitor's country and state from their IP address.",
@@ -92,7 +92,7 @@ const reviewSteps: ReviewStep[] = [
   },
   {
     title: "Match your brand and language",
-    lottie: "/lottie/access-review/4.json",
+    video: "/videos/product/access-review/4.mp4",
     illustration: "workflow-brand-language",
     reverse: true,
     bullets: [
@@ -103,7 +103,7 @@ const reviewSteps: ReviewStep[] = [
   },
   {
     title: "Keep proof of every choice",
-    lottie: "/lottie/access-review/1.json",
+    video: "/videos/product/access-review/1.mp4",
     illustration: "workflow-consent-proof",
     bullets: [
       "Record the action, category choices, banner version, and timestamp.",
@@ -473,11 +473,10 @@ const serviceSchema = {
                   class="pointer-events-none absolute inset-0 z-0"
                   aria-hidden="true"
                 >
-                  <LottiePlayer
-                    client:visible
-                    src={feature.lottie}
-                    label={`${feature.title} animation`}
-                    class="size-full origin-center scale-[1.12] transform-gpu"
+                  <AutoplayVideo
+                    src={feature.video}
+                    alt={`${feature.title} animation`}
+                    class="size-full"
                   />
                 </div>
                 <img

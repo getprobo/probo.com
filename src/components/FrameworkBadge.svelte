@@ -45,7 +45,10 @@
         ?.setAttribute("aria-hidden", "true");
     });
     animation.addEventListener("complete", () => {
-      animation?.goToAndPlay(300, true);
+      // The idle loop repaints every badge at 60fps, too much for phones and tablets.
+      if (!isTouchDevice()) {
+        animation?.goToAndPlay(300, true);
+      }
     });
   };
 
@@ -73,7 +76,7 @@
   });
 
   $effect(() => {
-    if (!animated || isTouchDevice()) {
+    if (!animated) {
       return;
     }
 

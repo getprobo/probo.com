@@ -59,6 +59,7 @@ export interface ProboPlanesConfig {
 
 export interface ProboPlanesOptions {
   maxDpr?: number;
+  maxFps?: number;
   halfResBlur?: boolean;
   preserveDrawingBuffer?: boolean;
   powerPreference?: WebGLPowerPreference;

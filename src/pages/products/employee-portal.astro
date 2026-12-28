@@ -9,7 +9,7 @@ import Button from "../../components/ui/Button.svelte";
 import ProboPlanesHero from "../../components/ui/ProboPlanesHero.astro";
 import { getProductHeroConfig } from "../../lib/webgl/product-hero-presets";
 import LogosScroll from "../../components/LogosScroll.svelte";
-import LottiePlayer from "../../components/LottiePlayer.svelte";
+import AutoplayVideo from "../../components/ui/AutoplayVideo.astro";
 import PaulSinai from "../../assets/testimonial/paul-sinai.jpg";
 import BlaxelFounders from "../../assets/stories/blaxel-header.jpg";
 
@@ -52,7 +52,7 @@ const overviewFeatures = [
 
 type ReviewStep = {
   title: string;
-  lottie: string;
+  video: string;
   foreground?: {
     src: string;
     x: number;
@@ -68,7 +68,7 @@ type ReviewStep = {
 const reviewSteps: ReviewStep[] = [
   {
     title: "Provision everyone from your directory",
-    lottie: "/lottie/access-review/1.json",
+    video: "/videos/product/access-review/1.mp4",
     foreground: {
       src: "/employee-portal/workflow-directory-ui.svg",
       x: 55,
@@ -85,7 +85,7 @@ const reviewSteps: ReviewStep[] = [
   },
   {
     title: "Collect signatures and approvals in one place",
-    lottie: "/lottie/access-review/2.json",
+    video: "/videos/product/access-review/2.mp4",
     foreground: {
       src: "/employee-portal/workflow-signatures-approvals-ui.svg",
       x: 32,
@@ -103,7 +103,7 @@ const reviewSteps: ReviewStep[] = [
   },
   {
     title: "Enroll laptops from the portal",
-    lottie: "/lottie/access-review/3.json",
+    video: "/videos/product/access-review/3.mp4",
     foreground: {
       src: "/probo-agent/workflow-enrollment-foreground.svg",
       x: 41,
@@ -121,7 +121,7 @@ const reviewSteps: ReviewStep[] = [
   {
     title: "Bring Probo into Slack",
     // This composite animation already includes background variant 1.
-    lottie: "/lottie/trust-center/slack.json",
+    video: "/videos/product/trust-center/slack.mp4",
     reverse: true,
     alt: "Probot approval request in Slack with action buttons and linked account confirmation",
     bullets: [
@@ -437,11 +437,10 @@ const serviceSchema = {
                   class="pointer-events-none absolute inset-0 z-0"
                   aria-hidden={feature.foreground ? true : undefined}
                 >
-                  <LottiePlayer
-                    client:visible
-                    src={feature.lottie}
-                    label={`${feature.title} animation`}
-                    class="size-full origin-center scale-[1.12] transform-gpu"
+                  <AutoplayVideo
+                    src={feature.video}
+                    alt={`${feature.title} animation`}
+                    class="size-full"
                   />
                 </div>
                 {feature.foreground ? (

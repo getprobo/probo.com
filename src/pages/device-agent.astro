@@ -9,7 +9,7 @@ import Button from "../components/ui/Button.svelte";
 import ProboPlanesHero from "../components/ui/ProboPlanesHero.astro";
 import { getProductHeroConfig } from "../lib/webgl/product-hero-presets";
 import LogosScroll from "../components/LogosScroll.svelte";
-import LottiePlayer from "../components/LottiePlayer.svelte";
+import AutoplayVideo from "../components/ui/AutoplayVideo.astro";
 import PaulSinai from "../assets/testimonial/paul-sinai.jpg";
 import BlaxelFounders from "../assets/stories/blaxel-header.jpg";
 
@@ -52,7 +52,7 @@ const overviewFeatures = [
 const reviewSteps = [
   {
     title: "Enroll a device in minutes",
-    lottie: "/lottie/access-review/1.json",
+    video: "/videos/product/access-review/1.mp4",
     foregroundParts: [
       {
         asset: "workflow-enrollment-foreground.svg",
@@ -72,7 +72,7 @@ const reviewSteps = [
   },
   {
     title: "Run the same nine checks everywhere",
-    lottie: "/lottie/access-review/2.json",
+    video: "/videos/product/access-review/2.mp4",
     foregroundParts: [
       {
         asset: "workflow-posture-checks-foreground.svg",
@@ -92,7 +92,7 @@ const reviewSteps = [
   },
   {
     title: "Hand your auditor a paper trail",
-    lottie: "/lottie/access-review/3.json",
+    video: "/videos/product/access-review/3.mp4",
     foregroundParts: [
       {
         asset: "workflow-report-history-list.svg",
@@ -417,11 +417,10 @@ const faqSchema = {
                   class="pointer-events-none absolute inset-0 z-0"
                   aria-hidden="true"
                 >
-                  <LottiePlayer
-                    client:visible
-                    src={feature.lottie}
-                    label={`${feature.title} animation`}
-                    class="size-full origin-center scale-[1.12] transform-gpu"
+                  <AutoplayVideo
+                    src={feature.video}
+                    alt={`${feature.title} animation`}
+                    class="size-full"
                   />
                 </div>
                 <div

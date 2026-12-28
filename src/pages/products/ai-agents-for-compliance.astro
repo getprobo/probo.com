@@ -9,7 +9,7 @@ import Button from "../../components/ui/Button.svelte";
 import ProboPlanesHero from "../../components/ui/ProboPlanesHero.astro";
 import { getProductHeroConfig } from "../../lib/webgl/product-hero-presets";
 import LogosScroll from "../../components/LogosScroll.svelte";
-import LottiePlayer from "../../components/LottiePlayer.svelte";
+import AutoplayVideo from "../../components/ui/AutoplayVideo.astro";
 import PaulSinai from "../../assets/testimonial/paul-sinai.jpg";
 import BlaxelFounders from "../../assets/stories/blaxel-header.jpg";
 import AiToolsGallery from "../../components/AiToolsGallery.svelte";
@@ -54,7 +54,7 @@ const overviewFeatures = [
 
 type ReviewStep = {
   title: string;
-  lottie: string;
+  video: string;
   illustration: string;
   overlay: { x: number; y: number; width: number; height: number };
   reverse?: boolean;
@@ -65,7 +65,7 @@ type ReviewStep = {
 const reviewSteps: ReviewStep[] = [
   {
     title: "Install the plugin, then sign in",
-    lottie: "/lottie/access-review/1.json",
+    video: "/videos/product/access-review/1.mp4",
     illustration: "workflow-install-plugin-ui.webp",
     overlay: { x: 36, y: 82, width: 436, height: 500 },
     bullets: [
@@ -80,7 +80,7 @@ const reviewSteps: ReviewStep[] = [
   },
   {
     title: "Connect the client your team already uses",
-    lottie: "/lottie/access-review/2.json",
+    video: "/videos/product/access-review/2.mp4",
     illustration: "workflow-connect-clients-ui.svg",
     overlay: { x: 62, y: 127, width: 384, height: 410 },
     reverse: true,
@@ -92,7 +92,7 @@ const reviewSteps: ReviewStep[] = [
   },
   {
     title: "Decide what each agent can touch",
-    lottie: "/lottie/access-review/3.json",
+    video: "/videos/product/access-review/3.mp4",
     illustration: "workflow-agent-permissions-ui.svg",
     overlay: { x: 39, y: 64, width: 430, height: 635 },
     bullets: [
@@ -103,7 +103,7 @@ const reviewSteps: ReviewStep[] = [
   },
   {
     title: "Ask your compliance program a question",
-    lottie: "/lottie/access-review/4.json",
+    video: "/videos/product/access-review/4.mp4",
     illustration: "workflow-query-compliance-ui.svg",
     overlay: { x: 48, y: 96, width: 881, height: 660 },
     reverse: true,
@@ -115,7 +115,7 @@ const reviewSteps: ReviewStep[] = [
   },
   {
     title: "An agent does the work. You approve it.",
-    lottie: "/lottie/access-review/1.json",
+    video: "/videos/product/access-review/1.mp4",
     illustration: "workflow-take-action-ui.svg",
     overlay: { x: 96, y: 55, width: 451, height: 554 },
     bullets: [
@@ -472,11 +472,10 @@ const serviceSchema = {
                   class="pointer-events-none absolute inset-0 z-0"
                   aria-hidden="true"
                 >
-                  <LottiePlayer
-                    client:visible
-                    src={feature.lottie}
-                    label={`${feature.title} animation`}
-                    class="size-full origin-center scale-[1.12] transform-gpu"
+                  <AutoplayVideo
+                    src={feature.video}
+                    alt={`${feature.title} animation`}
+                    class="size-full"
                   />
                 </div>
                 <img

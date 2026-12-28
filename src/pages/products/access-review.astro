@@ -9,7 +9,7 @@ import Button from "../../components/ui/Button.svelte";
 import ProboPlanesHero from "../../components/ui/ProboPlanesHero.astro";
 import { getProductHeroConfig } from "../../lib/webgl/product-hero-presets";
 import LogosScroll from "../../components/LogosScroll.svelte";
-import LottiePlayer from "../../components/LottiePlayer.svelte";
+import AutoplayVideo from "../../components/ui/AutoplayVideo.astro";
 import PaulSinai from "../../assets/testimonial/paul-sinai.jpg";
 import BlaxelFounders from "../../assets/stories/blaxel-header.jpg";
 import toolLogos from "../../data/access-review-tools.json";
@@ -59,7 +59,7 @@ const overviewFeatures = [
 
 type ReviewStep = {
   title: string;
-  lottie: string;
+  video: string;
   illustration: string;
   overlay: { x: number; y: number; width: number; height: number };
   reverse?: boolean;
@@ -69,7 +69,7 @@ type ReviewStep = {
 const reviewSteps: ReviewStep[] = [
   {
     title: "Connect every system once",
-    lottie: "/lottie/access-review/1.json",
+    video: "/videos/product/access-review/1.mp4",
     illustration: "workflow-connect-systems",
     overlay: { x: -97.5, y: 104.5, width: 704, height: 456 },
     bullets: [
@@ -80,7 +80,7 @@ const reviewSteps: ReviewStep[] = [
   },
   {
     title: "Capture the full picture of each account",
-    lottie: "/lottie/access-review/2.json",
+    video: "/videos/product/access-review/2.mp4",
     illustration: "workflow-account-context",
     overlay: { x: 64, y: 64, width: 720, height: 654 },
     reverse: true,
@@ -92,7 +92,7 @@ const reviewSteps: ReviewStep[] = [
   },
   {
     title: "Move through decisions fast",
-    lottie: "/lottie/access-review/3.json",
+    video: "/videos/product/access-review/3.mp4",
     illustration: "workflow-review-decisions",
     // The SVG includes 29px of shadow to the left of the UI's Figma x=102.
     overlay: { x: 73, y: 65, width: 439, height: 607 },
@@ -104,7 +104,7 @@ const reviewSteps: ReviewStep[] = [
   },
   {
     title: "Close with proof auditors accept",
-    lottie: "/lottie/access-review/4.json",
+    video: "/videos/product/access-review/4.mp4",
     illustration: "workflow-audit-evidence",
     overlay: { x: 36, y: 103, width: 436, height: 458 },
     reverse: true,
@@ -451,11 +451,10 @@ const serviceSchema = {
                   class="pointer-events-none absolute inset-0 z-0"
                   aria-hidden="true"
                 >
-                  <LottiePlayer
-                    client:visible
-                    src={feature.lottie}
-                    label={`${feature.title} animation`}
-                    class="size-full origin-center scale-[1.12] transform-gpu"
+                  <AutoplayVideo
+                    src={feature.video}
+                    alt={`${feature.title} animation`}
+                    class="size-full"
                   />
                 </div>
                 <img

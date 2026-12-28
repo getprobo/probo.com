@@ -1,0 +1,107 @@
+---
+import { clsx } from "clsx";
+
+interface Props {
+  /** Path to an .mp4 that has a .webp poster next to it. */
+  src: string;
+  alt: string;
+  class?: string;
+}
+const { src, alt, class: className } = Astro.props;
+const poster = src.replace(/\.mp4$/, ".webp");
+---
+
+<autopilot-video
+  class={clsx("group/video relative block w-full overflow-hidden", className)}
+>
+  <video
+    muted
+    playsinline
+    loop
+    preload="none"
+    data-src={src}
+    aria-hidden="true"
+    class="absolute inset-0 block size-full object-cover"></video>
+  <img
+    src={poster}
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+    class="absolute inset-0 size-full object-cover transition-opacity duration-300 group-data-playing/video:opacity-0"
+  />
+  <slot />
+</autopilot-video>
+
+<script>
+  import { customElementDefine } from "../../lib/dom";
+
+  class AutopilotVideo extends HTMLElement {
+    private observer: IntersectionObserver | null = null;
+    private video: HTMLVideoElement | null = null;
+    private inView = false;
+    private motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    connectedCallback() {
+      this.video = this.querySelector("video");
+      if (!this.video) {
+        return;
+      }
+
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            this.inView = entry.isIntersecting;
+            this.syncPlayback();
+          }
+        },
+        { rootMargin: "200px 0px", threshold: 0.01 },
+      );
+      this.observer.observe(this.video);
+      this.video.addEventListener("playing", this.onPlaying);
+      document.addEventListener("visibilitychange", this.onVisibilityChange);
+      this.motionQuery.addEventListener("change", this.onVisibilityChange);
+    }
+
+    private onPlaying = () => {
+      this.setAttribute("data-playing", "");
+    };
+
+    private onVisibilityChange = () => {
+      this.syncPlayback();
+    };
+
+    private syncPlayback() {
+      const video = this.video;
+      if (!video) {
+        return;
+      }
+
+      if (
+        this.inView &&
+        !this.motionQuery.matches &&
+        document.visibilityState === "visible"
+      ) {
+        const src = video.dataset.src;
+        if (src && video.getAttribute("src") !== src) {
+          video.src = src;
+        }
+        void video.play().catch(() => {
+          // Autoplay can be blocked; poster still shows.
+        });
+      } else {
+        video.pause();
+      }
+    }
+
+    disconnectedCallback() {
+      document.removeEventListener("visibilitychange", this.onVisibilityChange);
+      this.motionQuery.removeEventListener("change", this.onVisibilityChange);
+      this.video?.removeEventListener("playing", this.onPlaying);
+      this.observer?.disconnect();
+      this.observer = null;
+      this.video = null;
+    }
+  }
+
+  customElementDefine("autopilot-video", () => AutopilotVideo);
+</script>

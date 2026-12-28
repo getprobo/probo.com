@@ -19,8 +19,8 @@ export class ProboPlanesElement extends HTMLElement {
     const config = this.readConfig();
     if (!config) return;
 
-    const isStill = isTouchDevice();
-    this.wantsPlay = config.playing !== false && !isStill;
+    const isTouch = isTouchDevice();
+    this.wantsPlay = config.playing !== false;
 
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
@@ -37,7 +37,8 @@ export class ProboPlanesElement extends HTMLElement {
         canvas,
         { ...config, playing: this.wantsPlay && !reduced },
         {
-          maxDpr: isStill ? 1 : 1.5,
+          maxDpr: isTouch ? 2 : 1.5,
+          maxFps: isTouch ? 30 : undefined,
           halfResBlur: true,
           preserveDrawingBuffer: false,
           powerPreference: "default",
@@ -58,8 +59,7 @@ export class ProboPlanesElement extends HTMLElement {
     });
     this.resizeObserver.observe(this);
 
-    // A still frame has no playback to sync with the viewport, and each sync redraws.
-    if (!isStill && "IntersectionObserver" in window) {
+    if ("IntersectionObserver" in window) {
       this.intersectionObserver = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {

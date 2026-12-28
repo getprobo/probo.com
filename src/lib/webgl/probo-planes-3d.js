@@ -306,10 +306,26 @@ void main() {
   // Analytical 2D 7x7 Gaussian plane-space convolution (zero ringing, zero clipping)
   float stepH = uPlaneBlur * 0.72;
   float tapAA = max(0.55 * aa, stepH * 0.96);
+
+  // Farthest tap plus its soft edge: beyond this every tap is fully out or in
+  float reach = stepH * 4.2427 + tapAA;
+  if (dCenter >= reach) discard;
+  bool isSolid = dCenter <= -reach;
+  if (uDepthPass == 1 && (uFade < 0.995 || dCenter > 0.0)) discard;
+  if (uDepthPass == 2 && isSolid && uFade >= 0.995) discard;
   vec4 acc = vec4(0.0);
   float wSum = 0.0;
 
-  for (int iy = -3; iy <= 3; iy++) {
+  // Inside the shape only the linear gradient varies, so one axis is enough
+  if (isSolid) {
+    vec2 axis = normalize(uGradDir / uSize);
+    for (int i = -3; i <= 3; i++) {
+      float f = float(i);
+      float w = exp(-0.5 * f * f * (0.72 * 0.72));
+      acc += evalPlaneSample(vMetricPos + axis * f * stepH, tapAA) * w;
+      wSum += w;
+    }
+  } else for (int iy = -3; iy <= 3; iy++) {
     float fy = float(iy);
     for (int ix = -3; ix <= 3; ix++) {
       float fx = float(ix);
@@ -1455,6 +1471,7 @@ export class ProboPlanes3D {
     this.config = { ...DEFAULT_CONFIG, ...initialConfig };
     this.maxDpr = Math.max(0.5, Math.min(3, Number(options.maxDpr) || 2));
     this.halfResBlur = Boolean(options.halfResBlur);
+    this.minFrameMs = options.maxFps ? 1000 / options.maxFps - 4 : 0;
     this.fit = options.fit || initialConfig.fit || "cover";
     this.baseAspect = parseBaseAspect(
       options.baseAspect ?? initialConfig.ratio,
@@ -1736,6 +1753,10 @@ export class ProboPlanes3D {
     const tick = (now) => {
       if (this._destroyed || this._contextLost) {
         this.rafId = null;
+        return;
+      }
+      if (now - this.lastFrameMs < this.minFrameMs) {
+        this.rafId = requestAnimationFrame(tick);
         return;
       }
       const dt = Math.min(0.05, Math.max(0, (now - this.lastFrameMs) / 1000));

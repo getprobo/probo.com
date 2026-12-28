@@ -1,8 +1,34 @@
 import { randomInt } from "../number.ts";
 import { distanceSquared, normalVec, type Position } from "../2d.ts";
-import { isTouchDevice } from "../window.ts";
 
 const FRAME_INTERVAL = 1000 / 15;
+// The picture is all blur: draw it small and let the browser upscale it. A CSS
+// blur on a full-size canvas is far too expensive to re-run on iOS.
+const SCALE = 1 / 8;
+const BLUR = 60;
+const GROUND = "#F8FAF4";
+
+type Size = { width: number; height: number };
+
+/** Fills only the blurred shadow of a path; the path itself stays off canvas. */
+function fillBlurred(
+  ctx: CanvasRenderingContext2D,
+  color: string,
+  addPath: (offsetX: number) => void,
+) {
+  const offset = ctx.canvas.width * 4;
+  ctx.save();
+  ctx.scale(SCALE, SCALE);
+  ctx.fillStyle = color;
+  ctx.shadowColor = color;
+  // Shadows ignore the transform. Their standard deviation is half shadowBlur.
+  ctx.shadowBlur = BLUR * 2 * SCALE;
+  ctx.shadowOffsetX = offset;
+  ctx.beginPath();
+  addPath(-offset / SCALE);
+  ctx.fill();
+  ctx.restore();
+}
 
 export class AnimatedHero extends HTMLElement {
   // @ts-expect-error It is initialized
@@ -13,20 +39,17 @@ export class AnimatedHero extends HTMLElement {
   private rafId: number | null = null;
   private observer: IntersectionObserver | null = null;
   private lastFrameAt = 0;
-  private isStill = isTouchDevice();
+  private size: Size = { width: 0, height: 0 };
 
   connectedCallback() {
     this.canvas = document.createElement("canvas");
-    this.canvas.setAttribute("class", "absolute inset-0 -z-1 blur-[60px]");
-    this.canvas.style.setProperty("background", "#F8FAF4");
+    this.canvas.setAttribute("class", "absolute inset-0 -z-1 size-full");
     this.append(this.canvas);
 
-    const rect = this.getBoundingClientRect();
-    this.canvas.width = rect.width;
-    this.canvas.height = rect.height;
+    this.syncSize();
     this.shapes = [];
     for (let i = 0; i < 2; i++) {
-      this.shapes.push(new Shape(this.canvas));
+      this.shapes.push(new Shape(this.size));
     }
     this.canvas.animate(
       [
@@ -40,10 +63,6 @@ export class AnimatedHero extends HTMLElement {
       { duration: 1000 },
     );
     window.addEventListener("resize", this.resize);
-    if (this.isStill) {
-      this.drawFrame();
-      return;
-    }
     document.addEventListener("visibilitychange", this.onVisibilityChange);
     this.observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -106,9 +125,13 @@ export class AnimatedHero extends HTMLElement {
       return;
     }
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    const { width, height } = this.size;
+    fillBlurred(ctx, GROUND, (x) => ctx.rect(x, 0, width, height));
+    ctx.globalCompositeOperation = "source-atop";
     for (const shape of this.shapes) {
-      shape.draw();
+      shape.draw(ctx);
     }
+    ctx.globalCompositeOperation = "source-over";
   }
 
   disconnectedCallback() {
@@ -119,24 +142,26 @@ export class AnimatedHero extends HTMLElement {
     this.observer = null;
   }
 
+  /** Returns false when the size did not change. */
+  private syncSize() {
+    const { width, height } = this.getBoundingClientRect();
+    if (this.size.width === width && this.size.height === height) {
+      return false;
+    }
+    this.size.width = width;
+    this.size.height = height;
+    this.canvas.width = Math.round(width * SCALE);
+    this.canvas.height = Math.round(height * SCALE);
+    return true;
+  }
+
   private resize = () => {
-    const rect = this.getBoundingClientRect();
-    const width = Math.floor(rect.width);
-    const height = Math.floor(rect.height);
     // iOS fires resize whenever the URL bar collapses during scroll.
-    if (this.canvas.width === width && this.canvas.height === height) {
+    if (!this.syncSize()) {
       return;
     }
-    this.canvas.width = width;
-    this.canvas.height = height;
     for (const shape of this.shapes) {
       shape.updateSize();
-    }
-    if (this.isStill) {
-      for (const shape of this.shapes) {
-        shape.resetTiming();
-      }
-      this.drawFrame();
     }
   };
 }
@@ -151,19 +176,19 @@ class Shape {
   private lastDrawnAt = 0;
   private speed = 0.1;
 
-  constructor(private canvas: HTMLCanvasElement) {
+  constructor(private bounds: Size) {
     this.updateSize();
     this.position = {
-      x: randomInt(0, canvas.width),
-      y: randomInt(0, canvas.height),
+      x: randomInt(0, bounds.width),
+      y: randomInt(0, bounds.height),
     };
 
     this.generateTarget();
   }
 
   updateSize() {
-    this.width = Math.max((360 / 1920) * this.canvas.width, 200);
-    this.height = (170 / 1080) * this.canvas.height;
+    this.width = Math.max((360 / 1920) * this.bounds.width, 200);
+    this.height = (170 / 1080) * this.bounds.height;
   }
 
   public resetTiming() {
@@ -175,7 +200,8 @@ class Shape {
       return;
     }
     const n = normalVec(this.position, this.target);
-    const time = Date.now() - this.lastDrawnAt;
+    // Capped so shapes do not leap away after a pause off screen.
+    const time = Math.min(Date.now() - this.lastDrawnAt, 200);
     this.position = {
       x: this.position.x + n.x * time * this.speed,
       y: this.position.y + n.y * time * this.speed,
@@ -185,34 +211,19 @@ class Shape {
     }
   }
 
-  public draw() {
+  public draw(ctx: CanvasRenderingContext2D) {
     this.updatePosition();
-    const ctx = this.canvas.getContext("2d");
-    if (!ctx) {
-      return;
-    }
-    ctx.save();
-    // ctx.filter = `blur(${this.blur}px)`;
-    ctx.fillStyle = this.color;
-    ctx.beginPath();
-    ctx.ellipse(
-      this.position.x,
-      this.position.y,
-      this.width,
-      this.height,
-      0,
-      0,
-      2 * Math.PI,
+    const { x, y } = this.position;
+    fillBlurred(ctx, this.color, (offsetX) =>
+      ctx.ellipse(x + offsetX, y, this.width, this.height, 0, 0, 2 * Math.PI),
     );
-    ctx.fill();
-    ctx.restore();
     this.lastDrawnAt = Date.now();
   }
 
   private generateTarget() {
     this.target = {
-      x: randomInt(0, this.canvas.width),
-      y: randomInt(0, this.canvas.height),
+      x: randomInt(0, this.bounds.width),
+      y: randomInt(0, this.bounds.height),
     };
   }
 }
