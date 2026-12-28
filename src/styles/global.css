@@ -4,6 +4,11 @@
 @import "./animation.css";
 @import "./theme.css";
 
+/* "only" stops Safari's Adaptive Dark Mode (27.3+) from recolouring the site. */
+:root {
+  color-scheme: only light;
+}
+
 .product-hero {
   clip-path: inset(-4rem 0 0);
 }
