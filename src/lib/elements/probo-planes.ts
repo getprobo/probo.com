@@ -2,6 +2,7 @@ import {
   ProboPlanes3D,
   type ProboPlanesConfig,
 } from "../webgl/probo-planes-3d.js";
+import { isTouchDevice } from "../window.ts";
 
 export class ProboPlanesElement extends HTMLElement {
   private engine: ProboPlanes3D | null = null;
@@ -18,7 +19,8 @@ export class ProboPlanesElement extends HTMLElement {
     const config = this.readConfig();
     if (!config) return;
 
-    this.wantsPlay = config.playing !== false;
+    const isStill = isTouchDevice();
+    this.wantsPlay = config.playing !== false && !isStill;
 
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
@@ -35,7 +37,7 @@ export class ProboPlanesElement extends HTMLElement {
         canvas,
         { ...config, playing: this.wantsPlay && !reduced },
         {
-          maxDpr: 1.5,
+          maxDpr: isStill ? 1 : 1.5,
           halfResBlur: true,
           preserveDrawingBuffer: false,
           powerPreference: "default",
@@ -56,7 +58,8 @@ export class ProboPlanesElement extends HTMLElement {
     });
     this.resizeObserver.observe(this);
 
-    if ("IntersectionObserver" in window) {
+    // A still frame has no playback to sync with the viewport, and each sync redraws.
+    if (!isStill && "IntersectionObserver" in window) {
       this.intersectionObserver = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {

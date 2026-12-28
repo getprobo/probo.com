@@ -20,6 +20,12 @@
     arrows: false,
     pagination: false,
     mediaQuery: "min",
+    // Started by the intersection options, so it never runs off screen.
+    autoScroll: { autoStart: false },
+    intersection: {
+      inView: { autoScroll: true },
+      outView: { autoScroll: false },
+    },
     breakpoints: {
       640: {
         fixedWidth: 450,
@@ -52,6 +58,7 @@
       ...options,
       start: slot.children.length / 2,
       autoScroll: {
+        autoStart: false,
         speed: -1,
       },
     }).mount({ AutoScroll, Intersection });

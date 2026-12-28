@@ -1,5 +1,6 @@
 import { randomInt } from "../number.ts";
 import { distanceSquared, normalVec, type Position } from "../2d.ts";
+import { isTouchDevice } from "../window.ts";
 
 const FRAME_INTERVAL = 1000 / 15;
 
@@ -12,6 +13,7 @@ export class AnimatedHero extends HTMLElement {
   private rafId: number | null = null;
   private observer: IntersectionObserver | null = null;
   private lastFrameAt = 0;
+  private isStill = isTouchDevice();
 
   connectedCallback() {
     this.canvas = document.createElement("canvas");
@@ -38,6 +40,10 @@ export class AnimatedHero extends HTMLElement {
       { duration: 1000 },
     );
     window.addEventListener("resize", this.resize);
+    if (this.isStill) {
+      this.drawFrame();
+      return;
+    }
     document.addEventListener("visibilitychange", this.onVisibilityChange);
     this.observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -115,10 +121,22 @@ export class AnimatedHero extends HTMLElement {
 
   private resize = () => {
     const rect = this.getBoundingClientRect();
-    this.canvas.width = rect.width;
-    this.canvas.height = rect.height;
+    const width = Math.floor(rect.width);
+    const height = Math.floor(rect.height);
+    // iOS fires resize whenever the URL bar collapses during scroll.
+    if (this.canvas.width === width && this.canvas.height === height) {
+      return;
+    }
+    this.canvas.width = width;
+    this.canvas.height = height;
     for (const shape of this.shapes) {
       shape.updateSize();
+    }
+    if (this.isStill) {
+      for (const shape of this.shapes) {
+        shape.resetTiming();
+      }
+      this.drawFrame();
     }
   };
 }

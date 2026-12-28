@@ -124,6 +124,10 @@ html {
         rgba(147, 201, 38, 0.2) 100%
       );
       animation: rotateBackground 5s infinite linear;
+
+      @media (any-pointer: coarse) {
+        animation: none;
+      }
     }
   }
 }

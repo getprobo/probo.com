@@ -26,7 +26,8 @@
         autoScroll: false,
       },
       autoScroll: {
-        autoStart: true,
+        // Started by the intersection handler, so it never runs off screen.
+        autoStart: false,
         pauseOnFocus: true,
         speed: 0.7,
         pauseOnHover: true,
@@ -46,6 +47,17 @@
     const s = new Splide(slider, createOptions()).mount({
       AutoScroll,
       Intersection,
+    });
+    s.on("intersection", (entry: IntersectionObserverEntry) => {
+      // AutoScroll has nothing to play when reduced motion turns it off.
+      if (s.options.autoScroll === false) {
+        return;
+      }
+      if (entry.isIntersecting) {
+        s.Components.AutoScroll.play();
+      } else {
+        s.Components.AutoScroll.pause();
+      }
     });
     return () => {
       s.destroy();

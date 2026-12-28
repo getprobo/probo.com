@@ -3,6 +3,7 @@
   import { onDestroy } from "svelte";
   import { useIntersectionObserver } from "../lib/runes/useIntersectionObserver.svelte.ts";
   import { frameworkBadgeAlt } from "../content/frameworks.ts";
+  import { isTouchDevice } from "../lib/window.ts";
 
   const {
     name,
@@ -31,7 +32,7 @@
       container: animationContainer,
       renderer: "svg",
       loop: false,
-      autoplay: true,
+      autoplay: intersection.observed && !reducedMotion,
       path: `/frameworks/${name.replaceAll(" ", "")}.json`,
     });
     animation.addEventListener("DOMLoaded", () => {
@@ -72,7 +73,7 @@
   });
 
   $effect(() => {
-    if (!animated) {
+    if (!animated || isTouchDevice()) {
       return;
     }
 
