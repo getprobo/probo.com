@@ -1,0 +1,285 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+---
+
+<PageLayout
+  title="Security Policy"
+  subtitle="Last updated: 12/29/2026"
+  description="How to report a security vulnerability to Probo, what we accept, how to test, and when a report may receive a discretionary reward."
+>
+  <section>
+    <p>
+      Probo welcomes reports from security researchers and the public. This
+      document is our vulnerability disclosure program. It explains how to
+      report a vulnerability, what we accept, how we handle reports, and when we
+      may pay a reward.
+    </p>
+  </section>
+
+  <section>
+    <h2>How to report</h2>
+    <p>
+      Email <a href="mailto:security@probo.com">security@probo.com</a>. You may
+      also submit a private report through
+      <a href="https://github.com/getprobo/probo/security/advisories/new"
+        >GitHub Security Advisories</a
+      >.
+    </p>
+    <p>
+      Report vulnerabilities only through those channels. Public GitHub issues,
+      pull requests, Discord, and social media are the wrong place for a
+      security report.
+    </p>
+    <p>Please include:</p>
+    <ul>
+      <li>A description of the issue and its security impact</li>
+      <li>The affected component, and the version or commit you tested</li>
+      <li>Steps to reproduce on a local or self-hosted instance</li>
+      <li>A proof of concept, if you have one</li>
+    </ul>
+    <p>
+      AI-assisted reports are welcome when you have verified the finding
+      yourself.
+    </p>
+    <p>We will acknowledge your report within 48 hours.</p>
+  </section>
+
+  <section>
+    <h2>Scope</h2>
+    <h3>In scope</h3>
+    <ul>
+      <li>
+        Source code in the
+        <a href="https://github.com/getprobo/probo">Probo repository</a>
+      </li>
+      <li>
+        Official artifacts published from that repository: <code>probod</code>,
+        <code>prb</code>, Probo Agent, <code>proboctl</code>,
+        <code>probod-bootstrap</code>, the Helm chart, Terraform and
+        CloudFormation modules, and the npm packages
+        <code>@probo/cookie-banner</code>, <code>@probo/cookie-banner-tcf</code
+        >,
+        <code>@probo/n8n-nodes-probo</code>, and <code>@probo/skills</code>
+      </li>
+      <li>A local or self-hosted Probo instance that you operate</li>
+      <li>
+        Secrets belonging to Probo that appear in the public repository. Report
+        them, and do not use them
+      </li>
+    </ul>
+    <h3>Out of scope</h3>
+    <ul>
+      <li>
+        Probo Cloud, including <code>us.probo.com</code> and
+        <code>eu.probo.com</code>
+      </li>
+      <li>
+        <code>www.probo.com</code>, <code>compliance.probo.com</code>, and other
+        Probo-operated production hosts
+      </li>
+      <li>Customer-hosted Probo instances that you do not operate</li>
+      <li>
+        Third-party products and dependencies, unless the issue is in how Probo
+        uses them and you can reproduce it locally
+      </li>
+      <li>
+        Denial of service, volumetric testing, social engineering, phishing,
+        physical attacks, and spam
+      </li>
+      <li>Automated scanning of Probo production systems</li>
+      <li>
+        Findings that require a compromised device, stolen credentials, or a
+        malicious insider, with no additional flaw in Probo
+      </li>
+    </ul>
+    <p>
+      Test only systems you own. Reproduce findings on a local or self-hosted
+      instance.
+    </p>
+  </section>
+
+  <section>
+    <h2>What we accept</h2>
+    <p>We accept reports that show a real security impact, including:</p>
+    <ul>
+      <li>Broken authentication or authorization</li>
+      <li>Access to another organization's data</li>
+      <li>Injection, including SQL injection and command injection</li>
+      <li>Cross-site scripting with a demonstrated impact</li>
+      <li>Server-side request forgery</li>
+      <li>Remote code execution</li>
+      <li>Cryptographic failures</li>
+      <li>Session or token handling flaws</li>
+      <li>Exposure of secrets or credentials</li>
+      <li>
+        Other issues that let an attacker read, change, or destroy data they
+        should not reach
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What we generally do not accept</h2>
+    <p>
+      We generally close the following without a reward. Send them only if you
+      can show a concrete exploit:
+    </p>
+    <ul>
+      <li>Missing security headers or cookie flags with no working exploit</li>
+      <li>Software version disclosure</li>
+      <li>Clickjacking on pages with no sensitive action</li>
+      <li>Self-XSS</li>
+      <li>Logout CSRF</li>
+      <li>Missing rate limits with no proven impact</li>
+      <li>Scanner output with no reproduction</li>
+      <li>Best-practice recommendations with no security impact</li>
+      <li>
+        Issues already fixed on <code>main</code> or published as a GitHub advisory
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules of engagement</h2>
+    <ul>
+      <li>Act in good faith</li>
+      <li>Test only in-scope systems that you own</li>
+      <li>Access only the minimum data needed to demonstrate the issue</li>
+      <li>
+        If you encounter personal data, credentials, or customer content, stop
+        testing, do not copy or keep that data, and report immediately
+      </li>
+      <li>Do not disrupt availability or degrade the service for others</li>
+      <li>
+        Do not publicly disclose the issue until we agree, or until the
+        coordinated disclosure window below has passed
+      </li>
+      <li>Do not demand payment as a condition of reporting</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Our commitments</h2>
+    <p>When you follow this policy, you can expect us to:</p>
+    <ul>
+      <li>Acknowledge your report within 48 hours</li>
+      <li>Tell you whether we accepted the report after triage</li>
+      <li>Keep you informed while we investigate and fix the issue</li>
+      <li>
+        Credit you in the GitHub advisory and in
+        <a href="https://github.com/getprobo/probo/blob/main/SECURITY_NOTES.md"
+          >SECURITY_NOTES.md</a
+        >, unless you ask to remain anonymous
+      </li>
+      <li>Request a CVE when the issue warrants one</li>
+      <li>Offer safe harbor as described below</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Supported versions</h2>
+    <p>
+      Only the latest release of the affected artifact receives security
+      updates. Each published artifact has its own version; see the
+      <a href="https://github.com/getprobo/probo/blob/main/CHANGELOG.md"
+        >changelog index</a
+      >
+      for the per-track changelogs. Probo Cloud is patched by Probo. If you self-host
+      Probo, upgrade to the latest release of the affected artifact to receive fixes.
+    </p>
+  </section>
+
+  <section>
+    <h2>Coordinated disclosure</h2>
+    <p>
+      Please give us time to fix the issue before you share details publicly. We
+      ask you to wait until we release a fix, or until 90 days after we receive
+      the report, whichever comes first, unless we agree on a different
+      timeline.
+    </p>
+  </section>
+
+  <section>
+    <h2>Safe harbor</h2>
+    <p>
+      When you conduct security research in a good-faith effort to follow this
+      policy, we consider that research:
+    </p>
+    <ul>
+      <li>
+        Authorized with respect to applicable anti-hacking laws. We will not
+        initiate or support legal action against you for accidental, good-faith
+        violations of this policy
+      </li>
+      <li>
+        Authorized with respect to applicable anti-circumvention laws. We will
+        not bring a claim against you for circumventing technology controls in
+        order to conduct this research
+      </li>
+      <li>
+        Exempt from restrictions in our Terms of Service that would interfere
+        with this research. We waive those restrictions on a limited basis
+      </li>
+      <li>
+        Conducted in good faith, and helpful to the security of Probo and its
+        users
+      </li>
+    </ul>
+    <p>
+      You must still comply with applicable law. If a third party initiates
+      legal action against you for research conducted in accordance with this
+      policy, we will take steps to make known that your actions were
+      authorized.
+    </p>
+    <p>
+      If you are unsure whether planned testing is covered, email
+      <a href="mailto:security@probo.com">security@probo.com</a> before you start.
+    </p>
+  </section>
+
+  <section>
+    <h2>Rewards</h2>
+    <p>
+      This is a vulnerability disclosure program with discretionary rewards.
+      Payment is never guaranteed.
+    </p>
+    <p>We may pay a reward when all of the following are true:</p>
+    <ul>
+      <li>The report is in scope, original, and not a duplicate</li>
+      <li>
+        You followed this policy, including testing only on a local or
+        self-hosted instance
+      </li>
+      <li>The report includes a working reproduction and a clear impact</li>
+      <li>
+        We confirm the vulnerability, and it was not already known to us or
+        publicly disclosed
+      </li>
+      <li>
+        You are not a Probo employee or contractor, and you did not find the
+        issue while under a paid engagement with Probo
+      </li>
+      <li>
+        You can receive payment under applicable law. We may ask for identity
+        and tax information before paying
+      </li>
+    </ul>
+    <p>
+      If we pay, the amount is decided after triage based on severity,
+      exploitability, and the quality of the report. Low-severity findings and
+      reports that fall outside this policy may receive credit only.
+    </p>
+    <p>
+      A reward is a thank-you for eligible research. It is not a contract,
+      invoice, or obligation.
+    </p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>
+      Questions about this policy:
+      <a href="mailto:security@probo.com">security@probo.com</a>
+    </p>
+  </section>
+</PageLayout>
