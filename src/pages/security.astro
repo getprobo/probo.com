@@ -35,18 +35,18 @@ import PageLayout from "../layouts/PageLayout.astro";
       <li>A description of the issue and its security impact</li>
       <li>The affected component, and the version or commit you tested</li>
       <li>
-        Steps to reproduce on a local or self-hosted instance, or on
-        <code>eu.probo.com</code> if we authorized that testing
+        Steps to reproduce on a local or self-hosted instance, or in our
+        dedicated research environment if we authorized that testing
       </li>
       <li>A proof of concept, if you have one</li>
     </ul>
     <p>
       You may use AI tools to help prepare a report. You must independently
-      reproduce the finding on a local or self-hosted instance, or on
-      <code>eu.probo.com</code> if we authorized that testing, and the report must
-      include the steps you ran and the result you observed. We will close reports
-      that are only AI output, scanner output, or claims you have not verified. If
-      you used AI, say so in the report.
+      reproduce the finding on a local or self-hosted instance, or in our
+      dedicated research environment if we authorized that testing, and the
+      report must include the steps you ran and the result you observed. We will
+      close reports that are only AI output, scanner output, or claims you have
+      not verified. If you used AI, say so in the report.
     </p>
     <p>We will acknowledge your report within 48 hours.</p>
   </section>
@@ -77,9 +77,8 @@ import PageLayout from "../layouts/PageLayout.astro";
     <h3>Out of scope</h3>
     <ul>
       <li>
-        Probo Cloud, including <code>us.probo.com</code> and
-        <code>eu.probo.com</code>, unless we have authorized your testing in
-        writing
+        Probo Cloud production environments, unless we have authorized your
+        testing in writing
       </li>
       <li>
         <code>www.probo.com</code>, <code>compliance.probo.com</code>, and other
@@ -101,23 +100,23 @@ import PageLayout from "../layouts/PageLayout.astro";
       </li>
     </ul>
     <p>
-      Test only systems you own, unless we have authorized testing of
-      <code>eu.probo.com</code>. Reproduce findings on a local or self-hosted
-      instance when you can.
+      Test only systems you own, unless we have authorized access to our
+      dedicated research environment. Reproduce findings on a local or
+      self-hosted instance when you can.
     </p>
   </section>
 
   <section>
     <h2>Requesting access for testing</h2>
     <p>
-      You may ask to access <code>eu.probo.com</code> for penetration testing and
-      similar security research. Email
+      We have a dedicated environment for security research. If you want to use
+      it for penetration testing or similar work, email
       <a href="mailto:security@probo.com">security@probo.com</a> before you start.
       Include who you are, what you want to test, and the dates you have in mind.
     </p>
     <p>
-      Do not test <code>eu.probo.com</code>, or any other Probo Cloud host,
-      until we confirm the request in writing. If we authorize testing:
+      Do not test that environment, or any Probo Cloud production host, until we
+      confirm the request in writing. If we authorize testing:
     </p>
     <ul>
       <li>Use only the accounts and organizations we provide or approve</li>
@@ -125,11 +124,7 @@ import PageLayout from "../layouts/PageLayout.astro";
       <li>Stop and report if you encounter customer data</li>
       <li>Follow any extra rules we send with the authorization</li>
     </ul>
-    <p>
-      Unauthorized testing of Probo Cloud remains out of scope.
-      <code>us.probo.com</code> is not available for requested testing unless we say
-      otherwise in writing.
-    </p>
+    <p>Unauthorized testing of Probo Cloud remains out of scope.</p>
   </section>
 
   <section>
@@ -178,8 +173,8 @@ import PageLayout from "../layouts/PageLayout.astro";
     <ul>
       <li>Act in good faith</li>
       <li>
-        Test only in-scope systems that you own, or
-        <code>eu.probo.com</code> after we authorize that testing
+        Test only in-scope systems that you own, or our dedicated research
+        environment after we authorize that testing
       </li>
       <li>Access only the minimum data needed to demonstrate the issue</li>
       <li>
@@ -285,8 +280,8 @@ import PageLayout from "../layouts/PageLayout.astro";
       <li>The report is in scope, original, and not a duplicate</li>
       <li>
         You followed this policy, including testing only on a local or
-        self-hosted instance, or on <code>eu.probo.com</code> after we authorized
-        that testing
+        self-hosted instance, or in our dedicated research environment after we
+        authorized that testing
       </li>
       <li>
         The report includes a working reproduction that you ran yourself, and a
