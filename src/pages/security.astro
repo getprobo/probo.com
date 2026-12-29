@@ -38,8 +38,11 @@ import PageLayout from "../layouts/PageLayout.astro";
       <li>A proof of concept, if you have one</li>
     </ul>
     <p>
-      AI-assisted reports are welcome when you have verified the finding
-      yourself.
+      You may use AI tools to help prepare a report. You must independently
+      reproduce the finding on a local or self-hosted instance, and the report
+      must include the steps you ran and the result you observed. We will close
+      reports that are only AI output, scanner output, or claims you have not
+      verified. If you used AI, say so in the report.
     </p>
     <p>We will acknowledge your report within 48 hours.</p>
   </section>
@@ -131,7 +134,7 @@ import PageLayout from "../layouts/PageLayout.astro";
       <li>Self-XSS</li>
       <li>Logout CSRF</li>
       <li>Missing rate limits with no proven impact</li>
-      <li>Scanner output with no reproduction</li>
+      <li>Scanner or AI-generated findings with no independent reproduction</li>
       <li>Best-practice recommendations with no security impact</li>
       <li>
         Issues already fixed on <code>main</code> or published as a GitHub advisory
@@ -250,7 +253,10 @@ import PageLayout from "../layouts/PageLayout.astro";
         You followed this policy, including testing only on a local or
         self-hosted instance
       </li>
-      <li>The report includes a working reproduction and a clear impact</li>
+      <li>
+        The report includes a working reproduction that you ran yourself, and a
+        clear impact
+      </li>
       <li>
         We confirm the vulnerability, and it was not already known to us or
         publicly disclosed
