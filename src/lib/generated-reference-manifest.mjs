@@ -420,6 +420,10 @@ export const n8nResourceItems = [
     slug: "docs/developers/api/n8n/resources/internal-control",
   },
   {
+    label: "Mailing List",
+    slug: "docs/developers/api/n8n/resources/mailing-list",
+  },
+  {
     label: "Mitigation",
     slug: "docs/developers/api/n8n/resources/mitigation",
   },
