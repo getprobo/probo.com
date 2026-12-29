@@ -30,23 +30,31 @@ import PageLayout from "../layouts/PageLayout.astro";
       pull requests, Discord, and social media are the wrong place for a
       security report.
     </p>
+    <p>
+      You may report a vulnerability in a Probo-operated hosted system,
+      including Probo Cloud, www.probo.com, and compliance.probo.com. We will
+      triage that report. Do not probe, exploit, or scan those systems to
+      confirm the issue unless we have authorized that testing in writing.
+    </p>
     <p>Please include:</p>
     <ul>
       <li>A description of the issue and its security impact</li>
       <li>The affected component, and the version or commit you tested</li>
       <li>
         Steps to reproduce on a local or self-hosted instance, or in our
-        dedicated research environment if we authorized that testing
+        dedicated research environment if we authorized that testing. For a
+        hosted finding, describe what you observed
       </li>
       <li>A proof of concept, if you have one</li>
     </ul>
     <p>
       You may use AI tools to help prepare a report. You must independently
-      reproduce the finding on a local or self-hosted instance, or in our
-      dedicated research environment if we authorized that testing, and the
-      report must include the steps you ran and the result you observed. We will
-      close reports that are only AI output, scanner output, or claims you have
-      not verified. If you used AI, say so in the report.
+      verify the finding. For a local or self-hosted instance, or for our
+      dedicated research environment if we authorized that testing, reproduce it
+      and include the steps you ran and the result you observed. For a hosted
+      finding, describe what you observed and do not keep testing. We will close
+      reports that are only AI output, scanner output, or claims you have not
+      verified. If you used AI, say so in the report.
     </p>
     <p>We will acknowledge your report within 48 hours.</p>
   </section>
@@ -73,6 +81,10 @@ import PageLayout from "../layouts/PageLayout.astro";
         Secrets belonging to Probo that appear in the public repository. Report
         them, and do not use them
       </li>
+      <li>
+        A report of a vulnerability in a Probo-operated hosted system, including
+        Probo Cloud, www.probo.com, and compliance.probo.com
+      </li>
     </ul>
     <h3>Out of scope</h3>
     <ul>
@@ -81,8 +93,8 @@ import PageLayout from "../layouts/PageLayout.astro";
         testing in writing
       </li>
       <li>
-        <code>www.probo.com</code>, <code>compliance.probo.com</code>, and other
-        Probo-operated production hosts
+        www.probo.com, compliance.probo.com, and other Probo-operated production
+        hosts, unless we have authorized your testing in writing
       </li>
       <li>Customer-hosted Probo instances that you do not operate</li>
       <li>
@@ -104,6 +116,12 @@ import PageLayout from "../layouts/PageLayout.astro";
       dedicated research environment. Reproduce findings on a local or
       self-hosted instance when you can.
     </p>
+    <p>
+      If you find an issue on a Probo-operated hosted system, stop, do not
+      access data that is not yours, and report it. We will investigate the
+      report. Good-faith reporting under those limits is covered by the safe
+      harbor below.
+    </p>
   </section>
 
   <section>
@@ -113,6 +131,7 @@ import PageLayout from "../layouts/PageLayout.astro";
       it for penetration testing or similar work, email
       <a href="mailto:security@probo.com">security@probo.com</a> before you start.
       Include who you are, what you want to test, and the dates you have in mind.
+      We will acknowledge the request within 7 business days.
     </p>
     <p>
       Do not test that environment, or any Probo Cloud production host, until we
@@ -173,8 +192,12 @@ import PageLayout from "../layouts/PageLayout.astro";
     <ul>
       <li>Act in good faith</li>
       <li>
-        Test only in-scope systems that you own, or our dedicated research
-        environment after we authorize that testing
+        Test only systems that you own, or our dedicated research environment
+        after we authorize that testing
+      </li>
+      <li>
+        You may report a vulnerability in a Probo-operated hosted system. Do not
+        continue testing that system to prove the issue
       </li>
       <li>Access only the minimum data needed to demonstrate the issue</li>
       <li>
@@ -195,7 +218,12 @@ import PageLayout from "../layouts/PageLayout.astro";
     <p>When you follow this policy, you can expect us to:</p>
     <ul>
       <li>Acknowledge your report within 48 hours</li>
+      <li>
+        Acknowledge a request to use the research environment within 7 business
+        days
+      </li>
       <li>Tell you whether we accepted the report after triage</li>
+      <li>Triage a good-faith report about a Probo-operated hosted system</li>
       <li>Keep you informed while we investigate and fix the issue</li>
       <li>
         Credit you in the GitHub advisory and in
@@ -235,7 +263,8 @@ import PageLayout from "../layouts/PageLayout.astro";
     <h2>Safe harbor</h2>
     <p>
       When you conduct security research in a good-faith effort to follow this
-      policy, we consider that research:
+      policy, including a report about a hosted system that you did not keep
+      testing, we consider that research:
     </p>
     <ul>
       <li>
@@ -277,15 +306,20 @@ import PageLayout from "../layouts/PageLayout.astro";
     </p>
     <p>We may pay a reward when all of the following are true:</p>
     <ul>
-      <li>The report is in scope, original, and not a duplicate</li>
       <li>
-        You followed this policy, including testing only on a local or
-        self-hosted instance, or in our dedicated research environment after we
-        authorized that testing
+        The finding is in an in-scope artifact or a Probo-operated hosted
+        system, and the report is original and not a duplicate
       </li>
       <li>
-        The report includes a working reproduction that you ran yourself, and a
-        clear impact
+        You followed this policy. Testing was limited to a local or self-hosted
+        instance, or to our dedicated research environment after we authorized
+        that testing. A hosted finding you reported without further testing can
+        still qualify
+      </li>
+      <li>
+        The report includes a clear impact, and either a working reproduction
+        that you ran yourself or, for a hosted finding, the observations you
+        made before you stopped testing
       </li>
       <li>
         We confirm the vulnerability, and it was not already known to us or
