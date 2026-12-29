@@ -29,6 +29,10 @@ Filter the list by provider, kind, and owner, or use the search box. Bare text m
 
 Select assets in the list to update their owner in one go or to deactivate them. Deactivated assets keep their tags, stay under their own tab, and can be restored from there.
 
+To deactivate or restore every discovered asset in one region of a connected cloud account, for example when you stop using that region, open the **More actions** menu on the **Assets** page and select **Regions** (since probod v0.382.0). Each row is one account and one region, with its active and deactivated asset counts. Select **Deactivate** to deactivate the active assets in that region. Once a region has no active assets left, its action becomes **Restore**, which returns all its deactivated assets to the active register.
+
+The **Regions** page ignores the filters set on the **Assets** page and lists only regions where a sync has already discovered assets. Manual assets are not affected. Deactivating a region does not stop inventory sync there: assets already deactivated stay deactivated, but a new asset discovered in that region is added as active. Deactivating a region needs the `core:asset:delete` permission, and restoring one needs `core:asset:update`. The same actions are available as `deactivateAssetRegion` and `restoreAssetRegion` in GraphQL and MCP, and as [`prb asset deactivate-region`](/docs/developers/cli/commands/asset#prb-asset-deactivate-region) and [`prb asset restore-region`](/docs/developers/cli/commands/asset#prb-asset-restore-region) in the CLI.
+
 Deactivating keeps an asset and its change history. An asset a person typed can also be deleted for good: select **Delete** on its details page, or use `removeAsset` in GraphQL and MCP, or `prb asset remove`. This cannot be undone. A discovered asset cannot be deleted; deactivate it instead. Both deactivation and deletion need the `core:asset:delete` permission.
 
 Inventory sync discovers assets from connected cloud accounts and GitHub, with the same read-only access used for access reviews.

@@ -108,7 +108,7 @@ Probo currently exposes **486 tools** generated from its server specification.
 They cover organizations, identity, risks, controls, frameworks, evidence,
 documents (including review comments, suggestions, and PDF export), tasks and their Linear
 and Asana sync (publish, link, and project mapping), assets, audits, audit programs, findings,
-connector health history, privacy, third parties, access reviews, the compliance portal, webhooks, cookie
+connectors and their health history, privacy, third parties, access reviews, the compliance portal, webhooks, cookie
 consent, and other compliance workflows.
 
 Since probod v0.363.0, a document has a single history and a published
@@ -180,6 +180,23 @@ finding descriptions to rich text: `addFinding` and `updateFinding` take the
 `addFinding` and `updateFinding` inputs; record that work as tasks in a
 treatment plan instead. Finding outputs still return the values saved before
 the upgrade. Update agents and prompts that still send those fields.
+
+Since probod v0.382.0, MCP covers more of the connector, asset, and third-party
+setup:
+
+- `configureAccessReviewSource` and `configureConnectorOrganization` select the
+  provider organization, by its `organization_slug`, for an access review
+  source or a connector.
+- `disableConnectorAccount` and `deleteConnector` are destructive. Both are
+  refused while the account or connector is in use, and the initial account of
+  a connector cannot be disabled.
+- `refreshAssetInventory` queues an asset inventory sync for an organization.
+- `deactivateAssetRegion` and `restoreAssetRegion` change the status of every
+  discovered asset in one region of one connector account, and return the
+  `updated_count`. See [Asset inventory](/docs/product/assets-and-obligations#asset-inventory).
+- `importThirdPartyFromCommon` adds a third party from Probo's common catalog
+  by its `common_third_party_id`. `created` is `false` when the third party
+  already exists in the organization.
 
 To attach a link as evidence, `addInternalControlLinkEvidence` takes an HTTP or
 HTTPS URL and uploads it to an internal control as a `.uri` file, the same
