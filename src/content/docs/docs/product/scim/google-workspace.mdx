@@ -36,6 +36,9 @@ The Google Workspace Bridge connects to Google's Admin Directory API using OAuth
 | Employee ID            | `enterprise:employeeNumber` |
 | Manager email          | `enterprise:manager`        |
 | Language               | `preferredLanguage`         |
+| Directory picture      | `photos`                    |
+
+The directory picture is sent only when SCIM avatar sync is enabled for your organization. It is off by default; see [Profile photos](/docs/product/scim/overview#profile-photos). A picture that cannot be read is skipped and does not block the rest of the sync. An avatar the person uploaded in Probo is kept.
 
 import { Steps } from "@astrojs/starlight/components";
 
