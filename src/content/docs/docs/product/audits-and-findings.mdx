@@ -15,13 +15,13 @@ Define the audit independently from a framework. An audit may review all or part
 
 ## Audit programs
 
-An audit program groups the related audits for one framework, such as an initial certification, its surveillance audits, and the recertification. Open **Audits** and select **Programs** to see them. Creating an audit or an audit program opens its own page.
+An audit program groups the related audits for one framework, such as an initial certification, its surveillance audits, and the recertification. The **Audits** page has two tabs, **Audits** and **Programs**, and each shows how many records it holds. Select **Programs** to see the audit programs, and **Audits** to go back to the list of audits. The **Programs** tab appears only if your role can list audit programs. Creating an audit or an audit program opens its own page.
 
 A program holds the certificate window and its audits. Each audit in a program has a free-text role, such as "Surveillance 1". The program's **Next audit** date is the earliest start date among its open audits whose audit period has not ended. Since probod v0.373.0, this field is named `nextAuditAt` in GraphQL, n8n, and the CLI's JSON output, and `next_audit_at` in MCP (it was `nextAuditDueAt` before), and the console label changed from "Next audit due" to "Next audit".
 
 To add an audit to a program, open the program and select **Add audit** in its audits section. The new audit page opens with the program and its framework already selected. You can also drop a PDF report on the **Audits** page to open the new audit page with that file selected.
 
-The **Audits** list has a **Program** column that links each audit to its program page. Use the program filter above the list to show only the audits of one program.
+The list in the **Audits** tab has a **Program** column that links each audit to its program page. Use the program filter above the list to show only the audits of one program.
 
 ### Add a program to a calendar
 

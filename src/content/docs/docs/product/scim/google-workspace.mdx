@@ -36,6 +36,9 @@ The Google Workspace Bridge connects to Google's Admin Directory API using OAuth
 | Employee ID            | `enterprise:employeeNumber` |
 | Manager email          | `enterprise:manager`        |
 | Language               | `preferredLanguage`         |
+| Profile photo          | `photos`                    |
+
+The profile photo becomes the person's photo in Probo, and a later sync updates it when it changes in Google Workspace. A photo that the person uploaded in Probo is kept. See [Profile photos](/docs/product/scim/overview#profile-photos).
 
 import { Steps } from "@astrojs/starlight/components";
 
