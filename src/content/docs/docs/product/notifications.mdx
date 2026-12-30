@@ -76,10 +76,18 @@ A cleared notification gets no further emails or Slack messages.
 
 Each member decides how every notification type reaches them by email. Select the gear in the notifications panel, or open **Notification settings** in the employee portal. The page has an **Email** column and a **Slack** column for each type, and its settings apply to the current organization only.
 
-<DocImage src="/docs/notifications/notification-settings.webp" alt="Notification settings in the employee portal, with a delivery choice for document signature requests, document approval requests, task assignments, and task mentions" />
+<DocImage
+  src="/docs/notifications/notification-settings.webp"
+  alt="Notification settings in the employee portal, with a delivery choice for document signature requests, document approval requests, task assignments, and task mentions"
+/>
 
 <div class="docs-mobile-media-detail">
-  <DocImage src="/docs/notifications/notification-frequency-detail.webp" alt="The Weekly delivery option for document signature requests" width={240} caption="Document signature requests: example delivery setting." />
+  <DocImage
+    src="/docs/notifications/notification-frequency-detail.webp"
+    alt="The Weekly delivery option for document signature requests"
+    width={240}
+    caption="Document signature requests: example delivery setting."
+  />
 </div>
 
 | Option    | Behavior                                                                                                                              |
@@ -107,6 +115,8 @@ Each member decides how every notification type reaches them by email. Select th
   />
   <source src="/docs/notifications/change-email-setting.mp4" type="video/mp4" />
 </video>
+
+Since probod v0.383.0, an email that groups several items shows the first three and the number of remaining ones, for example **+ 2 more documents**. The weekly email shows up to three signature requests, three approval requests, and three tasks. The full list is in the notifications panel.
 
 With **Reminders**, Probo sends a reminder one day after the first email, then two days after that, then three days after that, and then stops. A reminder that falls on a Saturday or Sunday moves to Monday at the same time. The weekly email goes out on Monday at 16:00 UTC.
 

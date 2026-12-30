@@ -198,6 +198,13 @@ setup:
   by its `common_third_party_id`. `created` is `false` when the third party
   already exists in the organization.
 
+The same release removed `signDocument`, `approveDocumentVersion`, and
+`rejectDocumentVersion`. A signature or an approval is a person's own act, so
+an agent can no longer sign, approve, or reject a document. Members do it in
+the employee portal or the console. Requesting, canceling, and reading
+signatures and approvals still works through MCP. Update agents and prompts
+that call the removed tools.
+
 To attach a link as evidence, `addInternalControlLinkEvidence` takes an HTTP or
 HTTPS URL and uploads it to an internal control as a `.uri` file, the same
 evidence the console link form creates.
