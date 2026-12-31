@@ -22,7 +22,7 @@ export function generateSecurityTxt(): AstroIntegration {
         const content = [
           "Contact: mailto:security@probo.com",
           `Expires: ${expires.toISOString().replace(/\.\d+Z$/, "Z")}`,
-          "Policy: https://www.probo.com/docs/deployment/infrastructure-security",
+          "Policy: https://www.probo.com/security",
           "Preferred-Languages: en",
           "Hiring: https://www.probo.com/careers",
           "Canonical: https://www.probo.com/.well-known/security.txt",
