@@ -4,6 +4,7 @@ import type { CollectionEntry } from "astro:content";
 const PINNED_STORY_IDS = [
   "ahrefs-iso",
   "normal-computing-soc2",
+  "lucis-iso",
   "blaxel-soc2",
 ] as const;
 
